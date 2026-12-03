@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 
-import { exampleWorkId, optionGroups, won, type OptionGroup } from '@/entities/commission'
+import { exampleWorkId, groupTerm, optionGroups, optionTerm, TermHint, won, type OptionGroup } from '@/entities/commission'
 import { cn } from '@/shared/lib'
 
 import { countKey, optionState, type Counts, type InquiryForm } from '../model/form'
@@ -127,6 +127,7 @@ function OptionGroupItem({
             />
           )}
         </button>
+        <TermHint term={groupTerm(group.title)} />
         {blocked && group.title === 'MagicaCloth2' && (
           <ExampleButton workId={exampleWorkId('MagicaCloth2 첫 세팅')} onShow={onShowExample} />
         )}
@@ -156,7 +157,10 @@ function OptionGroupItem({
             <li key={k} className="bg-card flex flex-wrap items-center gap-x-4 gap-y-2 rounded-lg border px-3 py-2.5">
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-sm font-medium">{r.name}</span>
+                  <span className="inline-flex items-center gap-0.5">
+                    <span className="text-sm font-medium">{r.name}</span>
+                    <TermHint term={optionTerm(r.name)} />
+                  </span>
                   {badge && (
                     <span
                       className={cn(

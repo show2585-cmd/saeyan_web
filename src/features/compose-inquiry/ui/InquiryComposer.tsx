@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react'
 
-import { sets, singleTypes, reviewGifts, won } from '@/entities/commission'
+import { reviewGifts, sets, singleTypes, TermHint, won, type GlossaryTerm } from '@/entities/commission'
 import { cn, copyText, useCountUp } from '@/shared/lib'
 import { Button, Input, Label, Textarea } from '@/shared/ui'
 
@@ -24,6 +24,15 @@ import { StepProgress } from './StepProgress'
 interface InquiryComposerProps {
   /** 옵션 옆 '예시 보기'를 눌렀을 때 (작업물 id) */
   onShowExample?: (workId: string) => void
+}
+
+/** 고른 작업 종류에 맞는 용어 설명 */
+const TERM_BY_KIND = { debut: '데뷔세트', personal: '개인작', single: '단독 작업' } as const
+const TERM_BY_SINGLE: Record<string, GlossaryTerm> = {
+  성형만: '성형',
+  페이셜만: '페이셜',
+  '성형 + 페이셜': '페이셜',
+  '바디 교체': '바디 교체',
 }
 
 type CopyResult = { ok: boolean; text: string } | null
@@ -137,7 +146,7 @@ export function InquiryComposer({ onShowExample }: InquiryComposerProps) {
               />
             </Field>
 
-            <Field label="원하시는 작업">
+            <Field label="원하시는 작업" term={TERM_BY_KIND[form.kind]}>
               <ChipGroup label="원하시는 작업">
                 {kinds.map((k) => (
                   <Chip key={k.value} name={fid('kind')} checked={form.kind === k.value} onSelect={() => set('kind', k.value)}>
@@ -147,7 +156,7 @@ export function InquiryComposer({ onShowExample }: InquiryComposerProps) {
               </ChipGroup>
 
               {(form.kind === 'debut' || form.kind === 'personal') && (
-                <SubField label="프로그램">
+                <SubField label="프로그램" term="프로그램">
                   <ChipGroup label="프로그램">
                     {sets[form.kind].list.map((p, i) => (
                       <Chip key={p.name} name={fid('platform')} checked={form.platform === i} onSelect={() => set('platform', i)}>
@@ -171,7 +180,7 @@ export function InquiryComposer({ onShowExample }: InquiryComposerProps) {
               )}
 
               {form.kind === 'single' && (
-                <SubField label="작업 종류">
+                <SubField label="작업 종류" term={TERM_BY_SINGLE[singleTypes[form.single].label]}>
                   <ChipGroup label="작업 종류">
                     {singleTypes.map((s, i) => (
                       <Chip key={s.label} name={fid('single')} checked={form.single === i} onSelect={() => set('single', i)}>
@@ -180,7 +189,7 @@ export function InquiryComposer({ onShowExample }: InquiryComposerProps) {
                     ))}
                   </ChipGroup>
                   {singleTypes[form.single].label === '바디 교체' && (
-                    <SubField label="사용 프로그램">
+                    <SubField label="사용 프로그램" term="프로그램">
                       <ChipGroup label="사용 프로그램">
                         {programs.map((p) => (
                           <Chip key={p} name={fid('bodyprog')} checked={form.bodyprog === p} onSelect={() => set('bodyprog', p)}>
@@ -198,7 +207,7 @@ export function InquiryComposer({ onShowExample }: InquiryComposerProps) {
 
         {stepSection(
           1,
-          <Field label="추가 옵션" hint="필요한 만큼 개수를 골라 주세요">
+          <Field label="추가 옵션" hint="필요한 만큼 개수를 골라 주세요. ? 를 누르면 설명이 나와요">
             <OptionPicker form={form} counts={counts} onChange={changeCount} onShowExample={onShowExample} />
           </Field>,
         )}
@@ -229,7 +238,7 @@ export function InquiryComposer({ onShowExample }: InquiryComposerProps) {
                   autoComplete="off"
                 />
               </Field>
-              <Field label="후기 이벤트 참여">
+              <Field label="후기 이벤트 참여" term="후기 이벤트">
                 <ChipGroup label="후기 이벤트 참여">
                   {(['네', '아니요'] as const).map((v) => (
                     <Chip key={v} name={fid('review')} checked={form.review === v} onSelect={() => set('review', v)}>
@@ -259,7 +268,12 @@ export function InquiryComposer({ onShowExample }: InquiryComposerProps) {
         {stepSection(
           3,
           <>
-            <Field label="BOOTH 상품 링크" hint="베이스 아바타 · 헤어 · 의상 링크를 한 줄에 하나씩" htmlFor={fid('links')}>
+            <Field
+              label="BOOTH 상품 링크"
+              hint="베이스 아바타 · 헤어 · 의상 링크를 한 줄에 하나씩"
+              htmlFor={fid('links')}
+              term="BOOTH 선물하기"
+            >
               <Textarea
                 id={fid('links')}
                 rows={3}
@@ -390,11 +404,14 @@ function Field({
   label,
   hint,
   htmlFor,
+  term,
   children,
 }: {
   label: string
   hint?: string
   htmlFor?: string
+  /** 제목 옆 ? 설명 */
+  term?: GlossaryTerm
   children: React.ReactNode
 }) {
   const head = (
@@ -405,22 +422,44 @@ function Field({
   )
   return (
     <div className="flex flex-col gap-3">
-      {htmlFor ? <Label htmlFor={htmlFor} className="block text-base leading-relaxed">{head}</Label> : <p className="leading-relaxed">{head}</p>}
+      <div className="flex items-start gap-1">
+        {htmlFor ? (
+          <Label htmlFor={htmlFor} className="block text-base leading-relaxed">
+            {head}
+          </Label>
+        ) : (
+          <p className="leading-relaxed">{head}</p>
+        )}
+        <TermHint term={term} className="mt-0.5" />
+      </div>
       {children}
     </div>
   )
 }
 
-function SubField({ label, htmlFor, children }: { label: string; htmlFor?: string; children: React.ReactNode }) {
+function SubField({
+  label,
+  htmlFor,
+  term,
+  children,
+}: {
+  label: string
+  htmlFor?: string
+  term?: GlossaryTerm
+  children: React.ReactNode
+}) {
   return (
     <div className="mt-2 flex flex-col gap-2">
-      {htmlFor ? (
-        <Label htmlFor={htmlFor} className="text-muted-foreground text-sm">
-          {label}
-        </Label>
-      ) : (
-        <p className="text-muted-foreground text-sm font-medium">{label}</p>
-      )}
+      <div className="flex items-center gap-1">
+        {htmlFor ? (
+          <Label htmlFor={htmlFor} className="text-muted-foreground text-sm">
+            {label}
+          </Label>
+        ) : (
+          <p className="text-muted-foreground text-sm font-medium">{label}</p>
+        )}
+        <TermHint term={term} />
+      </div>
       {children}
     </div>
   )

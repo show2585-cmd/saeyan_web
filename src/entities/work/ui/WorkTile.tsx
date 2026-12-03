@@ -7,10 +7,12 @@ interface WorkTileProps {
   work: Work
   onOpen?: (work: Work) => void
   featured?: boolean
+  /** 그리드 행 높이에 맞춰 늘어남. 옆에 높이를 정해 줄 카드가 있을 때만 켜야 함 */
+  fill?: boolean
   className?: string
 }
 
-export function WorkTile({ work, onOpen, featured, className }: WorkTileProps) {
+export function WorkTile({ work, onOpen, featured, fill, className }: WorkTileProps) {
   return (
     <button
       type="button"
@@ -18,7 +20,7 @@ export function WorkTile({ work, onOpen, featured, className }: WorkTileProps) {
       className={cn(
         'group relative block w-full overflow-hidden rounded-2xl bg-black text-left',
         'focus-visible:ring-ring focus-visible:ring-offset-background outline-none focus-visible:ring-2 focus-visible:ring-offset-2',
-        featured ? 'aspect-[4/5] sm:aspect-auto sm:h-full' : 'aspect-[4/5]',
+        fill ? 'aspect-[4/5] sm:aspect-auto sm:h-full' : 'aspect-[4/5]',
         className,
       )}
     >

@@ -15,6 +15,7 @@ export function WorksPage() {
   const [filter, setFilter] = useState<WorkKind | 'all'>('all')
   const [opened, setOpened] = useState<Work | null>(null)
   const list = filter === 'all' ? works : works.filter((w) => w.kind === filter)
+  const hasOthers = list.some((w) => w.kind !== 'personal')
 
   return (
     <div className="mx-auto max-w-6xl px-5 py-12 md:py-16">
@@ -47,9 +48,11 @@ export function WorksPage() {
       <ul className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
         {list.map((w) => {
           const featured = w.kind === 'personal'
+          // 개인작만 남으면 행 높이를 정해 줄 카드가 없어 늘어나는 배치를 쓰지 않음
+          const fill = featured && hasOthers
           return (
-            <li key={w.id} className={cn(featured && 'col-span-2 sm:row-span-2')}>
-              <WorkTile work={w} featured={featured} onOpen={setOpened} />
+            <li key={w.id} className={cn(featured && 'col-span-2', fill && 'sm:row-span-2')}>
+              <WorkTile work={w} featured={featured} fill={fill} onOpen={setOpened} />
             </li>
           )
         })}
