@@ -9,6 +9,8 @@ export const site = {
     'BOOTH 아바타를 바탕으로 얼굴을 다시 다듬고, ARKit 52 페이셜로 표정을 살립니다. 방송 화면에서 오래 봐도 어색하지 않은 얼굴을 목표로 작업해요.',
   profileImage: '/profile.jpg',
   heroImage: '/manuka-a-card.webp',
+  /** 첫 화면 액자에서 반복 재생할 영상 (heroImage가 첫 장면) */
+  heroVideo: '/manuka-a-preview.mp4',
   replyHours: '오전 10시부터 오후 11시까지, 24시간 안에 답변해요',
   programs: ['VSF', 'Meligo', 'Warudo', 'VRChat'],
   links: {
