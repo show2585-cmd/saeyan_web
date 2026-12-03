@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { works, type Work } from '@/entities/work'
 import { InquiryComposer } from '@/features/compose-inquiry'
 import { WorkViewer } from '@/features/view-work'
-import { PageTitle } from '@/shared/ui'
+import { ArtmugNotice, PageTitle } from '@/shared/ui'
 
 const faqs = [
   {
@@ -36,6 +36,7 @@ export function ContactPage() {
       <p className="text-muted-foreground mt-1 text-sm leading-relaxed">
         문의 답변 오전 10시 ~ 오후 11시 · 늦어도 24시간 안에 답변드립니다 (주말과 공휴일은 답변이 늦어질 수 있습니다).
       </p>
+      <ArtmugNotice className="mt-5" />
 
       <div className="mt-10">
         <InquiryComposer onShowExample={showExample} />

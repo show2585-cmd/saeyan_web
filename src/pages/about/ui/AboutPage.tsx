@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 
 import { works, WorkTile } from '@/entities/work'
 import { routePaths, site } from '@/shared/config'
-import { Button, LoopVideo, PageTitle, TiltFrame } from '@/shared/ui'
+import { ArtmugLink, ArtmugNotice, Button, LoopVideo, PageTitle, TiltFrame } from '@/shared/ui'
 
 import { GuideSection } from './GuideSection'
 import { PolicySection } from './PolicySection'
@@ -125,15 +125,23 @@ export function AboutPage() {
 
       {/* 문의 안내 */}
       <section className="mx-auto max-w-6xl px-5 pb-20">
-        <div className="flex flex-col items-start gap-6 rounded-3xl border bg-card p-8 sm:flex-row sm:items-center sm:p-10">
-          <img src={site.profileImage} alt="" className="size-20 shrink-0 rounded-full border object-cover" />
-          <div className="flex-1">
-            <h2 className="text-2xl font-semibold">문의는 아트머그로 받아요</h2>
-            <p className="text-muted-foreground mt-2">{site.replyHours}.</p>
+        <div className="flex flex-col gap-6 rounded-3xl border bg-card p-8 sm:p-10">
+          <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center">
+            <img src={site.profileImage} alt="" className="size-20 shrink-0 rounded-full border object-cover" />
+            <div className="flex-1">
+              <h2 className="text-2xl font-semibold">문의는 아트머그로 받아요</h2>
+              <p className="text-muted-foreground mt-2">{site.replyHours}.</p>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <Button size="lg" variant="outline" asChild>
+                <ArtmugLink>아트머그에서 문의하기</ArtmugLink>
+              </Button>
+              <Button size="lg" asChild>
+                <Link to={routePaths.contact}>예상 견적 내 보기</Link>
+              </Button>
+            </div>
           </div>
-          <Button size="lg" asChild>
-            <Link to={routePaths.contact}>문의 메시지 만들기</Link>
-          </Button>
+          <ArtmugNotice />
         </div>
       </section>
     </>

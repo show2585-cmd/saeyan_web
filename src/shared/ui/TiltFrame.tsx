@@ -15,7 +15,7 @@ interface TiltFrameProps {
  * - 터치 기기(마우스 없음)와 '동작 줄이기' 설정에서는 꺼짐
  * - 리렌더 없이 transform만 바꿔 가볍게 동작
  */
-export function TiltFrame({ children, max = 6, className }: TiltFrameProps) {
+export function TiltFrame({ children, max = 12, className }: TiltFrameProps) {
   const ref = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -33,9 +33,10 @@ export function TiltFrame({ children, max = 6, className }: TiltFrameProps) {
       raf = requestAnimationFrame(() => {
         const r = el.getBoundingClientRect()
         // 액자 중심 기준 -1 ~ 1
-        const x = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (r.width * 1.2)))
-        const y = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / (r.height * 1.2)))
-        el.style.transform = `rotateX(${(-y * max).toFixed(2)}deg) rotateY(${(x * max).toFixed(2)}deg)`
+        const x = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (r.width * 0.9)))
+        const y = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / (r.height * 0.9)))
+        // 기울면서 살짝 떠오름
+        el.style.transform = `rotateX(${(-y * max).toFixed(2)}deg) rotateY(${(x * max).toFixed(2)}deg) scale(1.03)`
       })
     }
     const onLeave = () => {
@@ -53,10 +54,10 @@ export function TiltFrame({ children, max = 6, className }: TiltFrameProps) {
   }, [max])
 
   return (
-    <div className={cn('[perspective:900px]', className)}>
+    <div className={cn('[perspective:700px]', className)}>
       <div
         ref={ref}
-        className="transition-transform duration-300 ease-out will-change-transform [transform-style:preserve-3d]"
+        className="transition-transform duration-200 ease-out will-change-transform [transform-style:preserve-3d]"
       >
         {children}
       </div>
