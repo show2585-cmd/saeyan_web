@@ -1,0 +1,89 @@
+import { useState } from 'react'
+
+import { workKindLabel, type Work } from '@/entities/work'
+import { cn, useReducedMotion } from '@/shared/lib'
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/shared/ui'
+
+interface WorkViewerProps {
+  work: Work | null
+  onClose: () => void
+}
+
+export function WorkViewer({ work, onClose }: WorkViewerProps) {
+  return (
+    <Dialog open={work !== null} onOpenChange={(open) => !open && onClose()}>
+      <DialogContent className="max-h-[92svh] overflow-y-auto p-0 sm:max-w-4xl">
+        {work && <WorkViewerBody key={work.id} work={work} />}
+      </DialogContent>
+    </Dialog>
+  )
+}
+
+function WorkViewerBody({ work }: { work: Work }) {
+  const [index, setIndex] = useState(0)
+  const reduced = useReducedMotion()
+  const current = work.images[index] ?? work.images[0]
+  const label = current.caption ?? work.title
+
+  return (
+    <div className="grid sm:grid-cols-[1.4fr_1fr]">
+      <figure className="m-0 flex min-w-0 flex-col justify-center bg-black">
+        {current.video ? (
+          <video
+            // 다른 영상으로 바꾸면 처음부터 다시 재생
+            key={current.video}
+            src={current.video}
+            poster={current.src}
+            controls
+            muted
+            loop
+            playsInline
+            autoPlay={!reduced}
+            preload="metadata"
+            aria-label={`${work.title} ${label}`}
+            className="max-h-[70svh] w-full object-contain"
+          />
+        ) : (
+          <img src={current.src} alt={label} className="max-h-[70svh] w-full object-contain" />
+        )}
+
+        {work.images.length > 1 && (
+          <div className="flex gap-2 overflow-x-auto p-3" role="tablist" aria-label="보기 선택">
+            {work.images.map((m, i) => (
+              <button
+                key={`${m.src}-${i}`}
+                type="button"
+                role="tab"
+                aria-selected={i === index}
+                aria-label={m.caption ?? `${i + 1}번`}
+                onClick={() => setIndex(i)}
+                className={cn(
+                  'focus-visible:ring-ring relative size-14 shrink-0 overflow-hidden rounded-lg outline-none focus-visible:ring-2',
+                  i === index ? 'ring-mint ring-2' : 'opacity-60 hover:opacity-100',
+                )}
+              >
+                <img src={m.src} alt="" loading="lazy" className="size-full object-cover" />
+                {m.video && (
+                  <span aria-hidden className="absolute inset-0 grid place-items-center bg-black/30">
+                    <svg viewBox="0 0 24 24" className="size-5 fill-white">
+                      <path d="M8 5.5v13l10.5-6.5z" />
+                    </svg>
+                  </span>
+                )}
+              </button>
+            ))}
+          </div>
+        )}
+      </figure>
+      <div className="flex flex-col gap-3 p-6">
+        <p className="text-mint-deep text-sm font-medium">{workKindLabel[work.kind]}</p>
+        <DialogTitle className="font-heading text-2xl">{work.title}</DialogTitle>
+        <DialogDescription className="text-foreground/80 text-base leading-relaxed">{work.description}</DialogDescription>
+        {work.base && <p className="text-muted-foreground text-sm">베이스 아바타: {work.base}</p>}
+        {current.caption && work.images.length > 1 && (
+          <p className="text-muted-foreground text-sm">지금 보는 것: {current.caption}</p>
+        )}
+      </div>
+    </div>
+  )
+}

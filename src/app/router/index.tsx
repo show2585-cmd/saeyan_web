@@ -1,0 +1,24 @@
+import { createBrowserRouter, RouterProvider } from 'react-router-dom'
+
+import { AboutPage } from '@/pages/about'
+import { ContactPage } from '@/pages/contact'
+import { NotFoundPage } from '@/pages/not-found'
+import { WorksPage } from '@/pages/works'
+import { routePaths } from '@/shared/config'
+import { SiteLayout } from '@/widgets/site-layout'
+
+const router = createBrowserRouter([
+  {
+    element: <SiteLayout />,
+    children: [
+      { path: routePaths.about, element: <AboutPage /> },
+      { path: routePaths.works, element: <WorksPage /> },
+      { path: routePaths.contact, element: <ContactPage /> },
+      { path: '*', element: <NotFoundPage /> },
+    ],
+  },
+])
+
+export function AppRouter() {
+  return <RouterProvider router={router} />
+}

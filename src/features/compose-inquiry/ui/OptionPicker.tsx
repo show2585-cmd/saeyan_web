@@ -1,0 +1,210 @@
+import { useEffect, useRef, useState } from 'react'
+
+import { exampleWorkId, optionGroups, won, type OptionGroup } from '@/entities/commission'
+import { cn } from '@/shared/lib'
+
+import { countKey, optionState, type Counts, type InquiryForm } from '../model/form'
+
+const MC2_MSG =
+  'VSF 파일에는 MagicaCloth2를 적용할 수 없어요. 프로그램을 Meligo나 Warudo로 바꾸거나, 파일 추가에서 Meligo 또는 Warudo 파일을 함께 골라 주세요.'
+
+interface OptionPickerProps {
+  form: InquiryForm
+  counts: Counts
+  onChange: (key: string, delta: number) => void
+  onShowExample?: (workId: string) => void
+}
+
+export function OptionPicker({ form, counts, onChange, onShowExample }: OptionPickerProps) {
+  return (
+    <div className="divide-y rounded-xl border">
+      {optionGroups.map((g, gi) => (
+        <OptionGroupItem
+          key={g.title}
+          group={g}
+          gi={gi}
+          form={form}
+          counts={counts}
+          onChange={onChange}
+          onShowExample={onShowExample}
+        />
+      ))}
+    </div>
+  )
+}
+
+function ExampleButton({ workId, onShow }: { workId: string | null; onShow?: (id: string) => void }) {
+  if (!workId || !onShow) return null
+  return (
+    <button
+      type="button"
+      onClick={(e) => {
+        e.stopPropagation()
+        onShow(workId)
+      }}
+      className="text-mint-deep focus-visible:ring-ring rounded text-xs font-medium underline-offset-4 outline-none hover:underline focus-visible:ring-2"
+    >
+      예시 보기
+    </button>
+  )
+}
+
+function OptionGroupItem({
+  group,
+  gi,
+  form,
+  counts,
+  onChange,
+  onShowExample,
+}: {
+  group: OptionGroup
+  gi: number
+  form: InquiryForm
+  counts: Counts
+  onChange: (key: string, delta: number) => void
+  onShowExample?: (workId: string) => void
+}) {
+  const [open, setOpen] = useState(false)
+  const [tip, setTip] = useState(false)
+  const [shake, setShake] = useState(0)
+  const timer = useRef<number | undefined>(undefined)
+  useEffect(() => () => window.clearTimeout(timer.current), [])
+
+  const states = group.rows.map((r) => optionState(group, r.name, form, counts))
+  const blocked = states.some((s) => s.blocked)
+  const total = group.rows.reduce((a, _, ri) => a + (counts[countKey(gi, ri)] || 0), 0)
+  const panelId = `og-${gi}`
+  const tipId = `og-tip-${gi}`
+  const isOpen = open && !blocked
+
+  const toggle = () => {
+    if (blocked) {
+      setShake((n) => n + 1)
+      setTip(true)
+      window.clearTimeout(timer.current)
+      timer.current = window.setTimeout(() => setTip(false), 3200)
+      return
+    }
+    setOpen((o) => !o)
+  }
+
+  return (
+    <div className={cn(isOpen && 'bg-accent/40')}>
+      <div className="flex items-center gap-3 px-4">
+        <button
+          type="button"
+          onClick={toggle}
+          aria-expanded={isOpen}
+          aria-controls={panelId}
+          aria-disabled={blocked || undefined}
+          aria-describedby={blocked ? tipId : undefined}
+          className={cn(
+            'focus-visible:ring-ring flex flex-1 items-center gap-3 rounded-md py-3.5 text-left outline-none focus-visible:ring-2',
+            blocked && 'text-muted-foreground',
+          )}
+        >
+          <span key={shake} className={cn('font-medium', shake > 0 && 'animate-nope')}>
+            {group.title}
+          </span>
+          {blocked && (
+            <span className="bg-muted text-muted-foreground inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs">
+              <svg viewBox="0 0 24 24" className="size-3" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+                <rect x="5" y="11" width="14" height="10" rx="2" />
+                <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+              </svg>
+              VSF 불가
+            </span>
+          )}
+          {total > 0 && <b className="text-mint-deep ml-auto text-sm font-semibold">{total}개 선택</b>}
+          {!blocked && (
+            <span
+              aria-hidden
+              className={cn(
+                'border-muted-foreground size-2 shrink-0 rotate-45 border-r-2 border-b-2 transition-transform',
+                total > 0 ? '' : 'ml-auto',
+                isOpen && '-rotate-[135deg]',
+              )}
+            />
+          )}
+        </button>
+        {blocked && group.title === 'MagicaCloth2' && (
+          <ExampleButton workId={exampleWorkId('MagicaCloth2 첫 세팅')} onShow={onShowExample} />
+        )}
+      </div>
+      <p
+        id={tipId}
+        role="status"
+        className={cn('text-destructive px-4 pb-3 text-sm', !(blocked && tip) && 'sr-only')}
+      >
+        {blocked ? MC2_MSG : ''}
+      </p>
+
+      <ul id={panelId} hidden={!isOpen} className="flex flex-col gap-1 px-4 pb-4">
+        {group.rows.map((r, ri) => {
+          const k = countKey(gi, ri)
+          const s = states[ri]
+          const c = counts[k] || 0
+          const badge = s.blocked || s.included
+          const note =
+            s.limit && s.limit !== Infinity
+              ? '기본 포함 외에 더 필요한 수량만 선택'
+              : s.blocked
+                ? 'Meligo · Warudo용 작업만 가능'
+                : ''
+          const hideControls = s.limit === Infinity || !!s.blocked
+          return (
+            <li key={k} className="bg-card flex flex-wrap items-center gap-x-4 gap-y-2 rounded-lg border px-3 py-2.5">
+              <div className="min-w-0 flex-1">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="text-sm font-medium">{r.name}</span>
+                  {badge && (
+                    <span
+                      className={cn(
+                        'rounded-full px-2 py-0.5 text-xs',
+                        s.blocked ? 'bg-muted text-muted-foreground' : 'bg-accent text-mint-deep',
+                      )}
+                    >
+                      {badge}
+                    </span>
+                  )}
+                  <ExampleButton workId={exampleWorkId(r.name)} onShow={onShowExample} />
+                </div>
+                {r.desc && (
+                  <p className="text-muted-foreground mt-0.5 text-xs leading-relaxed whitespace-pre-line">{r.desc}</p>
+                )}
+                {note && <p className="text-mint-deep mt-0.5 text-xs">{note}</p>}
+              </div>
+              {!hideControls && (
+                <div className="flex items-center gap-2">
+                  <span className="text-muted-foreground text-sm tabular-nums">{won(r.price)}</span>
+                  <div className="flex items-center rounded-full border">
+                    <button
+                      type="button"
+                      onClick={() => onChange(k, -1)}
+                      disabled={!c}
+                      aria-label={`${r.name} 빼기`}
+                      className="focus-visible:ring-ring grid size-8 place-items-center rounded-full text-lg outline-none focus-visible:ring-2 disabled:opacity-30"
+                    >
+                      −
+                    </button>
+                    <output aria-live="polite" className="w-6 text-center text-sm font-semibold tabular-nums">
+                      {c}
+                    </output>
+                    <button
+                      type="button"
+                      onClick={() => onChange(k, 1)}
+                      aria-label={`${r.name} 더하기`}
+                      className="focus-visible:ring-ring grid size-8 place-items-center rounded-full text-lg outline-none focus-visible:ring-2"
+                    >
+                      +
+                    </button>
+                  </div>
+                </div>
+              )}
+            </li>
+          )
+        })}
+      </ul>
+    </div>
+  )
+}

@@ -1,0 +1,65 @@
+import { cn } from '@/shared/lib'
+import { LoopVideo } from '@/shared/ui'
+
+import { workKindLabel, type Work } from '../model/types'
+
+interface WorkTileProps {
+  work: Work
+  onOpen?: (work: Work) => void
+  featured?: boolean
+  className?: string
+}
+
+export function WorkTile({ work, onOpen, featured, className }: WorkTileProps) {
+  return (
+    <button
+      type="button"
+      onClick={() => onOpen?.(work)}
+      className={cn(
+        'group relative block w-full overflow-hidden rounded-2xl bg-black text-left',
+        'focus-visible:ring-ring focus-visible:ring-offset-background outline-none focus-visible:ring-2 focus-visible:ring-offset-2',
+        featured ? 'aspect-[4/5] sm:aspect-auto sm:h-full' : 'aspect-[4/5]',
+        className,
+      )}
+    >
+      {work.preview ? (
+        <LoopVideo
+          src={work.preview}
+          poster={work.cover}
+          className={cn(
+            'absolute inset-0 h-full w-full transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none',
+            work.coverFit === 'contain' ? 'object-contain pb-10' : 'object-cover',
+          )}
+        />
+      ) : (
+        <img
+          src={work.cover}
+          alt=""
+          loading="lazy"
+          className={cn(
+            'absolute inset-0 h-full w-full transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none',
+            work.coverFit === 'contain' ? 'object-contain pb-10' : 'object-cover',
+          )}
+        />
+      )}
+      <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 bg-gradient-to-t from-black/75 to-transparent p-4 pt-12 text-white">
+        <span>
+          <span className="block text-xs text-white/75">{workKindLabel[work.kind]}</span>
+          <span className={cn('font-heading block font-semibold', featured ? 'text-2xl' : 'text-base')}>
+            {work.title}
+          </span>
+        </span>
+        {work.status && (
+          <span
+            className={cn(
+              'shrink-0 rounded-full px-2.5 py-0.5 text-xs font-medium',
+              work.status === 'available' ? 'bg-mint text-[#12332a]' : 'bg-white/20 text-white',
+            )}
+          >
+            {work.status === 'available' ? '판매 중' : '판매 완료'}
+          </span>
+        )}
+      </span>
+    </button>
+  )
+}
