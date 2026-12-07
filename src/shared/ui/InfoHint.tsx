@@ -42,8 +42,8 @@ export function InfoHint({ title, children, className }: InfoHintProps) {
           onPointerLeave={hoverClose}
           onClick={(e) => e.stopPropagation()}
           className={cn(
-            'text-muted-foreground hover:text-mint-deep focus-visible:ring-ring inline-grid size-5 shrink-0 place-items-center rounded-full align-middle outline-none focus-visible:ring-2',
-            open && 'text-mint-deep',
+            'text-muted-foreground hover:text-point focus-visible:ring-ring inline-grid size-5 shrink-0 place-items-center rounded-full align-middle outline-none focus-visible:ring-2',
+            open && 'text-point',
             className,
           )}
         >

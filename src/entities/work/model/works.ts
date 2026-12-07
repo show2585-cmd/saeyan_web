@@ -15,12 +15,13 @@ export const works: Work[] = [
       ...[1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => ({ src: `/manuka-a-${n}.webp`, caption: `이미지 ${n}` })),
     ],
     description:
-      '성형과 페이셜을 마친 개인작이에요. 한 분께만 판매하고, 헤어와 의상은 원하시는 걸로 입혀 드려요.',
+      '성형과 페이셜을 마친 1인 한정 개인작이에요. 헤어와 의상은 원하시는 걸로 입혀 드려요.',
   },
   {
     id: 'magica',
     title: 'MagicaCloth2 물리',
     kind: 'example',
+    category: '물리',
     cover: '/magica-card.webp',
     preview: '/magica-preview.mp4',
     images: [
@@ -34,6 +35,7 @@ export const works: Work[] = [
     id: 'eye-jiggle',
     title: '뽀잉눈',
     kind: 'example',
+    category: '외형 · 연출',
     cover: '/eye-jiggle-thumb.webp',
     preview: '/eye-jiggle-preview.mp4',
     images: [{ src: '/eye-jiggle.webp', video: '/eye-jiggle.mp4' }],
@@ -43,6 +45,7 @@ export const works: Work[] = [
     id: 'eye-smile',
     title: '반응형 눈웃음',
     kind: 'example',
+    category: '외형 · 연출',
     cover: '/eye-smile-card.webp',
     preview: '/eye-smile-preview.mp4',
     images: [{ src: '/eye-smile.webp', video: '/eye-smile.mp4' }],
@@ -52,9 +55,9 @@ export const works: Work[] = [
     id: 'ear-pendulum',
     title: '동물 귀 페이셜 연동',
     kind: 'example',
+    category: '외형 · 연출',
     cover: '/ear-pendulum-card.webp',
     preview: '/ear-pendulum-preview.mp4',
-    coverFit: 'contain',
     images: [{ src: '/ear-pendulum.webp', video: '/ear-pendulum.mp4' }],
     description: '표정에 맞춰 동물 귀가 함께 움직여요.',
   },
@@ -62,6 +65,7 @@ export const works: Work[] = [
     id: 'twotone',
     title: '투톤 헤어',
     kind: 'example',
+    category: '텍스쳐',
     cover: '/twotone-front.webp',
     coverFit: 'contain',
     images: [
@@ -74,6 +78,7 @@ export const works: Work[] = [
     id: 'bridge',
     title: '브릿지',
     kind: 'example',
+    category: '텍스쳐',
     cover: '/bridge-front.webp',
     coverFit: 'contain',
     images: [
@@ -86,6 +91,7 @@ export const works: Work[] = [
     id: 'gradation',
     title: '그라데이션',
     kind: 'example',
+    category: '텍스쳐',
     cover: '/gradation-front.webp',
     coverFit: 'contain',
     images: [

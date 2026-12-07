@@ -2,9 +2,8 @@ import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react'
 
 import { reviewGifts, sets, singleTypes, TermHint, won, type GlossaryTerm } from '@/entities/commission'
 import { cn, copyText, useCountUp } from '@/shared/lib'
-import { Button, Input, Label, Textarea } from '@/shared/ui'
+import { Button, DmButtons, Input, Label, Textarea } from '@/shared/ui'
 
-import { openArtmugInquiry, UNAVAILABLE_MSG } from '../model/artmug'
 import {
   inquiryText,
   kinds,
@@ -45,17 +44,13 @@ export function InquiryComposer({ onShowExample }: InquiryComposerProps) {
   const [step, setStep] = useState(0)
   const [dir, setDir] = useState<'fwd' | 'back' | null>(null)
   const [copyResult, setCopyResult] = useState<CopyResult>(null)
-  const [inquiryStatus, setInquiryStatus] = useState('')
   const [pendingFocus, setPendingFocus] = useState<{ id: string; moveFocus: boolean } | null>(null)
   const progressRef = useRef<HTMLOListElement>(null)
   const stepRef = useRef<HTMLElement>(null)
   const manualRef = useRef<HTMLTextAreaElement>(null)
-  const cancelInquiry = useRef<() => void>(() => {})
   const total = useCountUp(result.total)
   const last = steps.length - 1
   const fid = (name: string) => `${id}-${name}`
-
-  useEffect(() => () => cancelInquiry.current(), [])
 
   // 단계 이동 뒤 포커스: 단계 영역 또는 비어 있는 칸
   useEffect(() => {
@@ -95,7 +90,6 @@ export function InquiryComposer({ onShowExample }: InquiryComposerProps) {
   const onCopy = async () => {
     const ok = await copyText(message)
     setCopyResult({ ok, text: message })
-    setInquiryStatus('')
   }
 
   useEffect(() => {
@@ -104,12 +98,6 @@ export function InquiryComposer({ onShowExample }: InquiryComposerProps) {
       manualRef.current?.select()
     }
   }, [copyResult])
-
-  const onInquiry = () => {
-    cancelInquiry.current()
-    setInquiryStatus('')
-    cancelInquiry.current = openArtmugInquiry(() => setInquiryStatus(UNAVAILABLE_MSG))
-  }
 
   const stepSection = (n: number, children: React.ReactNode) =>
     step === n ? (
@@ -314,7 +302,7 @@ export function InquiryComposer({ onShowExample }: InquiryComposerProps) {
                       key={m.field}
                       type="button"
                       onClick={() => go(m.step, fid(m.field))}
-                      className="border-mint-deep text-mint-deep focus-visible:ring-ring rounded-full border px-3 py-0.5 font-medium outline-none focus-visible:ring-2"
+                      className="border-point text-point focus-visible:ring-ring rounded-full border px-3 py-0.5 font-medium outline-none focus-visible:ring-2"
                     >
                       {m.label}
                     </button>
@@ -339,7 +327,7 @@ export function InquiryComposer({ onShowExample }: InquiryComposerProps) {
               >
                 <p role="status" className={cn('text-sm font-medium', !copyResult.ok && 'text-destructive')}>
                   {copyResult.ok
-                    ? "복사했습니다. 아래 '작가에게 문의하기'를 눌러 붙여 넣어 주세요."
+                    ? '복사했습니다. 아래 버튼으로 문의 창을 열어 붙여 넣어 주세요.'
                     : '복사가 막혀 있습니다. 아래 글을 직접 복사해 주세요.'}
                 </p>
                 {!copyResult.ok && (
@@ -358,14 +346,7 @@ export function InquiryComposer({ onShowExample }: InquiryComposerProps) {
                     />
                   </div>
                 )}
-                <Button type="button" size="lg" variant="outline" onClick={onInquiry}>
-                  작가에게 문의하기
-                </Button>
-                {inquiryStatus && (
-                  <p role="status" className="text-muted-foreground text-sm">
-                    {inquiryStatus}
-                  </p>
-                )}
+                <DmButtons />
               </div>
             )}
           </>,

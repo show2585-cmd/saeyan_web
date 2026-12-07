@@ -16,7 +16,7 @@ export function GuideSection() {
             const Icon = environmentIcons[e.key]
             return (
               <div key={e.key} className="grid grid-cols-[1.25rem_6.5rem_1fr] items-start gap-3 py-4">
-                <Icon aria-hidden className="text-mint-deep mt-0.5 size-5" strokeWidth={1.75} />
+                <Icon aria-hidden className="text-point mt-0.5 size-5" strokeWidth={1.75} />
                 <dt className="text-muted-foreground text-sm leading-6">{e.term}</dt>
                 <dd className="m-0 text-sm leading-6">{e.desc}</dd>
               </div>
@@ -36,13 +36,13 @@ export function GuideSection() {
               <ul className="mt-3 flex flex-col gap-2 text-sm">
                 {g.bad.map((t) => (
                   <li key={t} className="text-muted-foreground flex gap-2">
-                    <X aria-label="이렇게 말고" className="text-destructive/80 mt-0.5 size-4 shrink-0" />
+                    <X role="img" aria-label="이렇게 말고" className="text-destructive/80 mt-0.5 size-4 shrink-0" />
                     <span>"{t}"</span>
                   </li>
                 ))}
                 {g.good.map((t) => (
                   <li key={t} className="flex gap-2">
-                    <Check aria-label="이렇게" className="text-mint-deep mt-0.5 size-4 shrink-0" />
+                    <Check role="img" aria-label="이렇게" className="text-point mt-0.5 size-4 shrink-0" />
                     <span>"{t}"</span>
                   </li>
                 ))}

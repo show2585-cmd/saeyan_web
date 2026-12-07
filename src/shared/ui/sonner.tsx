@@ -13,8 +13,8 @@ const Toaster = ({ ...props }: ToasterProps) => {
       offset={{ top: 80 }}
       mobileOffset={{ top: 76 }}
       icons={{
-        success: <CircleCheckIcon className="text-mint-deep size-5" />,
-        info: <InfoIcon className="text-mint-deep size-5" />,
+        success: <CircleCheckIcon className="text-point size-5" />,
+        info: <InfoIcon className="text-point size-5" />,
         warning: <TriangleAlertIcon className="size-5 text-amber-600" />,
         error: <OctagonXIcon className="text-destructive size-5" />,
         loading: <Loader2Icon className="size-5 animate-spin" />,
@@ -45,7 +45,7 @@ const Toaster = ({ ...props }: ToasterProps) => {
 }
 
 /** 아직 준비 중인 기능을 눌렀을 때. 같은 토스트가 겹쳐 쌓이지 않게 id를 고정 */
-function toastComingSoon(description = '아트머그 작가 페이지를 준비하고 있어요. 조금만 기다려 주세요.') {
+function toastComingSoon(description = '준비하고 있어요. 조금만 기다려 주세요.') {
   toast('Coming soon', {
     id: 'coming-soon',
     description,

@@ -1,0 +1,59 @@
+import { Link } from 'react-router-dom'
+
+import { routePaths } from '@/shared/config'
+import { Button, PageTitle } from '@/shared/ui'
+
+import { GuideSection } from './GuideSection'
+import { PolicySection } from './PolicySection'
+import { ProcessSection } from './ProcessSection'
+
+/** 위쪽 바로가기: 긴 안내에서 필요한 부분으로 바로 이동 */
+const jumps = [
+  { id: 'process-title', label: '진행 과정' },
+  { id: 'period-title', label: '작업 기간' },
+  { id: 'refund-title', label: '환불 정책' },
+  { id: 'env-title', label: '작업 환경' },
+  { id: 'request-title', label: '요청 방법' },
+]
+
+/** 커미션을 맡기기 전에 확인할 것: 진행 과정, 작업 기간 · 환불, 작업 환경 · 요청 방법 */
+export function GuidePage() {
+  return (
+    <>
+      <PageTitle name="안내" />
+      <div className="mx-auto max-w-6xl px-5 pt-12 pb-10 md:pt-16 md:pb-14">
+        <h1 className="text-4xl font-bold tracking-[-0.03em] sm:text-5xl">커미션 안내</h1>
+        <p className="text-muted-foreground mt-4 max-w-xl leading-relaxed">
+          진행 순서와 작업 기간, 환불 정책, 요청 방법을 정리했어요. 문의 전에 한 번 읽어 주세요.
+        </p>
+        <nav aria-label="안내 바로가기" className="mt-8 flex flex-wrap gap-2">
+          {jumps.map((j) => (
+            <a
+              key={j.id}
+              href={`#${j.id}`}
+              className="bg-card hover:border-point hover:text-point rounded-full border px-4 py-2 text-sm font-medium transition-colors"
+            >
+              {j.label}
+            </a>
+          ))}
+        </nav>
+      </div>
+
+      <ProcessSection />
+      <PolicySection />
+      <GuideSection />
+
+      <section className="mx-auto max-w-6xl px-5 pb-20">
+        <div className="bg-card flex flex-col items-start justify-between gap-5 rounded-3xl border p-8 sm:flex-row sm:items-center sm:p-10">
+          <div>
+            <h2 className="text-2xl font-bold tracking-[-0.02em]">준비가 되셨다면</h2>
+            <p className="text-muted-foreground mt-2">원하는 구성을 골라 예상 견적을 먼저 확인해 보세요.</p>
+          </div>
+          <Button size="lg" className="rounded-full px-6" asChild>
+            <Link to={routePaths.contact}>견적 내고 문의하기</Link>
+          </Button>
+        </div>
+      </section>
+    </>
+  )
+}

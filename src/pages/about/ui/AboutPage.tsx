@@ -1,147 +1,147 @@
-import { PenTool, ScanFace, Shirt } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
-import { works, WorkTile } from '@/entities/work'
 import { routePaths, site } from '@/shared/config'
-import { ArtmugLink, ArtmugNotice, Button, LoopVideo, PageTitle, TiltFrame } from '@/shared/ui'
+import { Button, LoopVideo, PageTitle, SocialLinks, TiltFrame } from '@/shared/ui'
 
-import { GuideSection } from './GuideSection'
-import { PolicySection } from './PolicySection'
-import { ProcessSection } from './ProcessSection'
-
-/** 하는 일. 순서는 아래 진행 과정에서 번호로 보여 주므로 여기는 아이콘만 */
+/** 작업 소개: 커미션 페이지 아이콘과 같은 그림. 다섯 가지를 같은 모양으로 가로 배치 (원래 홈처럼 사각 아이콘 칸). 가격은 안내 페이지 */
 const crafts = [
   {
-    icon: PenTool,
-    title: '성형',
-    body: '블렌더에서 베이스 아바타의 눈, 코, 입, 턱선을 다시 다듬어요. 같은 아바타라도 한눈에 다른 사람처럼 보이게 만듭니다.',
+    title: '블렌더 성형',
+    body: '원하는 인상에 맞춰 섬세하게 다듬어요',
+    paths: ['M12 3c-4 0-7 3.2-7 8 0 4 2.8 7.5 7 10 4.2-2.5 7-6 7-10 0-4.8-3-8-7-8z', 'M9 11h.01M15 11h.01M9.5 15c1.4 1 3.6 1 5 0'],
   },
   {
-    icon: ScanFace,
-    title: '페이셜',
-    body: 'ARKit 52 쉐이프키를 하나씩 만들어 아이폰 페이스 트래킹에 맞춰요. 눈 깜빡임과 입 모양이 방송 중에 자연스럽게 따라옵니다.',
+    title: 'ARKit 52 페이셜',
+    body: '52가지 표정을 하나하나 만들어요',
+    paths: ['M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0', 'M8 14.5c1 1.4 2.4 2 4 2s3-.6 4-2M9 9.5h.01M15 9.5h.01'],
   },
   {
-    icon: Shirt,
-    title: '헤어, 의상, 물리',
-    body: '고른 헤어와 의상을 체형에 맞게 입히고 흔들림을 설정해요. SpringBone이 기본이고, MagicaCloth2도 적용할 수 있어요.',
+    title: '물리 세팅',
+    body: '자연스러운 흔들림으로 완성해요',
+    paths: ['M5 4c3 2 3 6 0 8s-3 6 0 8M12 4c3 2 3 6 0 8s-3 6 0 8M19 4c3 2 3 6 0 8s-3 6 0 8'],
+  },
+  {
+    title: '단계별 수정 3회',
+    body: '성형 · 페이셜마다 컨펌하며 진행해요',
+    paths: ['M4 6h16M4 12h10M4 18h7', 'M15 17l2 2 4-4'],
+  },
+  {
+    title: '프로그램 작동 확인',
+    body: '선택하신 프로그램에서 표정과 물리 효과를 확인해요',
+    paths: ['M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z', 'M8 21h8m-4-4v4m-3-11 2 2 4-4'],
   },
 ]
 
 export function AboutPage() {
-  const recent = works.slice(0, 4)
-
   return (
     <>
       <PageTitle />
       {/* 첫 화면 */}
-      <section className="mx-auto grid max-w-6xl items-center gap-10 px-5 pt-10 pb-16 md:grid-cols-[1.1fr_1fr] md:pt-16 md:pb-24">
+      <section className="mx-auto grid max-w-6xl items-center gap-12 px-5 pt-10 pb-14 md:grid-cols-[1.15fr_1fr] md:gap-16 md:pt-12 md:pb-20">
         <div className="order-2 md:order-1">
-          <h1 className="font-heading text-6xl leading-none font-bold tracking-tight sm:text-7xl md:text-8xl">
-            {site.name}
+          <h1 className="text-[clamp(1.75rem,3.2vw,2.5rem)] leading-[1.3] font-bold tracking-[-0.03em]">
+            {site.tagline}
           </h1>
-          <p className="font-heading mt-6 max-w-md text-2xl leading-snug sm:text-[28px]">{site.tagline}</p>
-          <p className="text-muted-foreground mt-5 max-w-lg leading-relaxed">{site.intro}</p>
+          <p className="text-muted-foreground mt-6 max-w-[34rem] text-[17px] leading-relaxed">{site.intro}</p>
+
           <div className="mt-8 flex flex-wrap gap-3">
-            <Button size="lg" asChild>
-              <Link to={routePaths.contact}>작업 문의하기</Link>
+            <Button size="lg" className="rounded-full px-6" asChild>
+              <Link to={routePaths.contact}>견적 내고 문의하기</Link>
             </Button>
-            <Button size="lg" variant="outline" asChild>
-              <Link to={routePaths.works}>작업물 보기</Link>
+            <Button size="lg" variant="outline" className="rounded-full px-6" asChild>
+              <Link to={routePaths.works}>포트폴리오 보기</Link>
             </Button>
           </div>
+
+          {/* 지원 프로그램 · 답변 시간: 박스 없이 버튼 아래 짧은 두 줄 */}
+          <dl className="text-muted-foreground mt-8 grid max-w-[34rem] grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-sm">
+            <dt>지원 프로그램</dt>
+            <dd className="text-foreground m-0 font-medium">{site.programs.join(' · ')}</dd>
+            <dt>문의 답변</dt>
+            <dd className="text-foreground m-0">{site.replyHours}</dd>
+          </dl>
         </div>
 
         <div className="order-1 flex justify-center md:order-2 md:justify-end">
-          {/* 기울어지는 액자 안에서 페이셜 영상이 반복 재생됨 */}
-          {/* 아치 모양 clip-path가 box-shadow를 잘라내므로, 바깥에서 drop-shadow로 모양을 따라 그림자를 줌 */}
-          <TiltFrame className="w-[min(78vw,380px)] drop-shadow-[0_22px_28px_rgb(31_43_43/0.28)] dark:drop-shadow-[0_22px_28px_rgb(0_0_0/0.6)]">
-            <figure
-              className="arch-reveal m-0 rounded-t-[999px] rounded-b-3xl p-[6px]"
-              style={{ background: 'var(--hair)' }}
-            >
-              <LoopVideo
-                src={site.heroVideo}
-                poster={site.heroImage}
-                className="aspect-[4/5] w-full rounded-t-[999px] rounded-b-[20px] bg-black object-cover"
-              />
-              <figcaption className="sr-only">새얀이 작업한 아바타 마누카 A의 페이셜 영상</figcaption>
+          {/* 기울어지는 액자 안에서 페이셜 영상이 반복 재생됨. */}
+          <TiltFrame max={8} className="w-[min(78vw,360px)]">
+            <figure className="m-0">
+              <div
+                className="frame-reveal rounded-[28px] p-[5px] shadow-[0_24px_48px_-12px_rgb(37_53_77/0.35)] dark:shadow-[0_24px_48px_-12px_rgb(0_0_0/0.7)]"
+                style={{ background: 'var(--hair)' }}
+              >
+                <LoopVideo
+                  src={site.heroVideo}
+                  poster={site.heroImage}
+                  className="aspect-[4/5] w-full rounded-[23px] bg-black object-cover"
+                />
+              </div>
+              <figcaption className="sr-only">마누카 A 페이셜 시연 영상</figcaption>
             </figure>
           </TiltFrame>
         </div>
       </section>
 
-      {/* 하는 일 */}
-      <section className="border-y bg-card" aria-labelledby="crafts-title">
-        <div className="mx-auto max-w-6xl px-5 py-16 md:py-20">
-          <h2 id="crafts-title" className="text-3xl font-semibold">
-            이런 작업을 해요
-          </h2>
-          <ul className="mt-10 grid gap-10 md:grid-cols-3 md:gap-8">
-            {crafts.map((c) => (
-              <li key={c.title} className="flex flex-col gap-3">
-                <span
-                  aria-hidden
-                  className="grid size-14 place-items-center rounded-2xl p-[2px]"
-                  style={{ background: 'var(--hair)' }}
-                >
-                  <span className="bg-card grid size-full place-items-center rounded-[14px]">
-                    <c.icon className="text-mint-deep size-6" strokeWidth={1.75} />
-                  </span>
-                </span>
-                <h3 className="text-xl font-semibold">{c.title}</h3>
-                <p className="text-muted-foreground leading-relaxed">{c.body}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* 최근 작업 */}
-      <section className="mx-auto max-w-6xl px-5 py-16 md:py-20">
-        <div>
+      {/* 작업 소개 */}
+      <section className="bg-card border-y" aria-labelledby="crafts-title">
+        <div className="mx-auto max-w-6xl px-5 py-14 md:py-20">
           <div className="flex items-baseline justify-between gap-4">
-            <h2 className="text-3xl font-semibold">최근 작업</h2>
-            <Link to={routePaths.works} className="text-mint-deep text-sm font-medium underline-offset-4 hover:underline">
-              작업물 전체 보기
+            <h2 id="crafts-title" className="text-2xl font-bold sm:text-3xl tracking-[-0.02em]">
+              이런 작업을 해요
+            </h2>
+            <Link to={routePaths.guide} className="text-point text-sm font-semibold underline-offset-4 hover:underline">
+              진행 과정과 정책 보기 →
             </Link>
           </div>
-          <ul className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-            {recent.map((w, i) => (
-              <li key={w.id} className={i >= 2 ? (i === 3 ? 'hidden lg:block' : 'max-sm:hidden') : undefined}>
-                <Link to={routePaths.works} className="block rounded-2xl" tabIndex={-1} aria-hidden>
-                  <WorkTile work={w} className="pointer-events-none" />
-                </Link>
+          <ul className="mt-8 grid grid-cols-5 gap-1.5 sm:mt-10 sm:grid-cols-2 sm:gap-8 lg:grid-cols-5 lg:gap-6">
+            {crafts.map((c) => (
+              <li key={c.title} className="flex flex-col items-center gap-2 text-center sm:items-start sm:gap-3 sm:text-left">
+                <span
+                  aria-hidden
+                  className="grid size-12 place-items-center rounded-2xl p-[2px] sm:size-14"
+                  style={{ background: 'var(--hair)' }}
+                >
+                  <span className="bg-card grid size-full place-items-center rounded-[calc(var(--radius-2xl)-2px)]">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth={1.5}
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className="text-point size-6"
+                    >
+                      {c.paths.map((d) => (
+                        <path key={d} d={d} />
+                      ))}
+                    </svg>
+                  </span>
+                </span>
+                <h3 className="text-[12px] leading-snug font-bold sm:mt-1 sm:text-lg sm:tracking-[-0.01em]">{c.title}</h3>
+                {/* 모바일은 칸이 좁아 설명 없이 아이콘과 제목만 */}
+                <p className="text-muted-foreground hidden leading-relaxed sm:block">{c.body}</p>
               </li>
             ))}
           </ul>
         </div>
-
       </section>
 
-      <ProcessSection />
-      <PolicySection />
-      <GuideSection />
-
       {/* 문의 안내 */}
-      <section className="mx-auto max-w-6xl px-5 pb-20">
+      <section className="mx-auto max-w-6xl px-5 pt-14 pb-20 md:pt-16">
         <div className="flex flex-col gap-6 rounded-3xl border bg-card p-8 sm:p-10">
           <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center">
             <img src={site.profileImage} alt="" className="size-20 shrink-0 rounded-full border object-cover" />
             <div className="flex-1">
-              <h2 className="text-2xl font-semibold">문의는 아트머그로 받아요</h2>
-              <p className="text-muted-foreground mt-2">{site.replyHours}.</p>
+              <h2 className="text-2xl font-bold tracking-[-0.02em]">작업 문의</h2>
+              <p className="text-muted-foreground mt-2">견적을 복사해 디스코드나 X DM으로 보내 주세요.</p>
             </div>
-            <div className="flex flex-wrap gap-3">
-              <Button size="lg" variant="outline" asChild>
-                <ArtmugLink>아트머그에서 문의하기</ArtmugLink>
-              </Button>
-              <Button size="lg" asChild>
-                <Link to={routePaths.contact}>예상 견적 내 보기</Link>
+            <div className="flex flex-wrap items-center gap-3">
+              <SocialLinks className="gap-2.5" />
+              <Button size="lg" className="rounded-full px-6" asChild>
+                <Link to={routePaths.contact}>견적 내고 문의하기</Link>
               </Button>
             </div>
           </div>
-          <ArtmugNotice />
         </div>
       </section>
     </>

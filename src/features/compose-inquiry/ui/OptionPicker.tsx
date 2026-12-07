@@ -42,7 +42,7 @@ function ExampleButton({ workId, onShow }: { workId: string | null; onShow?: (id
         e.stopPropagation()
         onShow(workId)
       }}
-      className="text-mint-deep focus-visible:ring-ring rounded text-xs font-medium underline-offset-4 outline-none hover:underline focus-visible:ring-2"
+      className="text-point focus-visible:ring-ring rounded text-xs font-medium underline-offset-4 outline-none hover:underline focus-visible:ring-2"
     >
       예시 보기
     </button>
@@ -115,7 +115,7 @@ function OptionGroupItem({
               VSF 불가
             </span>
           )}
-          {total > 0 && <b className="text-mint-deep ml-auto text-sm font-semibold">{total}개 선택</b>}
+          {total > 0 && <b className="text-point ml-auto text-sm font-semibold">{total}개 선택</b>}
           {!blocked && (
             <span
               aria-hidden
@@ -165,7 +165,7 @@ function OptionGroupItem({
                     <span
                       className={cn(
                         'rounded-full px-2 py-0.5 text-xs',
-                        s.blocked ? 'bg-muted text-muted-foreground' : 'bg-accent text-mint-deep',
+                        s.blocked ? 'bg-muted text-muted-foreground' : 'bg-accent text-point',
                       )}
                     >
                       {badge}
@@ -176,7 +176,7 @@ function OptionGroupItem({
                 {r.desc && (
                   <p className="text-muted-foreground mt-0.5 text-xs leading-relaxed whitespace-pre-line">{r.desc}</p>
                 )}
-                {note && <p className="text-mint-deep mt-0.5 text-xs">{note}</p>}
+                {note && <p className="text-point mt-0.5 text-xs">{note}</p>}
               </div>
               {!hideControls && (
                 <div className="flex items-center gap-2">

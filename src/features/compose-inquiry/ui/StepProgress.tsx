@@ -21,7 +21,7 @@ export const StepProgress = forwardRef<HTMLOListElement, StepProgressProps>(func
       <span
         aria-hidden
         className="absolute top-4 left-[10%] h-0.5 rounded-full transition-[width] duration-300 motion-reduce:transition-none"
-        style={{ width: `${p * 80}%`, background: 'linear-gradient(90deg, var(--peach), var(--mint))' }}
+        style={{ width: `${p * 80}%`, background: 'linear-gradient(90deg, var(--sky), var(--lav))' }}
       />
       {steps.map((name, i) => {
         const state = i === current ? 'current' : i < current ? 'done' : 'todo'
@@ -37,8 +37,8 @@ export const StepProgress = forwardRef<HTMLOListElement, StepProgressProps>(func
                 aria-hidden
                 className={cn(
                   'grid size-8 place-items-center rounded-full border-2 text-sm font-semibold transition-colors',
-                  state === 'current' && 'border-mint-deep bg-mint-deep text-background',
-                  state === 'done' && 'border-mint bg-accent text-mint-deep',
+                  state === 'current' && 'border-point bg-point text-background',
+                  state === 'done' && 'border-lav bg-accent text-point',
                   state === 'todo' && 'border-border bg-background text-muted-foreground',
                 )}
               >

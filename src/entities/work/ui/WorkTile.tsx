@@ -44,9 +44,10 @@ export function WorkTile({ work, onOpen, featured, fill, className }: WorkTilePr
           )}
         />
       )}
-      <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 bg-gradient-to-t from-black/75 to-transparent p-4 pt-12 text-white">
+      <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 bg-gradient-to-t from-black/85 via-black/45 to-transparent p-4 pt-16 text-white">
         <span>
-          <span className="block text-xs text-white/75">{workKindLabel[work.kind]}</span>
+          {/* 분류는 개인작에만. 연출 예시는 필터가 이미 말해 줌 */}
+          {work.kind === 'personal' && <span className="block text-xs text-white">{workKindLabel[work.kind]}</span>}
           <span className={cn('font-heading block font-semibold', featured ? 'text-2xl' : 'text-base')}>
             {work.title}
           </span>
@@ -55,7 +56,7 @@ export function WorkTile({ work, onOpen, featured, fill, className }: WorkTilePr
           <span
             className={cn(
               'shrink-0 rounded-full px-2.5 py-0.5 text-xs font-medium',
-              work.status === 'available' ? 'bg-mint text-[#12332a]' : 'bg-white/20 text-white',
+              work.status === 'available' ? 'bg-lav text-[#25354d]' : 'bg-white/20 text-white',
             )}
           >
             {work.status === 'available' ? '판매 중' : '판매 완료'}

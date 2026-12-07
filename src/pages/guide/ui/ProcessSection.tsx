@@ -1,4 +1,4 @@
-import { RotateCcw } from 'lucide-react'
+import { RotateCcw, Route } from 'lucide-react'
 
 import { processSteps } from '@/entities/commission'
 import { cn } from '@/shared/lib'
@@ -12,7 +12,7 @@ export function ProcessSection() {
   return (
     <section className="bg-card border-y" aria-labelledby="process-title">
       <div className="mx-auto max-w-6xl px-5 py-16 md:py-20">
-        <SectionHeading id="process-title" title="진행 과정">
+        <SectionHeading id="process-title" icon={Route} title="진행 과정">
           각 단계는 최종 컨펌 후 다음 단계로 넘어가요.
         </SectionHeading>
 
@@ -42,10 +42,10 @@ export function ProcessSection() {
                 <span
                   className={cn(
                     'bg-background relative grid size-12 shrink-0 place-items-center rounded-full border',
-                    (i === 0 || i === last) && 'border-mint-deep',
+                    (i === 0 || i === last) && 'border-point',
                   )}
                 >
-                  <Icon aria-hidden className="text-mint-deep size-5" strokeWidth={1.75} />
+                  <Icon aria-hidden className="text-point size-5" strokeWidth={1.75} />
                 </span>
                 <div className="flex flex-col gap-1 pt-1 lg:items-center lg:pt-0">
                   <span className="text-muted-foreground font-heading text-sm tabular-nums">
@@ -54,7 +54,7 @@ export function ProcessSection() {
                   <h3 className="font-semibold">{step.title}</h3>
                   <p className="text-muted-foreground text-sm leading-relaxed">{step.desc}</p>
                   {revisions && (
-                    <span className="bg-accent text-mint-deep mt-1 inline-flex w-fit items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium">
+                    <span className="bg-accent text-point mt-1 inline-flex w-fit items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium">
                       <RotateCcw aria-hidden className="size-3" />
                       수정 {revisions}회
                     </span>

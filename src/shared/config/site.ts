@@ -4,15 +4,15 @@
 export const site = {
   name: '새얀',
   nameEn: 'SAEYAN',
-  tagline: '블렌더로 버튜버 아바타의 얼굴과 표정을 만듭니다.',
+  tagline: '원하는 얼굴, 같이 만들어요.',
   intro:
-    'BOOTH 아바타를 바탕으로 얼굴을 다시 다듬고, ARKit 52 페이셜로 표정을 살립니다. 방송 화면에서 오래 봐도 어색하지 않은 얼굴을 목표로 작업해요.',
+    '오래 봐도 마음에 드는 얼굴이 되도록 함께 맞춰 가요.',
   profileImage: '/profile.jpg',
   heroImage: '/manuka-a-card.webp',
   /** 첫 화면 액자에서 반복 재생할 영상 (heroImage가 첫 장면) */
   heroVideo: '/manuka-a-preview.mp4',
   replyHours: '오전 10시부터 오후 11시까지, 24시간 안에 답변해요',
-  programs: ['VSF', 'Meligo', 'Warudo', 'VRChat'],
+  programs: ['VSF', 'Meligo', 'Warudo'],
   links: {
     /**
      * 아트머그 작가 페이지 주소. 아직 등록 전이면 null로 두세요.
@@ -20,5 +20,11 @@ export const site = {
      */
     artmug: null as string | null,
     booth: 'https://booth.pm',
+    /** 바깥 채널. 주소가 아직 없으면 null — 누르면 "준비 중" 토스트만 떠요 */
+    x: 'https://x.com/heysaeyan' as string | null,
+    discord: 'https://discord.com/users/1558850714237673586' as string | null,
+    crepe: null as string | null,
+    postype: null as string | null,
+    connex: null as string | null,
   },
 } as const

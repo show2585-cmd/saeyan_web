@@ -56,7 +56,7 @@ export const optionGroups: OptionGroup[] = [
       { name: '비전용 의상 (1개)', desc: '체형에 맞춰 수정 · 복잡한 의상은 상담 후 조정', price: 30000 },
       {
         name: '바디 교체',
-        desc: '바디로 사용할 아바타는 작가가 보유하지 않은 경우 BOOTH 선물하기로 보내 주세요',
+        desc: '바디로 사용할 아바타는 제가 보유하지 않은 경우 BOOTH 선물하기로 보내 주세요',
         price: 20000,
       },
       { name: '액세서리 (1개)', price: 5000 },

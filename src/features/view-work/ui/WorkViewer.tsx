@@ -1,8 +1,10 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 
 import { workKindLabel, type Work } from '@/entities/work'
+import { routePaths } from '@/shared/config'
 import { cn, useReducedMotion } from '@/shared/lib'
-import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/shared/ui'
+import { Button, Dialog, DialogContent, DialogDescription, DialogTitle } from '@/shared/ui'
 
 interface WorkViewerProps {
   work: Work | null
@@ -59,7 +61,7 @@ function WorkViewerBody({ work }: { work: Work }) {
                 onClick={() => setIndex(i)}
                 className={cn(
                   'focus-visible:ring-ring relative size-14 shrink-0 overflow-hidden rounded-lg outline-none focus-visible:ring-2',
-                  i === index ? 'ring-mint ring-2' : 'opacity-60 hover:opacity-100',
+                  i === index ? 'ring-lav ring-2' : 'opacity-60 hover:opacity-100',
                 )}
               >
                 <img src={m.src} alt="" loading="lazy" className="size-full object-cover" />
@@ -76,12 +78,18 @@ function WorkViewerBody({ work }: { work: Work }) {
         )}
       </figure>
       <div className="flex flex-col gap-3 p-6">
-        <p className="text-mint-deep text-sm font-medium">{workKindLabel[work.kind]}</p>
+        <p className="text-point text-sm font-medium">{workKindLabel[work.kind]}</p>
         <DialogTitle className="font-heading text-2xl">{work.title}</DialogTitle>
         <DialogDescription className="text-foreground/80 text-base leading-relaxed">{work.description}</DialogDescription>
         {work.base && <p className="text-muted-foreground text-sm">베이스 아바타: {work.base}</p>}
-        {current.caption && work.images.length > 1 && (
+        {/* '이미지 3'처럼 번호뿐인 설명은 보여 줄 게 없어서 숨김 */}
+        {current.caption && work.images.length > 1 && !/^이미지 d+$/.test(current.caption) && (
           <p className="text-muted-foreground text-sm">지금 보는 것: {current.caption}</p>
+        )}
+        {work.kind === 'personal' && work.status === 'available' && (
+          <Button size="lg" className="mt-2 self-start rounded-full px-6" asChild>
+            <Link to={`${routePaths.contact}?work=${encodeURIComponent(work.title)}`}>이 작품 문의하기</Link>
+          </Button>
         )}
       </div>
     </div>

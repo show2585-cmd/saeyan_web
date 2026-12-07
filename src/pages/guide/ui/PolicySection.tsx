@@ -10,7 +10,7 @@ function Notes({ items }: { items: string[] }) {
     <ul className="text-muted-foreground mt-5 flex flex-col gap-1.5 text-sm leading-relaxed">
       {items.map((n) => (
         <li key={n} className="relative pl-3.5">
-          <span aria-hidden className="bg-mint absolute top-[0.6em] left-0 size-1.5 rounded-full" />
+          <span aria-hidden className="bg-lav absolute top-[0.6em] left-0 size-1.5 rounded-full" />
           {n}
         </li>
       ))}
