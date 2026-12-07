@@ -29,7 +29,14 @@ export function SiteLayout() {
       </a>
       <header className="bg-background/85 sticky top-0 z-40 border-b backdrop-blur">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5">
-          <Link to={routePaths.about} className="flex items-center gap-2.5 rounded-md">
+          {/* 로고는 오른쪽 클릭 · 끌기 · 선택으로 복사 · 저장하지 못하게 막음 */}
+          <Link
+            to={routePaths.about}
+            draggable={false}
+            onContextMenu={(e) => e.preventDefault()}
+            onDragStart={(e) => e.preventDefault()}
+            className="flex items-center gap-2.5 rounded-md select-none [-webkit-touch-callout:none]"
+          >
             {/* 고양이 사인 로고: 마스크로 그려서 글자색(라이트 남색 · 다크 밝은 색)을 그대로 따라감 */}
             <span aria-hidden className="logo-cat bg-foreground block h-[34px] w-[46px]" />
             <span className="text-lg font-bold tracking-[-0.02em]">{site.name}</span>
