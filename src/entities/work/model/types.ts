@@ -33,5 +33,5 @@ export type ExampleCategory = (typeof exampleCategories)[number]
 
 export const workKindLabel: Record<WorkKind, string> = {
   personal: '개인작',
-  example: '연출 예시',
+  example: '옵션 예시',
 }

@@ -7,7 +7,7 @@ import { PageTitle } from '@/shared/ui'
 /** 개인작(세로 4:5)과 연출 예시(가로 4:3)는 비율이 달라 따로 묶음 */
 const sections: { value: WorkKind; label: string; desc: string }[] = [
   { value: 'personal', label: '개인작', desc: '성형과 페이셜이 완성된 1인 한정 아바타예요.' },
-  { value: 'example', label: '연출 예시', desc: '추가로 넣을 수 있는 효과들이에요.' },
+  { value: 'example', label: '옵션 예시', desc: '추가로 넣을 수 있는 효과들이에요.' },
 ]
 
 export function WorksPage() {
