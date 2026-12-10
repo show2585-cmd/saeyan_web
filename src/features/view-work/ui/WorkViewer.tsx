@@ -29,7 +29,7 @@ function WorkViewerBody({ work }: { work: Work }) {
 
   return (
     <div className="grid sm:grid-cols-[1.4fr_1fr]">
-      <figure className="m-0 flex min-w-0 flex-col justify-center bg-black">
+      <figure className={cn('m-0 flex min-w-0 flex-col justify-center', work.transparent ? 'bg-accent' : 'bg-black')}>
         {current.video ? (
           <video
             // 다른 영상으로 바꾸면 처음부터 다시 재생
@@ -82,7 +82,9 @@ function WorkViewerBody({ work }: { work: Work }) {
       <div className="flex flex-col gap-3 p-6">
         <p className="text-point text-sm font-medium">{workKindLabel[work.kind]}</p>
         <DialogTitle className="font-heading text-2xl">{work.title}</DialogTitle>
-        <DialogDescription className="text-foreground/80 text-base leading-relaxed">{work.description}</DialogDescription>
+        <DialogDescription className="text-foreground/80 text-base leading-relaxed">
+          {work.description}
+        </DialogDescription>
         {work.base && <p className="text-muted-foreground text-sm">베이스 아바타: {work.base}</p>}
         {/* '이미지 3'처럼 번호뿐인 설명은 보여 줄 게 없어서 숨김 */}
         {current.caption && work.images.length > 1 && !/^이미지 d+$/.test(current.caption) && (
@@ -92,16 +94,20 @@ function WorkViewerBody({ work }: { work: Work }) {
           <div className="mt-2 flex flex-col items-start gap-2">
             {work.status === 'sold' ? (
               <>
-                <span className="bg-muted text-muted-foreground rounded-full px-3 py-1 text-sm font-medium">판매 완료</span>
+                <span className="bg-muted text-muted-foreground inline-flex h-7 items-center rounded-full px-3 text-sm font-medium">
+                  <span className="pill-text">판매 완료</span>
+                </span>
                 <Button size="lg" className="rounded-full px-6" disabled>
-                  이 아바타로 견적 내기
+                  <span className="pill-text">이 아바타로 견적 내기</span>
                 </Button>
               </>
             ) : (
               <>
                 <p className="text-muted-foreground text-sm">옵션은 원하는 것만 골라서 추가할 수 있어요.</p>
                 <Button size="lg" className="rounded-full px-6" asChild>
-                  <Link to={`${routePaths.contact}?work=${encodeURIComponent(work.title)}`}>이 아바타로 견적 내기</Link>
+                  <Link to={`${routePaths.contact}?work=${encodeURIComponent(work.title)}`}>
+                    <span className="pill-text">이 아바타로 견적 내기</span>
+                  </Link>
                 </Button>
               </>
             )}

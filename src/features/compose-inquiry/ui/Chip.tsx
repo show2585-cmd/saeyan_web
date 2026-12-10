@@ -16,14 +16,14 @@ export function Chip({ name, checked, onSelect, children }: ChipProps) {
       <input type="radio" name={name} checked={checked} onChange={onSelect} className="peer sr-only" />
       <span
         className={cn(
-          'inline-block rounded-full border px-4 py-1.5 text-sm transition-colors',
+          'inline-flex h-[34px] items-center rounded-full border px-4 text-sm transition-colors',
           'peer-focus-visible:ring-ring peer-focus-visible:ring-offset-background peer-focus-visible:ring-2 peer-focus-visible:ring-offset-2',
           checked
             ? 'border-point bg-accent text-foreground font-medium'
             : 'border-input text-muted-foreground hover:text-foreground',
         )}
       >
-        {children}
+        <span className="pill-text">{children}</span>
       </span>
     </label>
   )

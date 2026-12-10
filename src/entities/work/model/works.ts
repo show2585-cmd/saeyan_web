@@ -69,6 +69,7 @@ export const works: Work[] = [
     category: '텍스쳐',
     cover: '/twotone-front.webp',
     coverFit: 'contain',
+    transparent: true,
     images: [
       { src: '/twotone-front.webp', caption: '앞' },
       { src: '/twotone-back.webp', caption: '뒤' },
@@ -82,6 +83,7 @@ export const works: Work[] = [
     category: '텍스쳐',
     cover: '/bridge-front.webp',
     coverFit: 'contain',
+    transparent: true,
     images: [
       { src: '/bridge-front.webp', caption: '앞' },
       { src: '/bridge-back.webp', caption: '뒤' },
@@ -95,11 +97,11 @@ export const works: Work[] = [
     category: '텍스쳐',
     cover: '/gradation-front.webp',
     coverFit: 'contain',
+    transparent: true,
     images: [
       { src: '/gradation-front.webp', caption: '앞' },
       { src: '/gradation-back.webp', caption: '뒤' },
-      { src: '/colormatch-back.webp', caption: '원하는 색에 맞춘 예' },
     ],
-    description: '머리끝으로 갈수록 색이 자연스럽게 바뀌어요. 원하는 색에 맞춰 조정할 수 있어요.',
+    description: '머리끝으로 갈수록 색이 자연스럽게 바뀌어요.',
   },
 ]

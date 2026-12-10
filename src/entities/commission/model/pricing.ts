@@ -29,10 +29,26 @@ export const sets = {
 } as const
 
 export const singleTypes = [
-  { label: '성형만', work: '성형만 (FBX 전달)', price: 50000 },
-  { label: '페이셜만', work: '페이셜만 (FBX 전달)', price: 110000 },
-  { label: '성형 + 페이셜', work: '성형 + 페이셜 (FBX 전달)', price: 150000 },
-  { label: '바디 교체', work: '바디 교체', price: 20000 },
+  { label: '성형만', work: '성형만 (FBX 전달)', desc: '블렌더 성형 · FBX 파일로 전달', price: 50000 },
+  { label: '페이셜만', work: '페이셜만 (FBX 전달)', desc: 'ARKit 52 페이셜 · FBX 파일로 전달', price: 110000 },
+  { label: '성형 + 페이셜', work: '성형 + 페이셜 (FBX 전달)', desc: '블렌더 성형 · ARKit 52 페이셜 · FBX 파일로 전달', price: 150000 },
+  { label: '바디 교체', work: '바디 교체', desc: '바디로 사용할 아바타는 제가 보유하지 않은 경우 BOOTH 선물하기로 보내 주세요', price: 20000 },
+] as const
+
+/** 데뷔세트 구성 (원본 사이트 SETS.debut의 items · note · 프로그램별 물리 · 그림자 · 제공 파일) */
+export const setIncludes = ['블렌더 성형', 'ARKit 52 페이셜', '전용 헤어 · 의상 각 1', '뽀잉눈'] as const
+export const setNotes = ['가슴 물리는 별도 옵션이에요.', 'BOOTH 상품 구매 비용은 포함되지 않아요.'] as const
+export const programFeatures: Record<PlatformPrice['name'], { physics: string; shadow: string; file: string }> = {
+  VSF: { physics: '상반신 물리', shadow: '실시간 그림자', file: 'VSF(VSeeFace) 파일 제공' },
+  Meligo: { physics: '전신 물리', shadow: '페이크 쉐도우', file: 'Meligo 파일 제공' },
+  Warudo: { physics: '전신 물리', shadow: '페이크 쉐도우', file: 'Warudo 기본 씬 파일 제공' },
+}
+/** 개인작 안내 (원본 사이트 '개인작 구매 안내') */
+export const personalNotes = [
+  '성형과 페이셜이 이미 완성되어 있어 작업 기간이 단축돼요.',
+  '성형과 페이셜은 작업 오류를 제외하고 수정할 수 없어요.',
+  '전용 헤어 1개와 전용 의상 1개의 적용 작업이 포함되며, 이미지 속 헤어, 의상, 색상은 예시예요.',
+  '판매된 개인작은 포트폴리오에 계속 공개되며, 비공개를 원하시면 포트폴리오 비공개 옵션을 추가해 주세요.',
 ] as const
 
 export interface OptionRow {

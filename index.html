@@ -2,6 +2,16 @@
 <html lang="ko">
   <head>
     <meta charset="UTF-8" />
+    <!-- 라이트 · 다크: 그리기 전에 .dark를 붙여 첫 화면 깜빡임 막음 (고른 값은 localStorage 'theme', 없으면 기기 설정) -->
+    <script>
+      (function () {
+        var t = null
+        try { t = localStorage.getItem('theme') } catch (e) {}
+        var dark = t === 'dark' || (t !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)
+        document.documentElement.classList.toggle('dark', dark)
+        document.documentElement.style.colorScheme = dark ? 'dark' : 'light'
+      })()
+    </script>
     <!-- Google Tag Manager (GA4는 GTM 컨테이너 안에서 실행) -->
     <script>
       (function (w, d, s, l, i) {

@@ -5,6 +5,9 @@ import { routePaths, site } from '@/shared/config'
 import { cn } from '@/shared/lib'
 import { SocialLinks } from '@/shared/ui'
 
+import { ScrollToTop } from './ScrollToTop'
+import { ThemeToggle } from './ThemeToggle'
+
 const nav = [
   { to: routePaths.about, label: '홈' },
   { to: routePaths.works, label: '포트폴리오' },
@@ -14,7 +17,7 @@ const nav = [
 
 export function SiteLayout() {
   const { pathname, hash } = useLocation()
-  // 페이지 이동 시 맨 위로, 주소에 #이 있으면 그 칸으로 (예: 홈 '자세한 가격 보기' → 안내 #price-title)
+  // 페이지 이동 시 맨 위로, 주소에 #이 있으면 그 칸으로 (예: 홈 구성 카드 → 안내 #plan-debut)
   useEffect(() => {
     const target = hash ? document.getElementById(decodeURIComponent(hash.slice(1))) : null
     if (target) target.scrollIntoView()
@@ -43,37 +46,41 @@ export function SiteLayout() {
             <span aria-hidden className="logo-cat bg-foreground block h-[34px] w-[46px]" />
             <span className="site-name text-lg">{site.name}</span>
           </Link>
-          <nav aria-label="주 메뉴">
-            <ul className="flex gap-1 sm:gap-2">
-              {nav.map((item) => (
-                <li key={item.to}>
-                  <NavLink
-                    to={item.to}
-                    end
-                    className={({ isActive }) =>
-                      cn(
-                        'relative block min-w-12 rounded-md px-2.5 py-2 text-center text-sm transition-colors sm:min-w-14 sm:px-3 sm:text-[15px]',
-                        isActive ? 'text-foreground font-semibold' : 'text-muted-foreground hover:text-foreground',
-                      )
-                    }
-                  >
-                    {({ isActive }) => (
-                      <>
-                        {item.label}
-                        {isActive && (
-                          <span
-                            aria-hidden
-                            className="absolute inset-x-2.5 -bottom-[13px] h-[3px] rounded-full sm:inset-x-3"
-                            style={{ background: 'var(--point)' }}
-                          />
-                        )}
-                      </>
-                    )}
-                  </NavLink>
-                </li>
-              ))}
-            </ul>
-          </nav>
+          <div className="flex items-center gap-1 sm:gap-2">
+            <nav aria-label="주 메뉴">
+              <ul className="flex gap-1 sm:gap-2">
+                {nav.map((item) => (
+                  <li key={item.to}>
+                    <NavLink
+                      to={item.to}
+                      end
+                      className={({ isActive }) =>
+                        cn(
+                          'relative block min-w-12 rounded-md px-2.5 py-2 text-center text-sm transition-colors sm:min-w-14 sm:px-3 sm:text-[15px]',
+                          isActive ? 'text-foreground font-semibold' : 'text-muted-foreground hover:text-foreground',
+                        )
+                      }
+                    >
+                      {({ isActive }) => (
+                        <>
+                          {item.label}
+                          {isActive && (
+                            <span
+                              aria-hidden
+                              className="absolute inset-x-2.5 -bottom-[13px] h-[3px] rounded-full sm:inset-x-3"
+                              style={{ background: 'var(--point)' }}
+                            />
+                          )}
+                        </>
+                      )}
+                    </NavLink>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            {/* 휴대폰은 머리글 메뉴가 꽉 차서 아래 푸터에 둠 */}
+            <ThemeToggle className="max-sm:hidden" />
+          </div>
         </div>
       </header>
 
@@ -81,10 +88,17 @@ export function SiteLayout() {
         <Outlet />
       </main>
 
+      <ScrollToTop />
+
       <footer className="border-t">
         <div className="text-muted-foreground mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-8 text-sm">
-          <p>© {new Date().getFullYear()} {site.nameEn}</p>
-          <SocialLinks />
+          <p>
+            © {new Date().getFullYear()} {site.nameEn}
+          </p>
+          <div className="flex items-center gap-2">
+            <ThemeToggle className="bg-card text-foreground hover:border-foreground/40 size-9 border sm:hidden" />
+            <SocialLinks />
+          </div>
         </div>
       </footer>
     </div>

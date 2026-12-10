@@ -1,13 +1,15 @@
 import { useEffect } from 'react'
 
-/** 시스템 다크 모드 설정을 따라 <html>에 .dark 클래스를 붙임 */
+import { applyTheme } from '@/shared/lib'
+
+/** 라이트 · 다크를 <html>에 반영. 고른 값이 없으면 기기 설정을 따르고, 기기 설정이 바뀌면 바로 따라감 */
 export function ThemeSync() {
   useEffect(() => {
     const mq = window.matchMedia('(prefers-color-scheme: dark)')
-    const apply = () => document.documentElement.classList.toggle('dark', mq.matches)
-    apply()
-    mq.addEventListener('change', apply)
-    return () => mq.removeEventListener('change', apply)
+    const sync = () => applyTheme()
+    sync()
+    mq.addEventListener('change', sync)
+    return () => mq.removeEventListener('change', sync)
   }, [])
   return null
 }

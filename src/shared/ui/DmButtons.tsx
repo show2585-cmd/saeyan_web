@@ -25,7 +25,7 @@ export function DmButtons({ className, primary }: { className?: string; primary?
         >
           <a href={i.url ?? '#'} target="_blank" rel="noreferrer">
             {i.icon}
-            {i.label}
+            <span className="pill-text">{i.label}</span>
           </a>
         </Button>
       ))}

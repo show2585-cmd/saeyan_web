@@ -57,7 +57,8 @@ export function InquiryComposer({ onShowExample }: InquiryComposerProps) {
     if (!pendingFocus) return
     const el = document.getElementById(pendingFocus.id)
     if (el) {
-      if (pendingFocus.moveFocus) progressRef.current?.scrollIntoView({ block: 'nearest', behavior: reduceMotion() ? 'auto' : 'smooth' })
+      if (pendingFocus.moveFocus)
+        progressRef.current?.scrollIntoView({ block: 'nearest', behavior: reduceMotion() ? 'auto' : 'smooth' })
       else el.scrollIntoView({ block: 'center', behavior: reduceMotion() ? 'auto' : 'smooth' })
       el.focus({ preventScroll: true })
     }
@@ -137,7 +138,12 @@ export function InquiryComposer({ onShowExample }: InquiryComposerProps) {
             <Field label="원하시는 작업" term={TERM_BY_KIND[form.kind]}>
               <ChipGroup label="원하시는 작업">
                 {kinds.map((k) => (
-                  <Chip key={k.value} name={fid('kind')} checked={form.kind === k.value} onSelect={() => set('kind', k.value)}>
+                  <Chip
+                    key={k.value}
+                    name={fid('kind')}
+                    checked={form.kind === k.value}
+                    onSelect={() => set('kind', k.value)}
+                  >
                     {k.label}
                   </Chip>
                 ))}
@@ -147,7 +153,12 @@ export function InquiryComposer({ onShowExample }: InquiryComposerProps) {
                 <SubField label="프로그램" term="프로그램">
                   <ChipGroup label="프로그램">
                     {sets[form.kind].list.map((p, i) => (
-                      <Chip key={p.name} name={fid('platform')} checked={form.platform === i} onSelect={() => set('platform', i)}>
+                      <Chip
+                        key={p.name}
+                        name={fid('platform')}
+                        checked={form.platform === i}
+                        onSelect={() => set('platform', i)}
+                      >
                         {p.name}
                       </Chip>
                     ))}
@@ -171,7 +182,12 @@ export function InquiryComposer({ onShowExample }: InquiryComposerProps) {
                 <SubField label="작업 종류" term={TERM_BY_SINGLE[singleTypes[form.single].label]}>
                   <ChipGroup label="작업 종류">
                     {singleTypes.map((s, i) => (
-                      <Chip key={s.label} name={fid('single')} checked={form.single === i} onSelect={() => set('single', i)}>
+                      <Chip
+                        key={s.label}
+                        name={fid('single')}
+                        checked={form.single === i}
+                        onSelect={() => set('single', i)}
+                      >
                         {s.label}
                       </Chip>
                     ))}
@@ -180,7 +196,12 @@ export function InquiryComposer({ onShowExample }: InquiryComposerProps) {
                     <SubField label="사용 프로그램" term="프로그램">
                       <ChipGroup label="사용 프로그램">
                         {programs.map((p) => (
-                          <Chip key={p} name={fid('bodyprog')} checked={form.bodyprog === p} onSelect={() => set('bodyprog', p)}>
+                          <Chip
+                            key={p}
+                            name={fid('bodyprog')}
+                            checked={form.bodyprog === p}
+                            onSelect={() => set('bodyprog', p)}
+                          >
                             {p}
                           </Chip>
                         ))}
@@ -201,7 +222,10 @@ export function InquiryComposer({ onShowExample }: InquiryComposerProps) {
               counts={counts}
               onChange={changeCount}
               onToggleBundle={(name) =>
-                set('bundleOn', form.bundleOn.includes(name) ? form.bundleOn.filter((n) => n !== name) : [...form.bundleOn, name])
+                set(
+                  'bundleOn',
+                  form.bundleOn.includes(name) ? form.bundleOn.filter((n) => n !== name) : [...form.bundleOn, name],
+                )
               }
               onShowExample={onShowExample}
             />
@@ -310,9 +334,9 @@ export function InquiryComposer({ onShowExample }: InquiryComposerProps) {
                       key={m.field}
                       type="button"
                       onClick={() => go(m.step, fid(m.field))}
-                      className="border-point text-point focus-visible:ring-ring rounded-full border px-3 py-0.5 font-medium outline-none focus-visible:ring-2"
+                      className="border-point text-point focus-visible:ring-ring inline-flex h-[26px] items-center rounded-full border px-3 font-medium outline-none focus-visible:ring-2"
                     >
-                      {m.label}
+                      <span className="pill-text">{m.label}</span>
                     </button>
                   ))}
                 </div>
@@ -323,7 +347,7 @@ export function InquiryComposer({ onShowExample }: InquiryComposerProps) {
             </Field>
 
             <Button type="button" size="lg" onClick={onCopy}>
-              작성한 양식 복사하기
+              <span className="pill-text">작성한 양식 복사하기</span>
             </Button>
 
             {copyResult && (
@@ -362,7 +386,10 @@ export function InquiryComposer({ onShowExample }: InquiryComposerProps) {
       </form>
 
       {/* 예상 금액 + 이전/다음 */}
-      <div className="bg-background/90 sticky bottom-0 z-10 -mx-5 border-t px-5 py-3 backdrop-blur sm:mx-0 sm:rounded-2xl sm:border">
+      <div
+        data-bottom-bar
+        className="bg-background/90 sticky bottom-0 z-10 -mx-5 border-t px-5 py-3 backdrop-blur sm:mx-0 sm:rounded-2xl sm:border"
+      >
         {/* 휴대폰: 금액 줄 아래 버튼 줄을 항상 따로 (단계마다 같은 자리) · PC: 한 줄 */}
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
           <div className="flex flex-col sm:mr-auto">
@@ -377,12 +404,12 @@ export function InquiryComposer({ onShowExample }: InquiryComposerProps) {
           <div className="flex gap-2 sm:gap-3">
             {step > 0 && (
               <Button type="button" variant="outline" size="lg" onClick={() => go(step - 1)}>
-                이전
+                <span className="pill-text">이전</span>
               </Button>
             )}
             {step < last && (
               <Button type="button" size="lg" className="max-sm:flex-1 sm:min-w-40" onClick={() => go(step + 1)}>
-                다음: {steps[step + 1]}
+                <span className="pill-text">다음: {steps[step + 1]}</span>
               </Button>
             )}
             {/* PC 마지막 단계: 다음 버튼 자리를 비워 두어 이전 버튼이 단계마다 같은 자리 */}

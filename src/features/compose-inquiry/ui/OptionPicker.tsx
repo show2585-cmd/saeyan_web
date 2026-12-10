@@ -159,12 +159,12 @@ function OptionGroupItem({
             {group.title}
           </span>
           {blocked && (
-            <span className="bg-muted text-muted-foreground inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs">
+            <span className="bg-muted text-muted-foreground inline-flex h-5 items-center gap-1 rounded-full px-2 text-xs">
               <svg viewBox="0 0 24 24" className="size-3" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
                 <rect x="5" y="11" width="14" height="10" rx="2" />
                 <path d="M8 11V8a4 4 0 0 1 8 0v3" />
               </svg>
-              VSF 불가
+              <span className="pill-text">VSF 불가</span>
             </span>
           )}
           {total > 0 && <b className="text-point ml-auto text-sm font-semibold">{total}개 선택</b>}
@@ -216,11 +216,11 @@ function OptionGroupItem({
                   {badge && (
                     <span
                       className={cn(
-                        'rounded-full px-2 py-0.5 text-xs',
+                        'inline-flex h-5 items-center rounded-full px-2 text-xs',
                         s.blocked ? 'bg-muted text-muted-foreground' : 'bg-accent text-point',
                       )}
                     >
-                      {badge}
+                      <span className="pill-text">{badge}</span>
                     </span>
                   )}
                   <ExampleButton workId={exampleWorkId(r.name)} onShow={onShowExample} />

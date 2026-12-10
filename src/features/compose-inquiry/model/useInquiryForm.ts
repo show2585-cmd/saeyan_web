@@ -6,7 +6,7 @@ import { build, initialForm, kinds, sanitizeCounts, type Counts, type InquiryFor
 
 export function useInquiryForm() {
   // 개인작 창의 '이 아바타로 견적 내기'로 오면 (?work=작품 이름) 개인작 · 작품 이름 · 아바타에 든 옵션(전부 체크)을 미리 채움
-  // 홈 구성 안내 카드로 오면 (?kind=debut|single) 그 작업을 골라 둠
+  // 안내 '구성과 가격'의 문의 버튼으로 오면 (?kind=debut|single) 그 작업을 골라 둠
   const [state, setState] = useState<{ form: InquiryForm; counts: Counts }>(() => {
     const q = new URLSearchParams(window.location.search)
     const work = q.get('work')?.trim()

@@ -42,7 +42,7 @@ export const StepProgress = forwardRef<HTMLOListElement, StepProgressProps>(func
                   state === 'todo' && 'border-border bg-background text-muted-foreground',
                 )}
               >
-                {i + 1}
+                <span className="pill-text">{i + 1}</span>
               </span>
               <span
                 className={cn(

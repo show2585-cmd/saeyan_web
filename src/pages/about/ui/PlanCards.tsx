@@ -100,21 +100,21 @@ export function PlanCards() {
           to={`${routePaths.guide}#price-title`}
           className="text-point text-sm font-semibold underline-offset-4 hover:underline"
         >
-          자세한 가격 보기 →
+          구성과 가격 자세히 →
         </Link>
       </div>
 
       <ul className="mt-8 grid gap-4 sm:mt-10 md:grid-cols-3">
         <li>
           <Link
-            to={`${routePaths.contact}?kind=debut`}
+            to={`${routePaths.guide}#plan-debut`}
             className={cardClass(true)}
           >
             <CardBody
               title="데뷔세트"
               tag={
-                <span className="bg-primary text-primary-foreground rounded-full px-2.5 py-0.5 text-xs font-semibold">
-                  추천
+                <span className="bg-primary text-primary-foreground inline-flex h-5 items-center rounded-full px-2.5 text-xs font-semibold">
+                  <span className="pill-text">추천</span>
                 </span>
               }
               body="성형부터 페이셜, 헤어·의상까지 기본 구성"
@@ -124,7 +124,7 @@ export function PlanCards() {
         </li>
         <li>
           <Link
-            to={`${routePaths.contact}?kind=single`}
+            to={`${routePaths.guide}#plan-single`}
             className={cardClass()}
           >
             <CardBody
@@ -145,8 +145,8 @@ export function PlanCards() {
               title="개인작"
               tag={
                 sold ? (
-                  <span className="bg-muted text-muted-foreground rounded-full px-2.5 py-0.5 text-xs font-semibold">
-                    판매 완료
+                  <span className="bg-muted text-muted-foreground inline-flex h-5 items-center rounded-full px-2.5 text-xs font-semibold">
+                    <span className="pill-text">판매 완료</span>
                   </span>
                 ) : undefined
               }

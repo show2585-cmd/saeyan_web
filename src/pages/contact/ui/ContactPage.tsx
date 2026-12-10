@@ -37,7 +37,7 @@ export function ContactPage() {
       <h1 className="text-4xl font-bold sm:text-5xl">문의하기</h1>
       <p className="mt-4 leading-relaxed">양식을 작성하고 복사한 뒤 문의 메시지에 붙여 넣어 주세요.</p>
       <p className="text-muted-foreground mt-1 text-sm leading-relaxed">
-        문의 답변 오전 10시 ~ 오후 11시 · 늦어도 24시간 안에 답변드립니다 (주말과 공휴일은 답변이 늦어질 수 있습니다).
+        문의 답변 오전 10시 ~ 오후 11시 · 늦어도 24시간 안에 답변드립니다. (주말과 공휴일은 답변이 늦어질 수 있습니다.)
       </p>
 
       <div className="mt-10">

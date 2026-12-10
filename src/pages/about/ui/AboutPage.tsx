@@ -1,12 +1,7 @@
 import { Link } from "react-router-dom";
 
 import { routePaths, site } from "@/shared/config";
-import {
-  Button,
-  LoopVideo,
-  PageTitle,
-  TiltFrame,
-} from "@/shared/ui";
+import { Button, LoopVideo, PageTitle, TiltFrame } from "@/shared/ui";
 
 import { PlanCards } from "./PlanCards";
 
@@ -66,7 +61,11 @@ export function AboutPage() {
 
           <div className="mt-8 flex flex-wrap gap-3">
             <Button size="lg" className="rounded-full px-6" asChild>
-              <Link to={routePaths.works}>포트폴리오 보기</Link>
+              <Link to={routePaths.works}>
+                <span className="pill-text">
+                  포트폴리오 보기
+                </span>
+              </Link>
             </Button>
           </div>
 
@@ -187,7 +186,11 @@ export function AboutPage() {
               </p>
             </div>
             <Button size="lg" className="rounded-full px-6" asChild>
-              <Link to={routePaths.contact}>견적 내고 문의하기</Link>
+              <Link to={routePaths.contact}>
+                <span className="pill-text">
+                  견적 내고 문의하기
+                </span>
+              </Link>
             </Button>
           </div>
         </div>

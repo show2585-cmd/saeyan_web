@@ -21,6 +21,8 @@ export interface Work {
   preview?: string
   /** 목록에서 표지 이미지 맞춤. 가로로 긴 이미지는 contain */
   coverFit?: 'cover' | 'contain'
+  /** 배경이 투명한 사진 (헤어 예시): 검은 바탕 대신 연한 하늘빛 바탕에 보여 줌 (커미션 페이지와 같게) */
+  transparent?: boolean
   /** 연출 예시 주제 (커미션 페이지 옵션 예시와 같은 구분) */
   category?: ExampleCategory
   images: WorkImage[]

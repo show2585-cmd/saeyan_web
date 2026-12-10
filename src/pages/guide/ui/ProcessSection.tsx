@@ -54,9 +54,9 @@ export function ProcessSection() {
                   <h3 className="font-semibold">{step.title}</h3>
                   <p className="text-muted-foreground text-sm leading-relaxed">{step.desc}</p>
                   {revisions && (
-                    <span className="bg-accent text-point mt-1 inline-flex w-fit items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium">
+                    <span className="bg-accent text-point mt-1 inline-flex h-5 w-fit items-center gap-1 rounded-full px-2.5 text-xs font-medium">
                       <RotateCcw aria-hidden className="size-3" />
-                      수정 {revisions}회
+                      <span className="pill-text">수정 {revisions}회</span>
                     </span>
                   )}
                 </div>
