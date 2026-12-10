@@ -31,7 +31,8 @@ export function ContactPage() {
   const showExample = (id: string) => setExample(works.find((w) => w.id === id) ?? null)
 
   return (
-    <div className="mx-auto max-w-3xl px-5 py-12 md:py-16">
+    <div className="mx-auto max-w-3xl overflow-x-clip px-5 py-12 md:py-16">
+      {/* overflow-x-clip: 단계 넘김 효과(옆으로 24px)가 휴대폰 화면 밖으로 넘쳐 페이지가 축소되지 않게 */}
       <PageTitle name="문의" />
       <h1 className="text-4xl font-bold sm:text-5xl">문의하기</h1>
       <p className="mt-4 leading-relaxed">양식을 작성하고 복사한 뒤 문의 메시지에 붙여 넣어 주세요.</p>

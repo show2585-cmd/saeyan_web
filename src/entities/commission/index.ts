@@ -2,6 +2,7 @@ export {
   exampleWorkId,
   HAIR_COLOR_STYLES,
   optionGroups,
+  optionPrice,
   reviewGifts,
   setInclusion,
   sets,

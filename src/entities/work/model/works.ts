@@ -16,6 +16,7 @@ export const works: Work[] = [
     ],
     description:
       '성형과 페이셜을 마친 1인 한정 개인작이에요. 헤어와 의상은 원하시는 걸로 입혀 드려요.',
+    includedOptions: ['반응형 눈웃음', '뽀잉눈 속눈썹 추가', '헤어 스텐실 (헤어 1개)'],
   },
   {
     id: 'magica',

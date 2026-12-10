@@ -52,10 +52,9 @@ function toastComingSoon(description = '준비하고 있어요. 조금만 기다
     icon: (
       <span
         aria-hidden
-        className="grid size-9 shrink-0 place-items-center rounded-full p-[2px]"
-        style={{ background: 'var(--hair)' }}
+        className="profile-ring grid size-9 shrink-0 place-items-center rounded-full p-[2px]"
       >
-        <img src={site.profileImage} alt="" className="bg-background size-full rounded-full object-cover" />
+        <img src={site.profileImage} alt="" className="size-full rounded-full object-cover" />
       </span>
     ),
   })

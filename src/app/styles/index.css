@@ -50,15 +50,15 @@
     --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/* 새얀 팔레트: 아트머그 커미션 페이지와 같은 남색 · 라벤더 */
+/* 새얀 팔레트: 커미션 페이지와 같은 블루베리 민트 — 라이트: 네이비 #2C3760 · 민트 #A8DDEB · 바탕 #FAFBFD / 다크: 딥 네이비 #141A2E · 포인트 #96D6E2 */
 :root {
-    --paper: #f6f6fc;
-    --ink: #25354d;
-    --ink-soft: #4a5165;
-    --sky: #d9d7f5;
-    --lav: #b7b3e4;
-    --point: #25354d;
-    --hair: linear-gradient(160deg, #d9d7f5 0%, #b7b3e4 100%);
+    --paper: #fafbfd;
+    --ink: #2c3760;
+    --ink-soft: #66708f;
+    --sky: #ddf1f8;
+    --lav: #a8ddeb;
+    --point: #2c3760;
+    --hair: linear-gradient(160deg, #ddf1f8 0%, #a8ddeb 100%);
 
     --background: var(--paper);
     --foreground: var(--ink);
@@ -68,54 +68,54 @@
     --popover-foreground: var(--ink);
     --primary: var(--ink);
     --primary-foreground: #ffffff;
-    --secondary: #eeedfa;
+    --secondary: #eef2f8;
     --secondary-foreground: var(--ink);
-    --muted: #eeedfa;
+    --muted: #eef2f8;
     --muted-foreground: var(--ink-soft);
-    --accent: #ebeaf7;
+    --accent: #e7f5fa;
     --accent-foreground: var(--ink);
     --destructive: #b3412e;
-    --border: #e3e2f4;
-    --input: #d6d4ee;
-    --ring: #6f6aa8;
-    --chart-1: #b7b3e4;
-    --chart-2: #d9d7f5;
-    --chart-3: #25354d;
-    --chart-4: #4a5165;
-    --chart-5: #9db5d4;
+    --border: #e3e8f0;
+    --input: #d3dae6;
+    --ring: #2e8a9a;
+    --chart-1: #a8ddeb;
+    --chart-2: #ddf1f8;
+    --chart-3: #2c3760;
+    --chart-4: #66708f;
+    --chart-5: #8ecfe0;
     --radius: 0.75rem;
     --sidebar: var(--paper);
     --sidebar-foreground: var(--ink);
     --sidebar-primary: var(--ink);
     --sidebar-primary-foreground: #ffffff;
-    --sidebar-accent: #eeedfa;
+    --sidebar-accent: #eef2f8;
     --sidebar-accent-foreground: var(--ink);
-    --sidebar-border: #e3e2f4;
-    --sidebar-ring: #6f6aa8;
+    --sidebar-border: #e3e8f0;
+    --sidebar-ring: #2e8a9a;
 }
 
 .dark {
-    --paper: #17171b;
-    --ink: #e2e1f8;
-    --ink-soft: #b6b4c8;
-    --sky: #2d2a3a;
-    --lav: #9d97d6;
-    --point: #c3bce8;
-    --hair: linear-gradient(160deg, #3a3650 0%, #6c66a3 100%);
+    --paper: #141a2e;
+    --ink: #e8eef7;
+    --ink-soft: #a3adc4;
+    --sky: #22344a;
+    --lav: #6fbfd0;
+    --point: #96d6e2;
+    --hair: linear-gradient(160deg, #1f3348 0%, #6fbfd0 100%);
 
-    --card: #211f28;
-    --popover: #211f28;
-    --primary: #c3bce8;
-    --primary-foreground: #17171b;
-    --secondary: #2a2833;
-    --muted: #2a2833;
-    --accent: #2d2a3a;
+    --card: #1c2440;
+    --popover: #1c2440;
+    --primary: #96d6e2;
+    --primary-foreground: #141a2e;
+    --secondary: #1f2844;
+    --muted: #1f2844;
+    --accent: #22344a;
     --destructive: #f08c78;
-    --border: #3a3846;
-    --input: #45424f;
-    --ring: #c3bce8;
-    --sidebar-accent: #2a2833;
-    --sidebar-border: #3a3846;
+    --border: #2a3352;
+    --input: #36406a;
+    --ring: #96d6e2;
+    --sidebar-accent: #1f2844;
+    --sidebar-border: #2a3352;
 }
 
 @layer base {
@@ -130,8 +130,10 @@
     }
 }
 @layer base {
-  h1, h2, h3 {
+  h3 {
     font-family: var(--font-heading);
+  }
+  h1, h2, h3 {
     text-wrap: balance;
   }
   p {
@@ -196,8 +198,27 @@
 .dark .font-semibold { font-weight: 440; }
 .dark .font-bold { font-weight: 530; }
 .dark h1, .dark h2, .dark h3 { font-weight: 530; }
-/* 밝은 바탕에 어두운 글씨(라벤더 버튼)는 번지지 않으니 원래 굵기 */
+/* 밝은 바탕에 어두운 글씨(민트 버튼)는 번지지 않으니 원래 굵기 */
 .dark .bg-primary { font-weight: 500; }
+
+/* 프로필 동그라미 외곽선: 커미션 페이지와 같게 라이트는 민트 #8ECFE0, 다크는 밝은 받침 원 #DDF1F8 */
+.profile-ring { background: #8ecfe0; }
+.dark .profile-ring { background: #ddf1f8; }
 
 /* 위에 붙은 머리글 아래로 바로가기 위치가 숨지 않게 */
 html { scroll-padding-top: 5rem; }
+
+/* 큰 제목(h1·h2): 카페24 써라운드 (커미션 페이지 큰 제목과 같은 폰트·주소).
+   --font-heading은 가격·표 숫자·작업물 이름도 쓰므로 건드리지 않고 h1·h2만 지정.
+   레이어 밖에 둬서 제목에 붙은 font-bold·tracking-[...] 유틸리티보다 우선 (굵기 하나뿐이라 400, 가짜 굵게·자간 좁힘 막음) */
+@font-face { font-family: 'Cafe24Ssurround'; src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_2105_2@1.0/Cafe24Ssurround.woff') format('woff'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Cafe24SsurroundAir'; src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_2105_2@1.0/Cafe24SsurroundAir.woff') format('woff'); font-weight: 400; font-display: swap; }
+h1, h2 { font-family: 'Cafe24Ssurround', var(--font-heading); font-weight: 400; letter-spacing: 0; }
+
+/* 머리글 로고 옆 "새얀": 커미션 페이지 이름과 같게 써라운드 에어 + 글자색 테두리 (23px에서 1.3px = 0.0565em).
+   다크는 밝은 글씨가 더 굵게 그려져 0.8px(0.035em)로 줄여 두께 맞춤 */
+.site-name { font-family: 'Cafe24SsurroundAir', var(--font-heading); font-weight: 400; letter-spacing: 0; -webkit-text-stroke: 0.0565em currentColor; }
+.dark .site-name { -webkit-text-stroke-width: 0.035em; }
+
+/* 사진·영상 복사 막기: 끌어다 저장·길게 눌러 저장(iOS)·선택 막음 (우클릭은 main.tsx에서) */
+img, video, canvas { -webkit-user-drag: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }

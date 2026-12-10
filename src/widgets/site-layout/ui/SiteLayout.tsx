@@ -13,11 +13,13 @@ const nav = [
 ]
 
 export function SiteLayout() {
-  const { pathname } = useLocation()
-  // 페이지 이동 시 맨 위로. 반환값이 cleanup으로 오인되지 않게 블록으로 감쌈
+  const { pathname, hash } = useLocation()
+  // 페이지 이동 시 맨 위로, 주소에 #이 있으면 그 칸으로 (예: 홈 '자세한 가격 보기' → 안내 #price-title)
   useEffect(() => {
-    window.scrollTo(0, 0)
-  }, [pathname])
+    const target = hash ? document.getElementById(decodeURIComponent(hash.slice(1))) : null
+    if (target) target.scrollIntoView()
+    else window.scrollTo(0, 0)
+  }, [pathname, hash])
 
   return (
     <div className="flex min-h-svh flex-col">
@@ -39,7 +41,7 @@ export function SiteLayout() {
           >
             {/* 고양이 사인 로고: 마스크로 그려서 글자색(라이트 남색 · 다크 밝은 색)을 그대로 따라감 */}
             <span aria-hidden className="logo-cat bg-foreground block h-[34px] w-[46px]" />
-            <span className="text-lg font-bold tracking-[-0.02em]">{site.name}</span>
+            <span className="site-name text-lg">{site.name}</span>
           </Link>
           <nav aria-label="주 메뉴">
             <ul className="flex gap-1 sm:gap-2">
@@ -50,7 +52,7 @@ export function SiteLayout() {
                     end
                     className={({ isActive }) =>
                       cn(
-                        'relative block rounded-md px-2.5 py-2 text-sm transition-colors sm:px-3 sm:text-[15px]',
+                        'relative block min-w-12 rounded-md px-2.5 py-2 text-center text-sm transition-colors sm:min-w-14 sm:px-3 sm:text-[15px]',
                         isActive ? 'text-foreground font-semibold' : 'text-muted-foreground hover:text-foreground',
                       )
                     }

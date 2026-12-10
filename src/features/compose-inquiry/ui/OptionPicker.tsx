@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import { exampleWorkId, groupTerm, optionGroups, optionTerm, TermHint, won, type OptionGroup } from '@/entities/commission'
 import { cn } from '@/shared/lib'
 
-import { countKey, optionState, type Counts, type InquiryForm } from '../model/form'
+import { bundlePrice, countKey, hasBundle, optionState, type Counts, type InquiryForm } from '../model/form'
 
 const MC2_MSG =
   'VSF 파일에는 MagicaCloth2를 적용할 수 없어요. 프로그램을 Meligo나 Warudo로 바꾸거나, 파일 추가에서 Meligo 또는 Warudo 파일을 함께 골라 주세요.'
@@ -12,13 +12,21 @@ interface OptionPickerProps {
   form: InquiryForm
   counts: Counts
   onChange: (key: string, delta: number) => void
+  /** 아바타 묶음 옵션 체크 켜고 끄기 */
+  onToggleBundle: (name: string) => void
   onShowExample?: (workId: string) => void
 }
 
-export function OptionPicker({ form, counts, onChange, onShowExample }: OptionPickerProps) {
+export function OptionPicker({ form, counts, onChange, onToggleBundle, onShowExample }: OptionPickerProps) {
   return (
-    <div className="divide-y rounded-xl border">
-      {optionGroups.map((g, gi) => (
+    <div className="flex flex-col gap-4">
+      {hasBundle(form) && <BundlePicker form={form} onToggle={onToggleBundle} onShowExample={onShowExample} />}
+      <div className="divide-y rounded-xl border">
+      {optionGroups
+        .map((g, gi) => ({ g, gi }))
+        // 아바타 묶음으로 옮겨서 남은 줄이 없는 그룹은 숨김
+        .filter(({ g }) => g.rows.some((r) => !optionState(g, r.name, form, counts).hidden))
+        .map(({ g, gi }) => (
         <OptionGroupItem
           key={g.title}
           group={g}
@@ -29,7 +37,50 @@ export function OptionPicker({ form, counts, onChange, onShowExample }: OptionPi
           onShowExample={onShowExample}
         />
       ))}
+      </div>
     </div>
+  )
+}
+
+/** 개인작 버튼으로 들어왔을 때만: 이 아바타에 이미 들어간 옵션. 처음엔 전부 체크, 체크한 만큼 금액에 더함 */
+function BundlePicker({
+  form,
+  onToggle,
+  onShowExample,
+}: {
+  form: InquiryForm
+  onToggle: (name: string) => void
+  onShowExample?: (workId: string) => void
+}) {
+  return (
+    <fieldset className="bg-accent/40 rounded-xl border px-4 pt-3.5 pb-4">
+      <legend className="sr-only">이 아바타에 포함된 옵션</legend>
+      <p aria-hidden className="font-medium">이 아바타에 포함된 옵션</p>
+      <p className="text-muted-foreground mt-0.5 text-xs">필요 없는 옵션은 체크를 풀면 금액에서 빠져요</p>
+      <ul className="mt-3 flex flex-col gap-1">
+        {form.bundle.map((name) => {
+          const on = form.bundleOn.includes(name)
+          return (
+            <li key={name} className="bg-card flex items-center gap-3 rounded-lg border px-3 py-2.5">
+              <label className="flex min-w-0 flex-1 cursor-pointer items-center gap-3">
+                <input
+                  type="checkbox"
+                  checked={on}
+                  onChange={() => onToggle(name)}
+                  className="accent-primary size-4 shrink-0"
+                />
+                <span className="text-sm font-medium">{name}</span>
+              </label>
+              <TermHint term={optionTerm(name)} />
+              <ExampleButton workId={exampleWorkId(name)} onShow={onShowExample} />
+              <span className={cn('text-sm tabular-nums', on ? 'text-foreground' : 'text-muted-foreground line-through')}>
+                {bundlePrice(form, name) ? won(bundlePrice(form, name)) : '무료 포함'}
+              </span>
+            </li>
+          )
+        })}
+      </ul>
+    </fieldset>
   )
 }
 
@@ -71,6 +122,7 @@ function OptionGroupItem({
   useEffect(() => () => window.clearTimeout(timer.current), [])
 
   const states = group.rows.map((r) => optionState(group, r.name, form, counts))
+  const rows = group.rows.map((r, ri) => ({ r, ri })).filter(({ ri }) => !states[ri].hidden)
   const blocked = states.some((s) => s.blocked)
   const total = group.rows.reduce((a, _, ri) => a + (counts[countKey(gi, ri)] || 0), 0)
   const panelId = `og-${gi}`
@@ -141,7 +193,7 @@ function OptionGroupItem({
       </p>
 
       <ul id={panelId} hidden={!isOpen} className="flex flex-col gap-1 px-4 pb-4">
-        {group.rows.map((r, ri) => {
+        {rows.map(({ r, ri }) => {
           const k = countKey(gi, ri)
           const s = states[ri]
           const c = counts[k] || 0

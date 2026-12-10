@@ -5,33 +5,33 @@
 
 export interface PlatformPrice {
   name: 'VSF' | 'Meligo' | 'Warudo'
-  orig: number
   price: number
 }
 
+/** 직거래 가격: 아트머그 커미션 페이지보다 싸게 (추가 옵션 가격은 같음) */
 export const sets = {
   debut: {
     label: '데뷔세트',
     list: [
-      { name: 'VSF', orig: 250000, price: 200000 },
-      { name: 'Meligo', orig: 280000, price: 230000 },
-      { name: 'Warudo', orig: 290000, price: 240000 },
+      { name: 'VSF', price: 190000 },
+      { name: 'Meligo', price: 220000 },
+      { name: 'Warudo', price: 230000 },
     ] as PlatformPrice[],
   },
   personal: {
     label: '개인작',
     list: [
-      { name: 'VSF', orig: 305000, price: 255000 },
-      { name: 'Meligo', orig: 335000, price: 285000 },
-      { name: 'Warudo', orig: 345000, price: 295000 },
+      { name: 'VSF', price: 190000 },
+      { name: 'Meligo', price: 220000 },
+      { name: 'Warudo', price: 230000 },
     ] as PlatformPrice[],
   },
 } as const
 
 export const singleTypes = [
   { label: '성형만', work: '성형만 (FBX 전달)', price: 50000 },
-  { label: '페이셜만', work: '페이셜만 (FBX 전달)', price: 150000 },
-  { label: '성형 + 페이셜', work: '성형 + 페이셜 (FBX 전달)', price: 180000 },
+  { label: '페이셜만', work: '페이셜만 (FBX 전달)', price: 110000 },
+  { label: '성형 + 페이셜', work: '성형 + 페이셜 (FBX 전달)', price: 150000 },
   { label: '바디 교체', work: '바디 교체', price: 20000 },
 ] as const
 
@@ -62,6 +62,7 @@ export const optionGroups: OptionGroup[] = [
       { name: '액세서리 (1개)', price: 5000 },
       { name: '동물 귀 · 꼬리 적용 (1세트)', price: 10000 },
       { name: '가슴 물리 (의상 1개)', desc: 'SpringBone 물리', price: 5000 },
+      { name: '옷장 리모컨', desc: '아바타에 맞춰 세팅하고, 아바타 색감 맞춤 테마로 제공해요', price: 15000 },
     ],
   },
   {
@@ -69,7 +70,7 @@ export const optionGroups: OptionGroup[] = [
     rows: [
       {
         name: 'MagicaCloth2 첫 세팅',
-        desc: 'SpringBone 대신 MagicaCloth2 물리를 원하실 때 · 콜라이더, 아바타당 1회',
+        desc: 'SpringBone 대신 MagicaCloth2로 물리를 넣을 때 아바타당 1회 콜라이더 세팅이 필요해요.',
         price: 30000,
       },
       { name: 'MagicaCloth2 헤어 (1개)', price: 15000 },
@@ -168,13 +169,17 @@ export const reviewGifts = [
   '전용 헤어 또는 의상 1개 뚜따',
 ] as const
 
-/** 데뷔세트 · 개인작에 기본 포함된 옵션 */
+/** 데뷔세트 · 개인작에 기본 포함된 옵션. 개인작 아바타에 이미 들어간 옵션은 작품마다 따로(works.ts includedOptions) */
 export function setInclusion(name: string, kind: string): string {
   if (kind !== 'debut' && kind !== 'personal') return ''
   if (name === '뽀잉눈' || name === '실시간 그림자 / 페이크 쉐도우') return '세트 포함'
-  if (kind === 'personal' && (name === '반응형 눈웃음' || name === '뽀잉눈 속눈썹 추가')) return '개인작 포함'
-  if (kind === 'personal' && name === '헤어 스텐실 (헤어 1개)') return '1개 포함'
   return ''
+}
+
+/** 옵션 이름으로 가격 찾기 */
+export function optionPrice(name: string): number {
+  for (const g of optionGroups) for (const r of g.rows) if (r.name === name) return r.price
+  return 0
 }
 
 /** 옵션 이름 → 작업물(연출 예시) id. 예시 이미지가 있는 옵션만 */

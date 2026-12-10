@@ -25,6 +25,10 @@ export interface Work {
   category?: ExampleCategory
   images: WorkImage[]
   description: string
+  /** 개인작 아바타에 이미 들어간 옵션 (옵션 이름). 이 아바타로 견적 낼 때 맨 위에 체크된 채로 보여 줌 */
+  includedOptions?: string[]
+  /** includedOptions 중 금액 없이 들어가는 것 */
+  freeOptions?: string[]
 }
 
 /** 커미션 페이지 옵션 예시 순서 그대로 */

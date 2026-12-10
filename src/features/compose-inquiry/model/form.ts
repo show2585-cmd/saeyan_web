@@ -1,6 +1,7 @@
 import {
   HAIR_COLOR_STYLES,
   optionGroups,
+  optionPrice,
   setInclusion,
   sets,
   singleTypes,
@@ -35,6 +36,12 @@ export interface InquiryForm {
   links: string
   look: string
   etc: string
+  /** 개인작 창의 '이 아바타로 견적 내기'로 왔을 때 그 아바타에 들어간 옵션. 비어 있으면 묶음 없음 */
+  bundle: string[]
+  /** 묶음 중 체크된 옵션 (체크한 만큼 금액에 더함) */
+  bundleOn: string[]
+  /** 묶음 중 금액 없이 들어가는 옵션 */
+  bundleFree: string[]
 }
 
 export const initialForm: InquiryForm = {
@@ -51,6 +58,9 @@ export const initialForm: InquiryForm = {
   links: '',
   look: '',
   etc: '',
+  bundle: [],
+  bundleOn: [],
+  bundleFree: [],
 }
 
 /** 옵션 수량. 키는 `${그룹 인덱스}-${행 인덱스}` */
@@ -60,6 +70,12 @@ export const countKey = (gi: number, ri: number) => `${gi}-${ri}`
 
 const isSet = (kind: Kind) => kind === 'debut' || kind === 'personal'
 const singleLabel = (f: InquiryForm) => singleTypes[f.single].label
+
+/** 아바타 묶음 옵션의 금액 (무료면 0) */
+export const bundlePrice = (f: InquiryForm, name: string) => (f.bundleFree.includes(name) ? 0 : optionPrice(name))
+
+/** 개인작 아바타 묶음이 보이는지 (개인작 버튼으로 들어와 개인작을 고른 상태) */
+export const hasBundle = (f: InquiryForm) => f.kind === 'personal' && f.bundle.length > 0
 
 /** 고른 작업 기준 프로그램. 단독 작업은 바디 교체일 때만 프로그램이 있음 */
 export function currentProgram(f: InquiryForm): string {
@@ -95,6 +111,8 @@ export interface OptionState {
   limit: number
   /** 고를 수 없는 이유 */
   blocked: string
+  /** 아바타 묶음에 있어서 일반 목록에서 뺌 */
+  hidden: boolean
 }
 
 export function optionState(group: OptionGroup, name: string, f: InquiryForm, counts: Counts): OptionState {
@@ -120,7 +138,8 @@ export function optionState(group: OptionGroup, name: string, f: InquiryForm, co
       )
     if (!hasOther) blocked = 'VSF 불가'
   }
-  return { included, limit, blocked }
+  const hidden = hasBundle(f) && f.bundle.includes(name)
+  return { included, limit, blocked, hidden }
 }
 
 /** 고를 수 없게 된 옵션의 수량은 0으로 되돌림 (원본 update()와 같은 동작) */
@@ -129,7 +148,7 @@ export function sanitizeCounts(f: InquiryForm, counts: Counts): Counts {
   optionGroups.forEach((g, gi) =>
     g.rows.forEach((r, ri) => {
       const s = optionState(g, r.name, f, next)
-      if (s.limit === Infinity || s.blocked) delete next[countKey(gi, ri)]
+      if (s.limit === Infinity || s.blocked || s.hidden) delete next[countKey(gi, ri)]
     }),
   )
   return next
@@ -151,10 +170,17 @@ export function build(f: InquiryForm, counts: Counts) {
   }
   const picked: string[] = []
   let extra = 0
+  if (hasBundle(f)) {
+    f.bundle.forEach((name) => {
+      if (!f.bundleOn.includes(name)) return
+      picked.push(`${name} (이 아바타 포함)`)
+      extra += bundlePrice(f, name)
+    })
+  }
   optionGroups.forEach((g, gi) =>
     g.rows.forEach((r, ri) => {
       const s = optionState(g, r.name, f, counts)
-      const c = s.limit === Infinity || s.blocked ? 0 : counts[countKey(gi, ri)] || 0
+      const c = s.limit === Infinity || s.blocked || s.hidden ? 0 : counts[countKey(gi, ri)] || 0
       if (c) {
         picked.push(`${r.name} ${c}개`)
         extra += r.price * c
@@ -164,8 +190,7 @@ export function build(f: InquiryForm, counts: Counts) {
   return { work, base, extra, total: base + extra, picked }
 }
 
-export const totalHint = (kind: Kind) =>
-  kind === 'personal' || kind === 'single' ? '최종 금액은 상담 후 확정돼요' : '할인가 기준 · 최종 금액은 상담 후 확정돼요'
+export const totalHint = () => '최종 금액은 상담 후 확정돼요'
 
 /** 원하시는 느낌은 개인작(완성 작품)에서는 받지 않음 */
 export const showsLook = (kind: Kind) => kind !== 'personal'

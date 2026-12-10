@@ -42,6 +42,7 @@ export function LoopVideo({ src, poster, className }: LoopVideoProps) {
       loop
       playsInline
       preload="none"
+      disablePictureInPicture
       aria-hidden
       className={cn('pointer-events-none', className)}
     />

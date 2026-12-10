@@ -5,10 +5,12 @@ import { Button, PageTitle } from '@/shared/ui'
 
 import { GuideSection } from './GuideSection'
 import { PolicySection } from './PolicySection'
+import { PriceSection } from './PriceSection'
 import { ProcessSection } from './ProcessSection'
 
 /** 위쪽 바로가기: 긴 안내에서 필요한 부분으로 바로 이동 */
 const jumps = [
+  { id: 'price-title', label: '가격' },
   { id: 'process-title', label: '진행 과정' },
   { id: 'period-title', label: '작업 기간' },
   { id: 'refund-title', label: '환불 정책' },
@@ -16,7 +18,7 @@ const jumps = [
   { id: 'request-title', label: '요청 방법' },
 ]
 
-/** 커미션을 맡기기 전에 확인할 것: 진행 과정, 작업 기간 · 환불, 작업 환경 · 요청 방법 */
+/** 커미션을 맡기기 전에 확인할 것: 가격, 진행 과정, 작업 기간 · 환불, 작업 환경 · 요청 방법 */
 export function GuidePage() {
   return (
     <>
@@ -24,7 +26,7 @@ export function GuidePage() {
       <div className="mx-auto max-w-6xl px-5 pt-12 pb-10 md:pt-16 md:pb-14">
         <h1 className="text-4xl font-bold tracking-[-0.03em] sm:text-5xl">커미션 안내</h1>
         <p className="text-muted-foreground mt-4 max-w-xl leading-relaxed">
-          진행 순서와 작업 기간, 환불 정책, 요청 방법을 정리했어요. 문의 전에 한 번 읽어 주세요.
+          가격과 진행 순서, 작업 기간, 환불 정책, 요청 방법을 정리했어요. 문의 전에 한 번 읽어 주세요.
         </p>
         <nav aria-label="안내 바로가기" className="mt-8 flex flex-wrap gap-2">
           {jumps.map((j) => (
@@ -39,6 +41,7 @@ export function GuidePage() {
         </nav>
       </div>
 
+      <PriceSection />
       <ProcessSection />
       <PolicySection />
       <GuideSection />

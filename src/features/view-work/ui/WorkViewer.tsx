@@ -37,6 +37,8 @@ function WorkViewerBody({ work }: { work: Work }) {
             src={current.video}
             poster={current.src}
             controls
+            controlsList="nodownload noremoteplayback"
+            disablePictureInPicture
             muted
             loop
             playsInline
@@ -86,10 +88,24 @@ function WorkViewerBody({ work }: { work: Work }) {
         {current.caption && work.images.length > 1 && !/^이미지 d+$/.test(current.caption) && (
           <p className="text-muted-foreground text-sm">지금 보는 것: {current.caption}</p>
         )}
-        {work.kind === 'personal' && work.status === 'available' && (
-          <Button size="lg" className="mt-2 self-start rounded-full px-6" asChild>
-            <Link to={`${routePaths.contact}?work=${encodeURIComponent(work.title)}`}>이 작품 문의하기</Link>
-          </Button>
+        {work.kind === 'personal' && (
+          <div className="mt-2 flex flex-col items-start gap-2">
+            {work.status === 'sold' ? (
+              <>
+                <span className="bg-muted text-muted-foreground rounded-full px-3 py-1 text-sm font-medium">판매 완료</span>
+                <Button size="lg" className="rounded-full px-6" disabled>
+                  이 아바타로 견적 내기
+                </Button>
+              </>
+            ) : (
+              <>
+                <p className="text-muted-foreground text-sm">옵션은 원하는 것만 골라서 추가할 수 있어요.</p>
+                <Button size="lg" className="rounded-full px-6" asChild>
+                  <Link to={`${routePaths.contact}?work=${encodeURIComponent(work.title)}`}>이 아바타로 견적 내기</Link>
+                </Button>
+              </>
+            )}
+          </div>
         )}
       </div>
     </div>

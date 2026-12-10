@@ -196,7 +196,15 @@ export function InquiryComposer({ onShowExample }: InquiryComposerProps) {
         {stepSection(
           1,
           <Field label="추가 옵션" hint="필요한 만큼 개수를 골라 주세요. ? 를 누르면 설명이 나와요">
-            <OptionPicker form={form} counts={counts} onChange={changeCount} onShowExample={onShowExample} />
+            <OptionPicker
+              form={form}
+              counts={counts}
+              onChange={changeCount}
+              onToggleBundle={(name) =>
+                set('bundleOn', form.bundleOn.includes(name) ? form.bundleOn.filter((n) => n !== name) : [...form.bundleOn, name])
+              }
+              onShowExample={onShowExample}
+            />
           </Field>,
         )}
 
@@ -355,27 +363,32 @@ export function InquiryComposer({ onShowExample }: InquiryComposerProps) {
 
       {/* 예상 금액 + 이전/다음 */}
       <div className="bg-background/90 sticky bottom-0 z-10 -mx-5 border-t px-5 py-3 backdrop-blur sm:mx-0 sm:rounded-2xl sm:border">
-        <div className="flex flex-wrap items-center gap-3">
-          <div className="mr-auto flex flex-col">
+        {/* 휴대폰: 금액 줄 아래 버튼 줄을 항상 따로 (단계마다 같은 자리) · PC: 한 줄 */}
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+          <div className="flex flex-col sm:mr-auto">
             <span className="text-muted-foreground text-xs">
-              예상 금액 <span className="max-sm:hidden">· {totalHint(form.kind)}</span>
+              예상 금액 <span className="max-sm:hidden">· {totalHint()}</span>
             </span>
             <strong className="font-heading text-2xl tabular-nums" aria-live="polite" aria-atomic>
               {won(total)}
             </strong>
+            <span className="text-muted-foreground text-xs sm:hidden">{totalHint()}</span>
           </div>
-          {step > 0 && (
-            <Button type="button" variant="outline" size="lg" onClick={() => go(step - 1)}>
-              이전
-            </Button>
-          )}
-          {step < last && (
-            <Button type="button" size="lg" onClick={() => go(step + 1)}>
-              다음: {steps[step + 1]}
-            </Button>
-          )}
+          <div className="flex gap-2 sm:gap-3">
+            {step > 0 && (
+              <Button type="button" variant="outline" size="lg" onClick={() => go(step - 1)}>
+                이전
+              </Button>
+            )}
+            {step < last && (
+              <Button type="button" size="lg" className="max-sm:flex-1 sm:min-w-40" onClick={() => go(step + 1)}>
+                다음: {steps[step + 1]}
+              </Button>
+            )}
+            {/* PC 마지막 단계: 다음 버튼 자리를 비워 두어 이전 버튼이 단계마다 같은 자리 */}
+            {step === last && <span aria-hidden className="max-sm:hidden sm:w-40" />}
+          </div>
         </div>
-        <p className="text-muted-foreground mt-1 text-xs sm:hidden">{totalHint(form.kind)}</p>
       </div>
     </div>
   )
@@ -405,11 +418,11 @@ function Field({
     <div className="flex flex-col gap-3">
       <div className="flex items-start gap-1">
         {htmlFor ? (
-          <Label htmlFor={htmlFor} className="block text-base leading-relaxed">
+          <Label htmlFor={htmlFor} className="block min-w-0 text-base leading-relaxed">
             {head}
           </Label>
         ) : (
-          <p className="leading-relaxed">{head}</p>
+          <p className="min-w-0 leading-relaxed">{head}</p>
         )}
         <TermHint term={term} className="mt-0.5" />
       </div>

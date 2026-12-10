@@ -56,7 +56,7 @@ export function WorkTile({ work, onOpen, featured, fill, className }: WorkTilePr
           <span
             className={cn(
               'shrink-0 rounded-full px-2.5 py-0.5 text-xs font-medium',
-              work.status === 'available' ? 'bg-lav text-[#25354d]' : 'bg-white/20 text-white',
+              work.status === 'available' ? 'bg-lav text-[#2c3760]' : 'bg-white/20 text-white',
             )}
           >
             {work.status === 'available' ? '판매 중' : '판매 완료'}
