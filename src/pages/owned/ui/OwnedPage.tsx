@@ -20,7 +20,13 @@ export function OwnedPage() {
       </div>
 
       <div className="mt-9">
-        <OwnedBrowser wide picked={picks} onToggle={toggleBoothPick} />
+        <OwnedBrowser
+          wide
+          picked={picks}
+          onToggle={toggleBoothPick}
+          stickyTop="calc(4rem + 1px)"
+          stickyClassName="bg-background -mx-5 px-5 max-md:pt-3"
+        />
       </div>
 
       <p className="text-muted-foreground flex items-center gap-2 border-t pt-5 text-sm">

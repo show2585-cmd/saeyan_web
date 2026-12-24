@@ -552,12 +552,13 @@ export function InquiryComposer({ onShowExample }: InquiryComposerProps) {
           </div>
           <div
             ref={ownedScrollRef}
-            className="min-h-0 flex-1 overflow-y-auto px-5 pt-4 sm:px-7"
+            className="min-h-0 flex-1 overflow-y-auto px-5 sm:px-7"
           >
             <OwnedBrowser
               picked={pickedIds}
               onToggle={(bid) => set("links", toggleLinkLine(form.links, bid))}
               scrollTop={() => ownedScrollRef.current?.scrollTo({ top: 0 })}
+              stickyClassName="bg-popover -mx-5 px-5 pt-4 sm:-mx-7 sm:px-7"
             />
           </div>
           <div className="flex items-end gap-3 border-t px-5 pt-2.5 pb-4 sm:px-7">
