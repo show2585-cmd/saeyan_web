@@ -32,6 +32,7 @@ export const works: Work[] = [
     cover: '/miltina-a-card.webp',
     preview: '/miltina-a-preview.mp4',
     hero: '/hero-miltina-a.mp4',
+    heroShift: -2.5,
     alpha: true,
     transparent: true,
     images: [

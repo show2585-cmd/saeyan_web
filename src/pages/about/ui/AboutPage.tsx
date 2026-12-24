@@ -56,7 +56,7 @@ export function AboutPage() {
       <section className="mx-auto flex max-w-6xl flex-col gap-6 px-5 pt-10 md:h-[36rem] md:flex-row md:justify-between md:pt-6">
         <div className="md:self-center md:pt-16">
           {/* 접수 상태: site.commission.open으로 켜고 끔 */}
-          <p className="bg-card mb-5 inline-flex h-8 items-center gap-2 rounded-full border px-3.5 text-[13px] font-bold shadow-[0_4px_14px_-6px_rgb(44_55_96/0.18)]">
+          <p className="mb-5 flex items-center gap-2 text-[13px] font-bold">
             <span aria-hidden className="relative flex size-2">
               {site.commission.open && (
                 <span className="status-ping absolute inline-flex size-full rounded-full bg-emerald-400" />
@@ -86,7 +86,7 @@ export function AboutPage() {
                 <span className="pill-text">견적 내기</span>
               </Link>
             </Button> */}
-            <Button size="lg" variant="outline" className="bg-card rounded-full px-6" asChild>
+            <Button size="lg" className="rounded-full px-6" asChild>
               <Link to={routePaths.works}>
                 <span className="pill-text">
                   포트폴리오 보기
@@ -108,11 +108,11 @@ export function AboutPage() {
 
         {/* 작품이 돌아가며 크게 나옴. 모바일은 글 아래, 밑선에 붙음 */}
         <div className="relative isolate -mx-3 flex justify-center md:mx-0 md:min-h-0 md:items-end md:justify-end">
-          {/* 작품 뒤 하늘빛 원 (커미션 페이지 민트 그라데이션) */}
+          {/* 작품 뒤에 번지는 하늘빛 (경계 없음) */}
           <span
             aria-hidden
-            className="absolute bottom-[6%] left-1/2 -z-10 aspect-square w-[82%] -translate-x-1/2 rounded-full opacity-80 md:w-[min(82%,30rem)]"
-            style={{ background: "var(--hair)" }}
+            className="absolute bottom-0 left-1/2 -z-10 aspect-square w-[105%] -translate-x-1/2 rounded-full md:w-[min(100%,34rem)]"
+            style={{ background: "var(--hero-circle)" }}
           />
           <HeroStage />
         </div>
@@ -185,12 +185,9 @@ export function AboutPage() {
       <OwnedStrip />
 
       {/* 문의 안내: 프로필 + 연락 방법 + 견적 버튼 (X·디코는 푸터에 있어서 뺌) */}
-      <section>
+      <section className="border-t">
         <div className="mx-auto max-w-6xl px-5 py-14 md:py-20">
-          <div
-            className="flex flex-col items-start gap-6 overflow-hidden rounded-3xl p-8 sm:flex-row sm:items-center sm:p-10"
-            style={{ background: "var(--hair)" }}
-          >
+          <div className="bg-card flex flex-col items-start gap-6 rounded-3xl border p-8 sm:flex-row sm:items-center sm:p-10">
             {/* 동그라미 외곽선: 민트 원 2px(다크는 밝은 원) + 안쪽 배경색 띠 2px (커미션 페이지와 같게) */}
             <span
               aria-hidden
@@ -206,7 +203,7 @@ export function AboutPage() {
               <h2 className="text-2xl font-bold tracking-[-0.02em]">
                 작업 문의
               </h2>
-              <p className="mt-2 text-[#2c3760]/80 dark:text-white/80">
+              <p className="text-muted-foreground mt-2">
                 견적을 복사해 디스코드 채팅으로 보내 주세요.
               </p>
             </div>

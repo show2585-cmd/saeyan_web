@@ -1,4 +1,4 @@
-import { ChevronDown, X } from 'lucide-react'
+import { ChevronDown } from 'lucide-react'
 import { useState } from 'react'
 
 import { boothItems } from '../model/items'
@@ -53,9 +53,12 @@ export function PickedList({ ids, onRemove, onClear, className }: PickedListProp
                 type="button"
                 onClick={() => onRemove(b.id)}
                 aria-label={`${b.name} 빼기`}
-                className="bg-foreground text-background border-card absolute -top-1.5 -right-1.5 grid size-[22px] place-items-center rounded-full border-2 before:absolute before:-inset-1.5"
+                className="text-card absolute -top-1.5 -right-1.5 size-[22px] rounded-full before:absolute before:-inset-1.5"
               >
-                <X aria-hidden className="size-3" strokeWidth={2.6} />
+                <svg aria-hidden viewBox="0 0 22 22" className="block size-[22px]">
+                  <circle cx="11" cy="11" r="10" className="fill-foreground stroke-card" strokeWidth={2} />
+                  <path d="m8 8 6 6M14 8l-6 6" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} />
+                </svg>
               </button>
             </li>
           ))

@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 
 import { routePaths } from '@/shared/config'
+import { cn } from '@/shared/lib'
 import { Button, PageTitle } from '@/shared/ui'
 
 import { GuideSection } from './GuideSection'
@@ -10,7 +11,7 @@ import { ProcessSection } from './ProcessSection'
 
 /** 위쪽 바로가기: 긴 안내에서 필요한 부분으로 바로 이동 */
 const jumps = [
-  { id: 'price-title', label: '구성과 가격' },
+  { id: 'price-title', label: '구성과 가격', pad: 'pr-[15px] pl-[17px]' }, // 글자 모양 때문에 1px 치우쳐 보여 보정 (캡처 측정)
   { id: 'process-title', label: '진행 과정' },
   { id: 'period-title', label: '작업 기간' },
   { id: 'refund-title', label: '환불 정책' },
@@ -33,7 +34,7 @@ export function GuidePage() {
             <a
               key={j.id}
               href={`#${j.id}`}
-              className="bg-card hover:border-point hover:text-point inline-flex h-[38px] items-center rounded-full border px-4 text-sm font-medium transition-colors"
+              className={cn('bg-card hover:border-point hover:text-point inline-flex h-[38px] items-center rounded-full border px-4 text-sm font-medium transition-colors', j.pad)}
             >
               <span className="pill-text">{j.label}</span>
             </a>

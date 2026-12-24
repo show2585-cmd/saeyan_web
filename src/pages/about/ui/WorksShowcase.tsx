@@ -18,8 +18,7 @@ export function WorksShowcase() {
     <section aria-labelledby="showcase-title" className="mx-auto max-w-6xl px-5 py-14 md:py-20">
       <div className="flex items-end justify-between gap-4">
         <div>
-          <p className="text-muted-foreground text-xs font-bold tracking-[0.18em]">PORTFOLIO</p>
-          <h2 id="showcase-title" className="mt-2 text-2xl font-bold sm:text-3xl">
+          <h2 id="showcase-title" className="text-2xl font-bold sm:text-3xl">
             최근 작업
           </h2>
         </div>
@@ -31,16 +30,16 @@ export function WorksShowcase() {
         </Link>
       </div>
 
-      <ul className="mt-8 grid grid-cols-2 gap-3 sm:mt-10 sm:gap-4 lg:grid-cols-6 lg:grid-rows-2">
+      <ul className="mt-8 grid grid-cols-2 gap-3 sm:mt-10 sm:gap-4 lg:grid-cols-[1.2fr_1.2fr_1fr_1fr]">
         {personal.map((w) => (
-          <li key={w.id} className="lg:col-span-2 lg:row-span-2">
+          <li key={w.id} className="lg:row-span-2">
             <WorkTile work={w} featured onOpen={setOpened} className="lg:aspect-auto lg:h-full" />
           </li>
         ))}
-        {/* 휴대폰은 2칸씩 그대로, 넓은 화면은 오른쪽 2×2 */}
+        {/* 예시 영상이 가로 4:3이라 칸도 4:3 (휴대폰 2칸씩, 넓은 화면은 오른쪽 2×2) */}
         {examples.map((w) => (
           <li key={w.id}>
-            <WorkTile work={w} onOpen={setOpened} />
+            <WorkTile work={w} onOpen={setOpened} className="aspect-[4/3]" />
           </li>
         ))}
       </ul>

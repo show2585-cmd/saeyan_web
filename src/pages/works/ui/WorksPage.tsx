@@ -55,7 +55,7 @@ export function WorksPage() {
 
       {groups.map((g) => (
         <section key={g.value} className="mt-10" aria-label={g.label}>
-          <h2 className="text-xl font-bold tracking-[-0.02em]">{g.label}</h2>
+          <h2 className="text-2xl font-bold">{g.label}</h2>
           <p className="text-muted-foreground mt-1 mb-5">{g.desc}</p>
           {g.value === 'example' ? (
             // 연출 예시는 커미션 페이지처럼 주제별로 나눔

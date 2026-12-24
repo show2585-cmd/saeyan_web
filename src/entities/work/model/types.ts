@@ -29,6 +29,8 @@ export interface Work {
   alpha?: boolean
   /** 메인에 돌아가며 나올 투명 영상(.mp4, 5.5초). 같은 이름의 .webm · .webp가 함께 있어야 함 */
   hero?: string
+  /** hero 영상 속 캐릭터가 치우친 만큼 옮김(%) */
+  heroShift?: number
   /** 연출 예시 주제 (커미션 페이지 옵션 예시와 같은 구분) */
   category?: ExampleCategory
   images: WorkImage[]

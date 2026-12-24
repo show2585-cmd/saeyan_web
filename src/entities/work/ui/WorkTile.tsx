@@ -1,4 +1,4 @@
-import { cn } from '@/shared/lib'
+import { cn, usePixelSnap } from '@/shared/lib'
 import { LoopVideo } from '@/shared/ui'
 
 import { type Work } from '../model/types'
@@ -17,6 +17,7 @@ export function WorkTile({ work, onOpen, featured, fill, className }: WorkTilePr
     'absolute inset-0 h-full w-full',
     work.coverFit === 'bottom' ? 'object-contain object-bottom' : work.coverFit === 'contain' ? 'object-contain p-2' : 'object-cover',
   )
+  const badge = usePixelSnap<HTMLSpanElement>()
   return (
     <button
       type="button"
@@ -42,8 +43,9 @@ export function WorkTile({ work, onOpen, featured, fill, className }: WorkTilePr
           </span>
           {work.status && (
             <span
+              ref={badge}
               className={cn(
-                'inline-flex h-5 shrink-0 items-center rounded-full px-2.5 text-xs font-medium',
+                'inline-flex h-[19px] shrink-0 items-center rounded-full px-2.5 text-xs font-medium',
                 work.status === 'available' ? 'bg-lav text-[#2c3760]' : 'bg-muted text-muted-foreground',
               )}
             >

@@ -19,7 +19,7 @@ export function Chip({ name, multiple, id, checked, onSelect, children }: ChipPr
       <input id={id} type={multiple ? 'checkbox' : 'radio'} name={name} checked={checked} onChange={onSelect} className="peer sr-only" />
       <span
         className={cn(
-          'inline-flex h-[34px] items-center rounded-full border px-4 text-sm transition-colors',
+          'chip inline-flex h-[34px] items-center rounded-full border px-4 text-sm transition-colors',
           'peer-focus-visible:ring-ring peer-focus-visible:ring-offset-background peer-focus-visible:ring-2 peer-focus-visible:ring-offset-2',
           checked
             ? 'border-point bg-accent text-foreground font-medium'

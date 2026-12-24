@@ -1,4 +1,4 @@
-import { Check, ChevronDown, Plus, Search, UserRound, X } from 'lucide-react'
+import { ChevronDown, Search, UserRound, X } from 'lucide-react'
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
 
 import { cn } from '@/shared/lib'
@@ -226,13 +226,17 @@ export function OwnedBrowser({
                     aria-label={`${b.name} ${on ? '빼기' : '담기'}`}
                     onClick={() => onToggle(b.id)}
                     className={cn(
-                      'absolute top-2.5 right-2.5 grid size-[34px] place-items-center rounded-full transition-colors before:absolute before:-inset-[9px] before:rounded-full before:content-[""]',
+                      'group/add absolute top-2.5 right-2.5 size-[34px] rounded-full before:absolute before:-inset-[9px] before:rounded-full before:content-[""]',
                       on
-                        ? 'bg-[#2c3760] text-white shadow-[0_2px_8px_rgba(44,55,96,.18)]'
-                        : 'bg-white text-[#2c3760] shadow-[0_2px_8px_rgba(44,55,96,.18)] hover:bg-[#e8f4fa]',
+                        ? 'text-white'
+                        : 'text-[#2c3760]',
                     )}
                   >
-                    {on ? <Check aria-hidden className="size-[19px]" strokeWidth={2.8} /> : <Plus aria-hidden className="size-[19px]" strokeWidth={2.4} />}
+                    {/* 원과 기호를 한 그림에 같이 그려야 카드 위치가 어디든 가운데가 맞음 */}
+                    <svg aria-hidden viewBox="0 0 34 34" className={cn('block size-[34px]', on && 'drop-shadow-[0_2px_5px_rgba(44,55,96,.2)]')}>
+                      <circle cx="17" cy="17" r="17" className={on ? 'fill-[#2c3760]' : 'fill-white [fill-opacity:.75] group-hover/add:[fill-opacity:1]'} />
+                      <path d={on ? 'm10.5 17.5 4.5 4.5 8.5-9.5' : 'M17 10.5v13M10.5 17h13'} fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth={on ? 2.3 : 2} className={on ? undefined : '[stroke-opacity:.7] group-hover/add:[stroke-opacity:1]'} />
+                    </svg>
                   </button>
                 </div>
                 <a

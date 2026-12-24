@@ -1,10 +1,21 @@
 import { RotateCcw, Route } from 'lucide-react'
 
 import { processSteps } from '@/entities/commission'
-import { cn } from '@/shared/lib'
+import { cn, usePixelSnap } from '@/shared/lib'
 
 import { processIcons } from './icons'
 import { SectionHeading } from './SectionHeading'
+
+/** 수정 횟수 알약 (글자가 가운데 오게 픽셀에 맞춤) */
+function RevisionBadge({ count }: { count: number }) {
+  const badge = usePixelSnap<HTMLSpanElement>()
+  return (
+    <span ref={badge} className="bg-accent text-point mt-1 inline-flex h-[19px] w-fit items-center gap-1 rounded-full px-2.5 text-xs font-medium">
+      <RotateCcw aria-hidden className="size-3" />
+      <span className="pill-text">수정 {count}회</span>
+    </span>
+  )
+}
 
 /** 진행 과정: 실제 순서가 있는 단계라 번호를 붙임. 좁은 화면은 세로, 넓은 화면은 가로 타임라인 */
 export function ProcessSection() {
@@ -54,10 +65,7 @@ export function ProcessSection() {
                   <h3 className="font-semibold">{step.title}</h3>
                   <p className="text-muted-foreground text-sm leading-relaxed">{step.desc}</p>
                   {revisions && (
-                    <span className="bg-accent text-point mt-1 inline-flex h-5 w-fit items-center gap-1 rounded-full px-2.5 text-xs font-medium">
-                      <RotateCcw aria-hidden className="size-3" />
-                      <span className="pill-text">수정 {revisions}회</span>
-                    </span>
+                    <RevisionBadge count={revisions} />
                   )}
                 </div>
               </li>

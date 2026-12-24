@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import { works, type Work } from "@/entities/work";
 import { WorkViewer } from "@/features/view-work";
 import { routePaths } from "@/shared/config";
-import { cn } from "@/shared/lib";
+import { cn, usePixelSnap } from "@/shared/lib";
 
 /** 개인작 카드를 누르면 열 작품: 판매 중인 개인작이 먼저 */
 const personalWork =
@@ -35,7 +35,7 @@ const cardClass = (featured?: boolean) =>
     "focus-visible:ring-ring focus-visible:ring-offset-background focus-visible:ring-2 focus-visible:ring-offset-2",
     "motion-safe:hover:-translate-y-1",
     featured
-      ? "bg-accent border-lav border-2 shadow-[0_16px_32px_-12px_rgb(110_190_214/0.45)] dark:shadow-[0_12px_32px_-8px_rgb(111_191_208/0.25)]"
+      ? "bg-accent border-lav border-2 shadow-[0_0_18px_rgb(110_190_214/0.38)] dark:shadow-[0_0_18px_rgb(111_191_208/0.22)]"
       : "bg-card hover:shadow-[0_12px_28px_-16px_rgb(44_55_96/0.25)]",
   );
 
@@ -72,6 +72,7 @@ function CardBody({
 export function PlanCards() {
   const [opened, setOpened] = useState<Work | null>(null);
   const sold = personalWork?.status === "sold";
+  const pick = usePixelSnap<HTMLSpanElement>();
 
   return (
     <section
@@ -95,8 +96,8 @@ export function PlanCards() {
             <CardBody
               title="데뷔세트"
               tag={
-                <span className="bg-primary text-primary-foreground inline-flex h-5 items-center rounded-full px-2.5 text-xs font-semibold">
-                  <span className="pill-text inline-block -translate-y-[0.5px]">추천</span>
+                <span ref={pick} className="bg-primary text-primary-foreground inline-flex h-[19px] items-center rounded-full px-2.5 text-xs font-semibold">
+                  <span className="pill-text">추천</span>
                 </span>
               }
               body="성형부터 페이셜, 헤어·의상까지 기본 구성"

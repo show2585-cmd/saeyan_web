@@ -59,6 +59,7 @@
     --lav: #a8ddeb;
     --point: #2c3760;
     --hair: linear-gradient(160deg, #ddf1f8 0%, #a8ddeb 100%);
+    --hero-circle: radial-gradient(closest-side, var(--lav) 0%, var(--sky) 55%, transparent 100%);
 
     --background: var(--paper);
     --foreground: var(--ink);
@@ -102,6 +103,7 @@
     --lav: #6fbfd0;
     --point: #96d6e2;
     --hair: linear-gradient(160deg, #1f3348 0%, #6fbfd0 100%);
+    --hero-circle: radial-gradient(closest-side, #46759a 0%, #22344a 58%, transparent 100%);
 
     --card: #1c2440;
     --popover: #1c2440;
@@ -237,6 +239,8 @@ h1, h2 { font-family: 'Cafe24Ssurround', var(--font-heading); font-weight: 400; 
 
 /* 알약 · 버튼 안 글자 세로 가운데: 글꼴 위아래 여백을 잘라 대문자 높이 기준으로 맞춤 (안쪽 span에 씀, 바깥은 높이 고정 + items-center) */
 .pill-text { text-box: trim-both cap alphabetic; }
+/* 고해상도(휴대폰) 화면에서 문의 알약 글자가 0.5px 낮게 보여 올림 */
+@media (min-resolution: 2dppx) { .chip .pill-text { display: inline-block; transform: translateY(-0.5px); } }
 
 /* 사진·영상 복사 막기: 끌어다 저장·길게 눌러 저장(iOS)·선택 막음 (우클릭은 main.tsx에서) */
 img, video, canvas { -webkit-user-drag: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }

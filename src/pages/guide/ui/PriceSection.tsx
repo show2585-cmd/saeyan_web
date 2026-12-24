@@ -12,6 +12,7 @@ import {
   won,
 } from '@/entities/commission'
 import { routePaths } from '@/shared/config'
+import { usePixelSnap } from '@/shared/lib'
 import { Button } from '@/shared/ui'
 
 import { SectionHeading } from './SectionHeading'
@@ -36,6 +37,8 @@ function Plan({
   children: React.ReactNode
   action: React.ReactNode
 }) {
+  const badge = usePixelSnap<HTMLSpanElement>()
+
   return (
     <section aria-labelledby={id} className="bg-card flex flex-col rounded-3xl border p-6 sm:p-8">
       <div className="flex items-center gap-3">
@@ -43,7 +46,7 @@ function Plan({
           {title}
         </h3>
         {tag && (
-          <span className="bg-primary text-primary-foreground inline-flex h-5 items-center rounded-full px-2.5 text-xs font-semibold"><span className="pill-text">{tag}</span></span>
+          <span ref={badge} className="bg-primary text-primary-foreground inline-flex h-[19px] items-center rounded-full px-2.5 text-xs font-semibold"><span className="pill-text">{tag}</span></span>
         )}
       </div>
       <p className="text-muted-foreground mt-2 leading-relaxed">{lead}</p>

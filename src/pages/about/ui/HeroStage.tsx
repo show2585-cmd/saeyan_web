@@ -51,6 +51,7 @@ export function HeroStage() {
                 "absolute inset-0 transition-opacity duration-300",
                 on ? "opacity-100 delay-150" : "opacity-0",
               )}
+              style={w.heroShift ? { translate: `${w.heroShift}% 0` } : undefined}
             >
               {reduced ? (
                 <img src={poster} alt="" className="size-full object-contain object-bottom" />
