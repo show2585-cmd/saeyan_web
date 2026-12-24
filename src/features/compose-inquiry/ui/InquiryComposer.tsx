@@ -1,4 +1,3 @@
-import { ChevronDown } from "lucide-react";
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 
 import {
@@ -74,7 +73,6 @@ export function InquiryComposer({ onShowExample }: InquiryComposerProps) {
     new URLSearchParams(window.location.search).get("from") === "owned" ? 3 : 0,
   );
   const [ownedOpen, setOwnedOpen] = useState(false);
-  const [cartOpen, setCartOpen] = useState(false);
   const ownedScrollRef = useRef<HTMLDivElement>(null);
   const [dir, setDir] = useState<"fwd" | "back" | null>(null);
   const [copyResult, setCopyResult] = useState<CopyResult>(null);
@@ -430,7 +428,7 @@ export function InquiryComposer({ onShowExample }: InquiryComposerProps) {
                   <span className="pill-text">보유 상품에서 고르기</span>
                 </button>
                 <span className="text-muted-foreground text-sm">
-                  새얀이 가진 상품은 하트로 바로 넣을 수 있어요.
+                  새얀이 가진 상품은 + 버튼으로 바로 넣을 수 있어요.
                 </span>
               </div>
             </Field>
@@ -541,10 +539,7 @@ export function InquiryComposer({ onShowExample }: InquiryComposerProps) {
 
       <Dialog
         open={ownedOpen}
-        onOpenChange={(o) => {
-          setOwnedOpen(o);
-          if (o) setCartOpen(false);
-        }}
+        onOpenChange={setOwnedOpen}
       >
         <DialogContent className="flex max-h-[92svh] flex-col gap-0 p-0 sm:max-w-5xl">
           <div className="border-b px-5 pt-6 pb-5 sm:px-7">
@@ -552,7 +547,7 @@ export function InquiryComposer({ onShowExample }: InquiryComposerProps) {
               보유 상품
             </DialogTitle>
             <DialogDescription className="text-muted-foreground mt-2 text-sm leading-relaxed">
-              새얀이 가진 상품이에요. 하트를 누르면 상품 링크 칸에 들어가요.
+              새얀이 가진 상품이에요. +를 누르면 상품 링크 칸에 들어가요.
             </DialogDescription>
           </div>
           <div
@@ -565,31 +560,13 @@ export function InquiryComposer({ onShowExample }: InquiryComposerProps) {
               scrollTop={() => ownedScrollRef.current?.scrollTo({ top: 0 })}
             />
           </div>
-          {cartOpen && (
+          <div className="flex items-end gap-3 border-t px-5 pt-2.5 pb-4 sm:px-7">
             <PickedList
               ids={pickedIds}
               onRemove={(bid) => set("links", toggleLinkLine(form.links, bid))}
               onClear={() => set("links", clearOwnedLines(form.links))}
-              className="border-t px-5 pt-1 sm:px-7 [&_ul]:max-h-[min(36svh,300px)]"
+              className="min-w-0 flex-1"
             />
-          )}
-          <div className="flex items-center justify-between gap-3 border-t px-5 py-4 sm:px-7">
-            <button
-              type="button"
-              aria-expanded={cartOpen}
-              onClick={() => setCartOpen((o) => !o)}
-              className="text-muted-foreground hover:bg-accent -ml-2 inline-flex items-center gap-1 rounded-lg p-2 text-sm"
-            >
-              담은 상품 <b className="text-foreground">{pickedIds.length}</b>개
-              <ChevronDown
-                aria-hidden
-                className={cn(
-                  "text-foreground ml-0.5 size-3.5 transition-transform",
-                  cartOpen && "rotate-180",
-                )}
-                strokeWidth={2.6}
-              />
-            </button>
             <Button type="button" size="lg" onClick={() => setOwnedOpen(false)}>
               <span className="pill-text">완료</span>
             </Button>

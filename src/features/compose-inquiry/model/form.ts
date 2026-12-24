@@ -112,7 +112,7 @@ function giftAllowance(name: string, f: InquiryForm, counts: Counts): number {
 }
 
 export interface OptionState {
-  /** 포함 배지 문구 (세트 포함, 후기 선물 N개 포함 등) */
+  /** 포함 배지 문구 (포함, 후기 선물 N개 포함 등) */
   included: string
   /** 기본 포함 수량. Infinity면 고를 필요 없음 */
   limit: number

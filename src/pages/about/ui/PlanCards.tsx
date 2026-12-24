@@ -96,7 +96,7 @@ export function PlanCards() {
               title="데뷔세트"
               tag={
                 <span className="bg-primary text-primary-foreground inline-flex h-5 items-center rounded-full px-2.5 text-xs font-semibold">
-                  <span className="pill-text">추천</span>
+                  <span className="pill-text inline-block -translate-y-[0.5px]">추천</span>
                 </span>
               }
               body="성형부터 페이셜, 헤어·의상까지 기본 구성"

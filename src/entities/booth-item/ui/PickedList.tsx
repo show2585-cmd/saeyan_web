@@ -1,9 +1,8 @@
-import { ArrowUpRight, X } from 'lucide-react'
-
-import { cn } from '@/shared/lib'
+import { ChevronDown, X } from 'lucide-react'
+import { useState } from 'react'
 
 import { boothItems } from '../model/items'
-import { ownedItemUrl, ownedShopLabel, type OwnedItemId } from '../model/types'
+import { ownedItemUrl, type OwnedItemId } from '../model/types'
 
 type PickedListProps = {
   ids: OwnedItemId[]
@@ -12,51 +11,56 @@ type PickedListProps = {
   className?: string
 }
 
-/** 담은 상품 목록: 하나씩 빼기(×) · 전부 빼기 */
+/** 담은 상품: 항상 보이는 사진 줄. 하나씩 빼기(×) · 전부 빼기 */
 export function PickedList({ ids, onRemove, onClear, className }: PickedListProps) {
   const picked = ids.map((id) => boothItems.find((b) => b.id === id)).filter((b) => b !== undefined)
+  const [open, setOpen] = useState(true)
   return (
     <div className={className}>
-      <div className="flex items-center justify-between py-2">
-        <b className="text-sm">담은 상품</b>
+      <div className="text-muted-foreground flex items-center gap-2 text-sm">
+        <button
+          type="button"
+          aria-expanded={open}
+          onClick={() => setOpen((o) => !o)}
+          className="hover:bg-accent -ml-2 inline-flex items-center gap-1 rounded-lg px-2 py-1"
+        >
+          <span>
+            담은 상품 <b className="text-foreground">{picked.length}</b>개
+          </span>
+          <ChevronDown
+            aria-hidden
+            className={`text-foreground size-3.5 transition-transform ${open ? '' : 'rotate-180'}`}
+            strokeWidth={2.6}
+          />
+        </button>
         <button
           type="button"
           onClick={onClear}
           disabled={!picked.length}
-          className="text-muted-foreground hover:bg-accent hover:text-foreground -mr-2 rounded-lg px-2 py-1.5 text-[13px] font-bold disabled:pointer-events-none disabled:opacity-40"
+          className="hover:bg-accent hover:text-foreground rounded-lg px-2 py-1 text-[13px] font-bold disabled:pointer-events-none disabled:opacity-40"
         >
           전부 빼기
         </button>
       </div>
-      <ul className={cn('overflow-y-auto border-t')}>
+      <ul className={open ? 'flex gap-2.5 overflow-x-auto pt-2 pr-2' : 'hidden'}>
         {picked.length ? (
           picked.map((b) => (
-            <li key={b.id} className="flex items-center gap-3 border-b py-2.5 last:border-b-0">
-              <img src={b.thumb} alt="" className="size-11 shrink-0 rounded-[10px] object-cover" />
-              <div className="min-w-0 flex-1">
-                <a
-                  href={ownedItemUrl(b.id)}
-                  target="_blank"
-                  rel="noopener"
-                  className="flex items-center gap-1 text-sm font-extrabold hover:underline"
-                >
-                  <span className="truncate">{b.name}</span>
-                  <ArrowUpRight aria-hidden className="size-3.5 shrink-0" strokeWidth={2.4} />
-                </a>
-                <span className="text-muted-foreground/80 text-xs">{ownedShopLabel(b)}</span>
-              </div>
+            <li key={b.id} className="relative shrink-0">
+              <a href={ownedItemUrl(b.id)} target="_blank" rel="noopener" title={b.name} className="block">
+                <img src={b.thumb} alt={b.name} className="size-13 rounded-[10px] object-cover" />
+              </a>
               <button
                 type="button"
                 onClick={() => onRemove(b.id)}
                 aria-label={`${b.name} 빼기`}
-                className="text-muted-foreground hover:bg-accent hover:text-foreground grid size-9 shrink-0 place-items-center rounded-lg"
+                className="bg-foreground text-background border-card absolute -top-1.5 -right-1.5 grid size-[22px] place-items-center rounded-full border-2 before:absolute before:-inset-1.5"
               >
-                <X aria-hidden className="size-4" />
+                <X aria-hidden className="size-3" strokeWidth={2.6} />
               </button>
             </li>
           ))
         ) : (
-          <li className="text-muted-foreground py-6 text-center text-sm">하트를 눌러 상품을 담아 주세요.</li>
+          <li className="text-muted-foreground flex h-13 items-center text-[13px]">+를 눌러 상품을 담아 주세요.</li>
         )}
       </ul>
     </div>

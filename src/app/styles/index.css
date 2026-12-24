@@ -216,3 +216,7 @@ h1, h2 { font-family: 'Cafe24Ssurround', var(--font-heading); font-weight: 400; 
 
 /* 사진·영상 복사 막기: 끌어다 저장·길게 눌러 저장(iOS)·선택 막음 (우클릭은 main.tsx에서) */
 img, video, canvas { -webkit-user-drag: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+
+/* 누를 수 있는 것은 손가락 커서 (Tailwind 기본은 화살표) */
+button:not(:disabled),[role="button"],[role="tab"],[role="option"],summary,select,label:has(input[type="checkbox"],input[type="radio"]),input[type="checkbox"],input[type="radio"],input[type="submit"],input[type="button"],input[type="range"]{cursor:pointer}
+button:disabled { cursor: default; }

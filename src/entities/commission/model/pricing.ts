@@ -101,7 +101,7 @@ const allOptionGroups: (OptionGroup & { hidden?: boolean })[] = [
       {
         name: 'PotaToon 변환',
         desc: '아바타 + 헤어 1 · 의상 1 포함 · Meligo 전용 (Warudo Pro는 문의해 주세요)',
-        price: 50000,
+        price: 45000,
       },
       { name: 'PotaToon 헤어 추가 (1개)', price: 10000 },
       { name: 'PotaToon 의상 추가 (1개)', price: 15000 },
@@ -204,8 +204,8 @@ export const reviewGifts = [
 /** 데뷔세트 · 개인작에 기본 포함된 옵션. 개인작 아바타에 이미 들어간 옵션은 작품마다 따로(works.ts includedOptions) */
 export function setInclusion(name: string, kind: string): string {
   if (kind !== 'debut' && kind !== 'personal') return ''
-  if (name === '뽀잉눈' || name === '실시간 그림자 / 페이크 쉐도우') return '세트 포함'
-  if (kind === 'personal' && name === '반응형 눈웃음') return '세트 포함'
+  if (name === '뽀잉눈' || name === '실시간 그림자 / 페이크 쉐도우') return '포함'
+  if (kind === 'personal' && name === '반응형 눈웃음') return '포함'
   return ''
 }
 

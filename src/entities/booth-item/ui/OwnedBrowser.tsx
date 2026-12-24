@@ -1,4 +1,4 @@
-import { ArrowUpRight, ChevronDown, Heart, Search, UserRound, X } from 'lucide-react'
+import { Check, ChevronDown, Plus, Search, UserRound, X } from 'lucide-react'
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
 
 import { cn } from '@/shared/lib'
@@ -160,11 +160,11 @@ export function OwnedBrowser({ picked, onToggle, scrollTop, wide }: OwnedBrowser
                     className={cn(
                       'absolute top-2.5 right-2.5 grid size-[34px] place-items-center rounded-full transition-colors before:absolute before:-inset-[9px] before:rounded-full before:content-[""]',
                       on
-                        ? 'bg-white text-[#2c3760] shadow-[0_2px_8px_rgba(44,55,96,.18)]'
-                        : 'bg-white/40 text-[#2c3760]/38 hover:bg-white/85 hover:text-[#2c3760]',
+                        ? 'bg-[#2c3760] text-white shadow-[0_2px_8px_rgba(44,55,96,.18)]'
+                        : 'bg-white text-[#2c3760] shadow-[0_2px_8px_rgba(44,55,96,.18)] hover:bg-[#e8f4fa]',
                     )}
                   >
-                    <Heart aria-hidden className="size-[19px] -translate-y-[0.4px]" fill={on ? 'currentColor' : 'none'} strokeWidth={2} />
+                    {on ? <Check aria-hidden className="size-[19px]" strokeWidth={2.8} /> : <Plus aria-hidden className="size-[19px]" strokeWidth={2.4} />}
                   </button>
                 </div>
                 <a
@@ -174,7 +174,6 @@ export function OwnedBrowser({ picked, onToggle, scrollTop, wide }: OwnedBrowser
                   className="font-heading group mt-2.5 flex items-center gap-1 px-0.5 text-[15px] leading-snug font-extrabold sm:text-base"
                 >
                   <span className="truncate group-hover:underline group-hover:underline-offset-[3px]">{b.name}</span>
-                  <ArrowUpRight aria-hidden className="size-3.5 shrink-0" strokeWidth={2.4} />
                 </a>
                 <div className="mt-1 flex items-center justify-between gap-2 px-0.5">
                   <button
@@ -256,7 +255,8 @@ function AvatarCombo({ value, onChange }: { value: string; onChange: (v: string)
     window.addEventListener('keydown', esc, true)
     return () => window.removeEventListener('keydown', esc, true)
   }, [show])
-  const k = text.trim()
+  // 이미 고른 상태에서 다시 열면 전체 목록
+  const k = avatarNames.includes(text.trim()) ? '' : text.trim()
   const opts = avatarNames.filter((a) => a.startsWith(k))
   const set = (v: string) => {
     setText(v)
@@ -288,6 +288,10 @@ function AvatarCombo({ value, onChange }: { value: string; onChange: (v: string)
           setShow(true)
         }}
         onFocus={() => setShow(true)}
+        onClick={(e) => {
+          e.currentTarget.select()
+          setShow(true)
+        }}
         onBlur={() => setShow(false)}
         onKeyDown={(e) => {
           if (e.nativeEvent.isComposing) return
@@ -335,7 +339,10 @@ function AvatarCombo({ value, onChange }: { value: string; onChange: (v: string)
                 role="option"
                 aria-selected={i === active}
                 ref={i === active ? (el) => el?.scrollIntoView({ block: 'nearest' }) : undefined}
-                onClick={() => choose(a)}
+                onClick={(e) => {
+                  e.preventDefault() // label이 입력 칸을 다시 눌러 목록이 또 열리지 않게
+                  choose(a)
+                }}
                 className="hover:bg-muted aria-selected:bg-muted cursor-pointer rounded-lg px-2.5 py-2 text-[13.5px] whitespace-nowrap"
               >
                 {k ? (
