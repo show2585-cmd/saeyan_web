@@ -27,7 +27,7 @@ export function GuidePage() {
       <div className="mx-auto max-w-6xl px-5 pt-12 pb-10 md:pt-16 md:pb-14">
         <h1 className="text-4xl font-bold tracking-[-0.03em] sm:text-5xl">커미션 안내</h1>
         <p className="text-muted-foreground mt-4 max-w-xl leading-relaxed">
-          구성과 가격, 진행 순서, 작업 기간, 환불 정책, 요청 방법을 정리했어요. 문의 전에 한 번 읽어 주세요.
+          BOOTH 아바타를 바탕으로 작업해요. 구성과 가격, 진행 순서, 작업 기간, 환불 정책, 요청 방법을 정리했으니 문의 전에 한 번 읽어 주세요.
         </p>
         <nav aria-label="안내 바로가기" className="mt-8 flex flex-wrap gap-2">
           {jumps.map((j) => (
