@@ -1,4 +1,4 @@
-export type WorkKind = 'personal' | 'example'
+export type WorkKind = 'personal' | 'commission' | 'example'
 
 export interface WorkImage {
   /** 이미지. 영상이 있으면 영상의 대표 이미지(poster) */
@@ -16,13 +16,19 @@ export interface Work {
   status?: 'available' | 'sold'
   /** 사용한 BOOTH 베이스 아바타 */
   base?: string
+  /** 베이스 아바타 BOOTH 링크 (상세 창에서만 보여 줌) */
+  baseUrl?: string
   cover: string
   /** 목록 카드에서 자동 반복 재생할 짧은 영상 (cover가 첫 장면) */
   preview?: string
   /** 목록에서 표지 이미지 맞춤. 가로로 긴 이미지는 contain */
-  coverFit?: 'cover' | 'contain'
+  coverFit?: 'cover' | 'contain' | 'bottom'
   /** 배경이 투명한 사진 (헤어 예시): 검은 바탕 대신 연한 하늘빛 바탕에 보여 줌 (커미션 페이지와 같게) */
   transparent?: boolean
+  /** 영상 배경이 투명: .mp4(사파리용 색+투명도)와 같은 이름의 .webm */
+  alpha?: boolean
+  /** 메인에 돌아가며 나올 투명 영상(.mp4, 5.5초). 같은 이름의 .webm · .webp가 함께 있어야 함 */
+  hero?: string
   /** 연출 예시 주제 (커미션 페이지 옵션 예시와 같은 구분) */
   category?: ExampleCategory
   images: WorkImage[]
@@ -38,6 +44,7 @@ export const exampleCategories = ['물리', '외형 · 연출', '특수 표정',
 export type ExampleCategory = (typeof exampleCategories)[number]
 
 export const workKindLabel: Record<WorkKind, string> = {
-  personal: '개인작',
+  personal: '작업물',
+  commission: '의뢰작',
   example: '옵션 예시',
 }

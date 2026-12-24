@@ -2,10 +2,14 @@ import { useEffect, useRef } from 'react'
 
 import { cn, useReducedMotion } from '@/shared/lib'
 
+import { AlphaVideo } from './AlphaVideo'
+
 interface LoopVideoProps {
   src: string
   poster: string
   className?: string
+  /** 배경이 투명한 영상 */
+  alpha?: boolean
 }
 
 /**
@@ -13,7 +17,7 @@ interface LoopVideoProps {
  * - 화면에 보일 때만 재생하고, 벗어나면 멈춤
  * - '동작 줄이기' 설정이면 영상 대신 대표 이미지만 보여 줌
  */
-export function LoopVideo({ src, poster, className }: LoopVideoProps) {
+export function LoopVideo({ src, poster, className, alpha }: LoopVideoProps) {
   const ref = useRef<HTMLVideoElement>(null)
   const reduced = useReducedMotion()
 
@@ -32,6 +36,8 @@ export function LoopVideo({ src, poster, className }: LoopVideoProps) {
   }, [reduced])
 
   if (reduced) return <img src={poster} alt="" loading="lazy" className={className} />
+
+  if (alpha) return <AlphaVideo src={src} poster={poster} play="visible" className={cn('pointer-events-none', className)} />
 
   return (
     <video

@@ -1,10 +1,10 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 
 import { workKindLabel, type Work } from '@/entities/work'
 import { routePaths } from '@/shared/config'
 import { cn, useReducedMotion } from '@/shared/lib'
-import { Button, Dialog, DialogContent, DialogDescription, DialogTitle } from '@/shared/ui'
+import { AlphaVideo, Button, Dialog, DialogContent, DialogDescription, DialogTitle } from '@/shared/ui'
 
 interface WorkViewerProps {
   work: Work | null
@@ -26,11 +26,35 @@ function WorkViewerBody({ work }: { work: Work }) {
   const reduced = useReducedMotion()
   const current = work.images[index] ?? work.images[0]
   const label = current.caption ?? work.title
+  const count = work.images.length
+
+  // 좌우 방향키로 앞뒤 사진. 영상에 초점이 있어도 넘어가게 먼저 받는다
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const step = e.key === 'ArrowLeft' ? -1 : e.key === 'ArrowRight' ? 1 : 0
+      if (!step || count < 2 || e.altKey || e.ctrlKey || e.metaKey) return
+      e.preventDefault()
+      e.stopPropagation()
+      setIndex((i) => (i + step + count) % count)
+    }
+    window.addEventListener('keydown', onKey, true)
+    return () => window.removeEventListener('keydown', onKey, true)
+  }, [count])
 
   return (
     <div className="grid sm:grid-cols-[1.4fr_1fr]">
-      <figure className={cn('m-0 flex min-w-0 flex-col justify-center', work.transparent ? 'bg-accent' : 'bg-black')}>
-        {current.video ? (
+      <figure className="m-0 flex min-w-0 flex-col justify-center">
+        {current.video && work.alpha ? (
+          <AlphaVideo
+            key={current.video}
+            src={current.video}
+            poster={current.src}
+            controls
+            play={reduced ? 'manual' : 'auto'}
+            label={`${work.title} ${label}`}
+            className="max-h-[70svh] w-full object-contain"
+          />
+        ) : current.video ? (
           <video
             // 다른 영상으로 바꾸면 처음부터 다시 재생
             key={current.video}
@@ -85,9 +109,20 @@ function WorkViewerBody({ work }: { work: Work }) {
         <DialogDescription className="text-foreground/80 text-base leading-relaxed">
           {work.description}
         </DialogDescription>
-        {work.base && <p className="text-muted-foreground text-sm">베이스 아바타: {work.base}</p>}
+        {work.base && (
+          <p className="text-muted-foreground text-sm">
+            베이스 아바타:{' '}
+            {work.baseUrl ? (
+              <a href={work.baseUrl} target="_blank" rel="noopener noreferrer" className="text-foreground font-medium underline underline-offset-4">
+                {work.base} (BOOTH ↗)
+              </a>
+            ) : (
+              work.base
+            )}
+          </p>
+        )}
         {/* '이미지 3'처럼 번호뿐인 설명은 보여 줄 게 없어서 숨김 */}
-        {current.caption && work.images.length > 1 && !/^이미지 d+$/.test(current.caption) && (
+        {current.caption && work.images.length > 1 && !/^(이미지 )?\d+$/.test(current.caption) && (
           <p className="text-muted-foreground text-sm">지금 보는 것: {current.caption}</p>
         )}
         {work.kind === 'personal' && (
@@ -103,7 +138,6 @@ function WorkViewerBody({ work }: { work: Work }) {
               </>
             ) : (
               <>
-                <p className="text-muted-foreground text-sm">옵션은 원하는 것만 골라서 추가할 수 있어요.</p>
                 <Button size="lg" className="rounded-full px-6" asChild>
                   <Link to={`${routePaths.contact}?work=${encodeURIComponent(work.title)}`}>
                     <span className="pill-text">이 아바타로 견적 내기</span>

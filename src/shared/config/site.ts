@@ -4,14 +4,11 @@
 export const site = {
   name: '새얀',
   nameEn: 'SAEYAN',
-  tagline: '원하는 얼굴, 같이 만들어요.',
+  tagline: '새얀 작업실',
   intro:
     '오래 봐도 마음에 드는 얼굴이 되도록 함께 맞춰 가요.',
   profileImage: '/profile.jpg',
-  heroImage: '/manuka-a-card.webp',
-  /** 첫 화면 액자에서 반복 재생할 영상 (heroImage가 첫 장면) */
-  heroVideo: '/manuka-a-preview.mp4',
-  replyHours: '오전 10시부터 오후 11시까지, 24시간 안에 답변해요',
+  replyHours: '편하게 문의 주세요. 답이 없으면 자는 중이에요.',
   programs: ['VSF', 'Meligo', 'Warudo'],
   links: {
     /**

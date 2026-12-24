@@ -22,9 +22,9 @@ export const workPeriods = [
 ]
 
 export const workPeriodNotes = [
-  '실제 작업일만 센 기간입니다.',
-  '컨펌 대기, 주말과 공휴일, 휴무일은 빠집니다.',
-  '파츠를 추가하거나 의상 구조가 복잡하면 작업 기간이 달라질 수 있습니다.',
+  '실제 작업일만 센 기간이에요.',
+  '컨펌 대기, 주말과 공휴일, 휴무일은 빠져요.',
+  '파츠를 추가하거나 의상 구조가 복잡하면 작업 기간이 달라질 수 있어요.',
 ]
 
 export const refundRules = [
@@ -36,14 +36,14 @@ export const refundRules = [
 ]
 
 export const refundNotes = [
-  '성형만, 페이셜만 주문도 해당 작업을 시작한 시점부터 같은 기준입니다.',
-  '연락을 요청드린 뒤 7일 이상 답이 없으면 거래를 취소하고, 진행한 만큼의 대금을 청구할 수 있습니다.',
+  '성형만, 페이셜만 주문도 해당 작업을 시작한 시점부터 같은 기준이에요.',
+  '연락을 요청드린 뒤 7일 이상 답이 없으면 거래를 취소하고, 진행한 만큼의 대금을 청구할 수 있어요.',
 ]
 
 export const environment = [
   { key: 'programs', term: '지원 프로그램', desc: 'VSF, Meligo, Warudo, VRChat' },
   { key: 'chat', term: '소통', desc: '디스코드로 컨펌 진행' },
-  { key: 'shader', term: '쉐이더', desc: 'lilToon (NiloToon 작업 불가)' },
+  { key: 'shader', term: '쉐이더', desc: 'lilToon · PotaToon 변환 가능 (Meligo) · NiloToon 작업 불가' },
   { key: 'physics', term: '물리', desc: 'SpringBone 기본 포함, MagicaCloth2는 추가 옵션' },
   {
     key: 'facial',
@@ -81,5 +81,5 @@ export const requestTips = {
     },
   ],
   outro:
-    '수정 요청은 한 번에 모아서 보내 주세요. 모아서 보내 주신 요청이 수정 1회로 계산됩니다. 영상이나 캡처를 함께 보내 주시면 더 정확하게 반영할 수 있습니다.',
+    '수정 요청은 한 번에 모아서 보내 주세요. 모아서 보내 주신 요청이 수정 1회로 계산돼요. 영상이나 캡처를 함께 보내 주시면 더 정확하게 반영할 수 있어요.',
 }

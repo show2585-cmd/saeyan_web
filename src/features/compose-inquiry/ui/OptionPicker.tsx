@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
 
 import { exampleWorkId, groupTerm, optionGroups, optionTerm, TermHint, won, type OptionGroup } from '@/entities/commission'
+import { works } from '@/entities/work'
 import { cn } from '@/shared/lib'
 
 import { bundlePrice, countKey, hasBundle, optionState, type Counts, type InquiryForm } from '../model/form'
 
 const MC2_MSG =
-  'VSF 파일에는 MagicaCloth2를 적용할 수 없어요. 프로그램을 Meligo나 Warudo로 바꾸거나, 파일 추가에서 Meligo 또는 Warudo 파일을 함께 골라 주세요.'
+  'VSF 파일에는 MagicaCloth2를 적용할 수 없어요. 프로그램을 Meligo나 Warudo로 바꿔 주세요.'
 
 interface OptionPickerProps {
   form: InquiryForm
@@ -85,7 +86,8 @@ function BundlePicker({
 }
 
 function ExampleButton({ workId, onShow }: { workId: string | null; onShow?: (id: string) => void }) {
-  if (!workId || !onShow) return null
+  // 예시 자료가 아직 없으면 버튼을 숨김
+  if (!workId || !onShow || !works.some((w) => w.id === workId)) return null
   return (
     <button
       type="button"

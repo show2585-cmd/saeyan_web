@@ -4,16 +4,19 @@ import { cn } from '@/shared/lib'
 
 interface ChipProps {
   name: string
+  /** 여러 개 고르기 (체크박스) */
+  multiple?: boolean
+  id?: string
   checked: boolean
   onSelect: () => void
   children: ReactNode
 }
 
-/** 알약 모양 라디오 버튼 */
-export function Chip({ name, checked, onSelect, children }: ChipProps) {
+/** 알약 모양 라디오 버튼 (multiple이면 체크박스) */
+export function Chip({ name, multiple, id, checked, onSelect, children }: ChipProps) {
   return (
     <label className="cursor-pointer">
-      <input type="radio" name={name} checked={checked} onChange={onSelect} className="peer sr-only" />
+      <input id={id} type={multiple ? 'checkbox' : 'radio'} name={name} checked={checked} onChange={onSelect} className="peer sr-only" />
       <span
         className={cn(
           'inline-flex h-[34px] items-center rounded-full border px-4 text-sm transition-colors',
@@ -29,9 +32,9 @@ export function Chip({ name, checked, onSelect, children }: ChipProps) {
   )
 }
 
-export function ChipGroup({ label, children }: { label: string; children: ReactNode }) {
+export function ChipGroup({ label, multiple, children }: { label: string; multiple?: boolean; children: ReactNode }) {
   return (
-    <div role="radiogroup" aria-label={label} className="flex flex-wrap gap-2">
+    <div role={multiple ? 'group' : 'radiogroup'} aria-label={label} className="flex flex-wrap gap-2">
       {children}
     </div>
   )

@@ -146,7 +146,7 @@ export function PriceSection() {
           <Plan
             id="plan-single"
             title="단독 작업"
-            lead="필요한 작업만 따로 맡기는 구성이에요. 성형 · 페이셜은 FBX 파일로 전달해요."
+            lead="필요한 작업만 따로 맡기는 구성이에요. 성형 · 페이셜은 FBX 파일로 전달하고, 뚜따나 추가 옵션만 맡기셔도 돼요."
             action={
               <Button size="lg" className="rounded-full px-6" asChild>
                 <Link to={`${routePaths.contact}?kind=single`}><span className="pill-text">단독 작업으로 문의하기</span></Link>

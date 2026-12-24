@@ -8,6 +8,7 @@ import {
   won,
   type OptionGroup,
 } from '@/entities/commission'
+import { splitLinks } from '@/entities/booth-item'
 
 export type Kind = 'debut' | 'personal' | 'single'
 export const kinds: { value: Kind; label: string }[] = [
@@ -25,8 +26,8 @@ export interface InquiryForm {
   platform: number
   /** 개인작 작품 이름 */
   work: string
-  /** 단독 작업 종류 (singleTypes 인덱스) */
-  single: number
+  /** 단독 작업 종류 (singleTypes 인덱스). 여러 개 · 비워도 됨 (뚜따 · 옵션만 맡길 때) */
+  singles: number[]
   /** 바디 교체 시 사용 프로그램 */
   bodyprog: (typeof programs)[number]
   use: (typeof uses)[number]
@@ -49,7 +50,7 @@ export const initialForm: InquiryForm = {
   kind: 'debut',
   platform: 0,
   work: '',
-  single: 0,
+  singles: [],
   bodyprog: 'VSF',
   use: '개인 방송',
   date: '',
@@ -69,7 +70,9 @@ export type Counts = Record<string, number>
 export const countKey = (gi: number, ri: number) => `${gi}-${ri}`
 
 const isSet = (kind: Kind) => kind === 'debut' || kind === 'personal'
-const singleLabel = (f: InquiryForm) => singleTypes[f.single].label
+/** 단독 작업에서 고른 종류 (singleTypes 순서대로) */
+export const pickedSingles = (f: InquiryForm) => singleTypes.filter((_, i) => f.singles.includes(i))
+export const hasBodySwap = (f: InquiryForm) => pickedSingles(f).some((s) => s.label === '바디 교체')
 
 /** 아바타 묶음 옵션의 금액 (무료면 0) */
 export const bundlePrice = (f: InquiryForm, name: string) => (f.bundleFree.includes(name) ? 0 : optionPrice(name))
@@ -80,11 +83,15 @@ export const hasBundle = (f: InquiryForm) => f.kind === 'personal' && f.bundle.l
 /** 고른 작업 기준 프로그램. 단독 작업은 바디 교체일 때만 프로그램이 있음 */
 export function currentProgram(f: InquiryForm): string {
   if (isSet(f.kind)) return sets.debut.list[f.platform].name
-  return singleLabel(f) === '바디 교체' ? f.bodyprog : ''
+  return hasBodySwap(f) ? f.bodyprog : ''
 }
 
+/** 후기 이벤트는 최종 결제 금액이 이 이상일 때만 (선물은 결제 금액을 바꾸지 않으므로 선물 없이 계산) */
+export const REVIEW_MIN = 100000
+export const reviewEligible = (f: InquiryForm, counts: Counts) => build(f, counts, false).total >= REVIEW_MIN
+
 function giftAllowance(name: string, f: InquiryForm, counts: Counts): number {
-  if (f.review !== '네') return 0
+  if (f.review !== '네' || !reviewEligible(f, counts)) return 0
   const g = f.gift
   if (g === '특수 표정 1개' && name === '특수 표정 (1개)') return 1
   if (g === '투톤 · 브릿지 · 그라데이션 1개' && HAIR_COLOR_STYLES.includes(name)) {
@@ -115,7 +122,13 @@ export interface OptionState {
   hidden: boolean
 }
 
-export function optionState(group: OptionGroup, name: string, f: InquiryForm, counts: Counts): OptionState {
+export function optionState(
+  group: OptionGroup,
+  name: string,
+  f: InquiryForm,
+  counts: Counts,
+  useGift = true,
+): OptionState {
   let included = setInclusion(name, f.kind)
   let limit = included === '1개 포함' ? 1 : included ? Infinity : 0
   const program = currentProgram(f)
@@ -123,7 +136,7 @@ export function optionState(group: OptionGroup, name: string, f: InquiryForm, co
     included = '선택 파일 포함'
     limit = Infinity
   }
-  const gift = giftAllowance(name, f, counts)
+  const gift = useGift ? giftAllowance(name, f, counts) : 0
   if (gift && limit !== Infinity) {
     limit += gift
     included = `후기 선물 ${gift}개 포함`
@@ -138,7 +151,18 @@ export function optionState(group: OptionGroup, name: string, f: InquiryForm, co
       )
     if (!hasOther) blocked = 'VSF 불가'
   }
-  const hidden = hasBundle(f) && f.bundle.includes(name)
+  if ((name === 'AFK' || name === '이모션 팝') && program && program !== 'Warudo') {
+    const fi = optionGroups.findIndex((x) => x.title === '파일 추가')
+    const hasWarudo =
+      fi >= 0 &&
+      optionGroups[fi].rows.some(
+        (r, i) => r.name === 'Warudo (기본 씬 포함)' && (counts[countKey(fi, i)] || 0) > 0,
+      )
+    if (!hasWarudo) blocked = 'Warudo 전용'
+  }
+  // 단독 작업에서 바디 교체를 이미 골랐으면 뚜따 목록의 바디 교체는 뺌 (두 번 담기지 않게)
+  const hidden =
+    (hasBundle(f) && f.bundle.includes(name)) || (f.kind === 'single' && name === '바디 교체' && hasBodySwap(f))
   return { included, limit, blocked, hidden }
 }
 
@@ -154,7 +178,7 @@ export function sanitizeCounts(f: InquiryForm, counts: Counts): Counts {
   return next
 }
 
-export function build(f: InquiryForm, counts: Counts) {
+export function build(f: InquiryForm, counts: Counts, useGift = true) {
   let work: string
   let base: number
   if (f.kind === 'debut' || f.kind === 'personal') {
@@ -164,9 +188,14 @@ export function build(f: InquiryForm, counts: Counts) {
       `${sets[f.kind].label} (${x.name})` +
       (f.kind === 'personal' ? ` · 작품 이름: ${f.work.trim() || '(미정)'}` : '')
   } else {
-    const s = singleTypes[f.single]
-    base = s.price
-    work = s.work + (s.label === '바디 교체' ? ` (${f.bodyprog})` : '')
+    const ss = pickedSingles(f)
+    base = ss.reduce((a, s) => a + s.price, 0)
+    const fbx = ss.filter((s) => s.label !== '바디 교체').map((s) => s.label.replace(/만$/, ''))
+    const parts = [
+      ...(fbx.length ? [`${fbx.join(' + ')} (FBX 전달)`] : []),
+      ...(hasBodySwap(f) ? [`바디 교체 (${f.bodyprog})`] : []),
+    ]
+    work = parts.length ? `단독 작업 · ${parts.join(' + ')}` : '단독 작업 · 추가 옵션만'
   }
   const picked: string[] = []
   let extra = 0
@@ -179,7 +208,7 @@ export function build(f: InquiryForm, counts: Counts) {
   }
   optionGroups.forEach((g, gi) =>
     g.rows.forEach((r, ri) => {
-      const s = optionState(g, r.name, f, counts)
+      const s = optionState(g, r.name, f, counts, useGift)
       const c = s.limit === Infinity || s.blocked || s.hidden ? 0 : counts[countKey(gi, ri)] || 0
       if (c) {
         picked.push(`${r.name} ${c}개`)
@@ -195,6 +224,18 @@ export const totalHint = () => '최종 금액은 상담 후 확정돼요'
 /** 원하시는 느낌은 개인작(완성 작품)에서는 받지 않음 */
 export const showsLook = (kind: Kind) => kind !== 'personal'
 
+/** 상품 링크: 새얀 보유는 상품 이름으로, 미보유는 링크 그대로 (선물하기 필요) */
+function linksBlock(links: string): string {
+  const { owned, notOwned, notes } = splitLinks(links)
+  if (!owned.length && !notOwned.length) return notes.length > 1 ? '\n' + notes.join('\n') : ' ' + (notes[0] ?? '')
+  return [
+    '',
+    ...(owned.length ? [`[새얀 보유] ${owned.map((b) => b.name).join(', ')}`] : []),
+    ...(notOwned.length ? ['[미보유 · 선물 필요]', ...notOwned] : []),
+    ...notes,
+  ].join('\n')
+}
+
 export function inquiryText(f: InquiryForm, counts: Counts): string {
   const r = build(f, counts)
   const personal = f.kind === 'personal'
@@ -202,18 +243,21 @@ export function inquiryText(f: InquiryForm, counts: Counts): string {
     v = v.trim()
     return v ? (v.includes('\n') ? '\n' + v : ' ' + v) : ' '
   }
+  // 후기 이벤트 대상이 아니면 그 줄을 빼고 번호를 이어서 매긴다
+  let no = 0
+  const L = (t: string) => `${++no}. ${t}`
   return [
-    '[새얀 3D 커미션 문의]',
-    `1. 영문 활동명: ${f.name.trim()}`,
-    `2. 원하는 작업: ${r.work}`,
-    `3. 추가 옵션: ${r.picked.length ? r.picked.join(', ') : '없음'}`,
-    `4. 사용 용도: ${f.use}`,
-    `5. 희망 완료일 (작업 기간보다 여유 있게): ${f.date.trim()}`,
-    `6. 후기 이벤트 참여: ${f.review}${f.review === '네' ? ' · 선물: ' + f.gift : ''}`,
-    `7. BOOTH 상품 링크:${block(f.links)}`,
-    ...(personal ? [] : [`8. 원하시는 느낌:${block(f.look)}`]),
-    `${personal ? 8 : 9}. 기타 문의:${block(f.etc)}`,
-    `${personal ? 9 : 10}. 예상 금액: ${won(r.total)} (최종 금액은 상담 후 확정)`,
+    '[새얀 3D 커미션 문의 · 디스코드 전용]',
+    L(`영문 활동명: ${f.name.trim()}`),
+    L(`원하는 작업: ${r.work}`),
+    L(`추가 옵션: ${r.picked.length ? r.picked.join(', ') : '없음'}`),
+    L(`사용 용도: ${f.use}`),
+    L(`희망 완료일 (작업 기간보다 여유 있게): ${f.date.trim()}`),
+    ...(reviewEligible(f, counts) ? [L(`후기 이벤트 참여: ${f.review}${f.review === '네' ? ' · 선물: ' + f.gift : ''}`)] : []),
+    L(`상품 링크:${linksBlock(f.links)}`),
+    ...(personal ? [] : [L(`원하시는 느낌:${block(f.look)}`)]),
+    L(`기타 문의:${block(f.etc)}`),
+    L(`예상 금액: ${won(r.total)} (디스코드 문의 기준, 최종 금액은 상담 후 확정)`),
     ...(personal ? [] : ['(참고 이미지는 문의 창에 직접 첨부해 주세요)']),
   ].join('\n')
 }
@@ -221,15 +265,20 @@ export function inquiryText(f: InquiryForm, counts: Counts): string {
 /** 비어 있으면 알려 줄 칸 (복사는 막지 않음). step은 해당 칸이 있는 단계 */
 export const requiredFields = [
   { field: 'name', label: '영문 활동명', step: 0 },
-  { field: 'links', label: 'BOOTH 상품 링크', step: 3 },
+  { field: 'links', label: '상품 링크', step: 3 },
   { field: 'look', label: '원하시는 느낌', step: 3 },
 ] as const
 
-export function missingFields(f: InquiryForm) {
-  return requiredFields.filter((r) => {
-    if (r.field === 'look' && !showsLook(f.kind)) return false
-    return !f[r.field].trim()
+export function missingFields(f: InquiryForm, counts: Counts) {
+  const missing: { field: string; label: string; step: number }[] = []
+  // 단독 작업은 작업 종류와 추가 옵션이 둘 다 비었을 때만 알려 줌
+  if (f.kind === 'single' && !f.singles.length && !build(f, counts).picked.length)
+    missing.push({ field: 'single', label: '작업 종류 또는 추가 옵션', step: 0 })
+  requiredFields.forEach((r) => {
+    if (r.field === 'look' && !showsLook(f.kind)) return
+    if (!f[r.field].trim()) missing.push(r)
   })
+  return missing
 }
 
 export const steps = ['작업 선택', '추가 옵션', '용도와 일정', '참고 내용', '확인 후 복사'] as const

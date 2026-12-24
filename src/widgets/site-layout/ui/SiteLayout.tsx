@@ -8,10 +8,12 @@ import { SocialLinks } from '@/shared/ui'
 import { ScrollToTop } from './ScrollToTop'
 import { ThemeToggle } from './ThemeToggle'
 
-const nav = [
+const nav: { to: string; label: string; wideOnly?: boolean }[] = [
   { to: routePaths.about, label: '홈' },
   { to: routePaths.works, label: '포트폴리오' },
   { to: routePaths.guide, label: '안내' },
+  // 휴대폰은 머리글 메뉴가 꽉 차서 아래 푸터에 둠
+  { to: routePaths.owned, label: '보유 상품', wideOnly: true },
   { to: routePaths.contact, label: '문의' },
 ]
 
@@ -50,7 +52,7 @@ export function SiteLayout() {
             <nav aria-label="주 메뉴">
               <ul className="flex gap-1 sm:gap-2">
                 {nav.map((item) => (
-                  <li key={item.to}>
+                  <li key={item.to} className={cn(item.wideOnly && 'max-sm:hidden')}>
                     <NavLink
                       to={item.to}
                       end
@@ -96,6 +98,12 @@ export function SiteLayout() {
             © {new Date().getFullYear()} {site.nameEn}
           </p>
           <div className="flex items-center gap-2">
+            <Link
+              to={routePaths.owned}
+              className="bg-card text-foreground hover:border-foreground/40 inline-flex h-9 items-center rounded-full border px-3.5 text-sm font-medium sm:hidden"
+            >
+              <span className="pill-text">보유 상품</span>
+            </Link>
             <ThemeToggle className="bg-card text-foreground hover:border-foreground/40 size-9 border sm:hidden" />
             <SocialLinks />
           </div>

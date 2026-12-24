@@ -1,7 +1,7 @@
 import { cn } from '@/shared/lib'
 import { LoopVideo } from '@/shared/ui'
 
-import { workKindLabel, type Work } from '../model/types'
+import { type Work } from '../model/types'
 
 interface WorkTileProps {
   work: Work
@@ -13,62 +13,44 @@ interface WorkTileProps {
 }
 
 export function WorkTile({ work, onOpen, featured, fill, className }: WorkTileProps) {
+  const media = cn(
+    'absolute inset-0 h-full w-full',
+    work.coverFit === 'bottom' ? 'object-contain object-bottom' : work.coverFit === 'contain' ? 'object-contain p-2' : 'object-cover',
+  )
   return (
     <button
       type="button"
       onClick={() => onOpen?.(work)}
       className={cn(
-        'group relative block w-full overflow-hidden rounded-2xl text-left',
-        work.transparent ? 'bg-accent' : 'bg-black',
+        'group flex w-full flex-col rounded-2xl text-left',
         'focus-visible:ring-ring focus-visible:ring-offset-background outline-none focus-visible:ring-2 focus-visible:ring-offset-2',
         fill ? 'aspect-[4/5] sm:aspect-auto sm:h-full' : 'aspect-[4/5]',
         className,
       )}
     >
-      {work.preview ? (
-        <LoopVideo
-          src={work.preview}
-          poster={work.cover}
-          className={cn(
-            'absolute inset-0 h-full w-full',
-            work.coverFit === 'contain' ? 'object-contain pb-10' : 'object-cover',
-          )}
-        />
-      ) : (
-        <img
-          src={work.cover}
-          alt=""
-          loading="lazy"
-          className={cn(
-            'absolute inset-0 h-full w-full',
-            work.coverFit === 'contain' ? 'object-contain pb-10' : 'object-cover',
-          )}
-        />
-      )}
-      {/* 투명 사진(헤어 예시)은 밝은 바탕이라 검은 그림자 대신 바탕색 그림자 + 진한 글씨 */}
-      <span
-        className={cn(
-          'absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 bg-gradient-to-t to-transparent p-4 pt-16',
-          work.transparent ? 'from-accent via-accent/70 text-foreground' : 'from-black/85 via-black/45 text-white',
+      {/* 배경 없이 실선 테두리만. 이름은 칸 안 아래에 글자로 (알약은 태그만) */}
+      <span className="border-border bg-accent/20 relative isolate block min-h-0 w-full flex-1 overflow-hidden rounded-2xl border">
+        {work.preview ? (
+          <LoopVideo src={work.preview} alpha={work.alpha} poster={work.cover} className={media} />
+        ) : (
+          <img src={work.cover} alt="" loading="lazy" className={media} />
         )}
-      >
-        <span>
-          {/* 분류는 개인작에만. 연출 예시는 필터가 이미 말해 줌 */}
-          {work.kind === 'personal' && <span className="block text-xs text-white">{workKindLabel[work.kind]}</span>}
-          <span className={cn('font-heading block font-semibold', featured ? 'text-2xl' : 'text-base')}>
+        {/* 어두운 옷 위에서도 읽히게 아래만 옅게 밝힘 */}
+        <span className="from-background/95 via-background/70 text-foreground absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 bg-gradient-to-t to-transparent px-3.5 pt-7 pb-3">
+          <span className={cn('font-heading min-w-0 font-semibold', featured ? 'text-lg' : 'text-[13px] sm:text-base')}>
             {work.title}
           </span>
+          {work.status && (
+            <span
+              className={cn(
+                'inline-flex h-5 shrink-0 items-center rounded-full px-2.5 text-xs font-medium',
+                work.status === 'available' ? 'bg-lav text-[#2c3760]' : 'bg-muted text-muted-foreground',
+              )}
+            >
+              <span className="pill-text">{work.status === 'available' ? '개인작' : '판매 완료'}</span>
+            </span>
+          )}
         </span>
-        {work.status && (
-          <span
-            className={cn(
-              'inline-flex h-5 shrink-0 items-center rounded-full px-2.5 text-xs font-medium',
-              work.status === 'available' ? 'bg-lav text-[#2c3760]' : 'bg-white/20 text-white',
-            )}
-          >
-            <span className="pill-text">{work.status === 'available' ? '판매 중' : '판매 완료'}</span>
-          </span>
-        )}
       </span>
     </button>
   )

@@ -13,26 +13,26 @@ export const sets = {
   debut: {
     label: '데뷔세트',
     list: [
-      { name: 'VSF', price: 190000 },
-      { name: 'Meligo', price: 220000 },
-      { name: 'Warudo', price: 230000 },
+      { name: 'VSF', price: 220000 },
+      { name: 'Meligo', price: 250000 },
+      { name: 'Warudo', price: 260000 },
     ] as PlatformPrice[],
   },
   personal: {
     label: '개인작',
+    // 데뷔세트 가격 + 반응형 눈웃음 40,000 (개인작에 이미 작업해 둠)
     list: [
-      { name: 'VSF', price: 190000 },
-      { name: 'Meligo', price: 220000 },
-      { name: 'Warudo', price: 230000 },
+      { name: 'VSF', price: 260000 },
+      { name: 'Meligo', price: 290000 },
+      { name: 'Warudo', price: 300000 },
     ] as PlatformPrice[],
   },
 } as const
 
 export const singleTypes = [
   { label: '성형만', work: '성형만 (FBX 전달)', desc: '블렌더 성형 · FBX 파일로 전달', price: 50000 },
-  { label: '페이셜만', work: '페이셜만 (FBX 전달)', desc: 'ARKit 52 페이셜 · FBX 파일로 전달', price: 110000 },
-  { label: '성형 + 페이셜', work: '성형 + 페이셜 (FBX 전달)', desc: '블렌더 성형 · ARKit 52 페이셜 · FBX 파일로 전달', price: 150000 },
-  { label: '바디 교체', work: '바디 교체', desc: '바디로 사용할 아바타는 제가 보유하지 않은 경우 BOOTH 선물하기로 보내 주세요', price: 20000 },
+  { label: '페이셜만', work: '페이셜만 (FBX 전달)', desc: 'ARKit 52 페이셜 · FBX 파일로 전달', price: 160000 },
+  { label: '바디 교체', work: '바디 교체', desc: '바디로 사용할 아바타는 새얀이 보유하지 않은 경우 BOOTH 선물하기로 보내 주세요', price: 20000 },
 ] as const
 
 /** 데뷔세트 구성 (원본 사이트 SETS.debut의 items · note · 프로그램별 물리 · 그림자 · 제공 파일) */
@@ -47,6 +47,7 @@ export const programFeatures: Record<PlatformPrice['name'], { physics: string; s
 export const personalNotes = [
   '성형과 페이셜이 이미 완성되어 있어 작업 기간이 단축돼요.',
   '성형과 페이셜은 작업 오류를 제외하고 수정할 수 없어요.',
+  '데뷔세트 구성 + 반응형 눈웃음',
   '전용 헤어 1개와 전용 의상 1개의 적용 작업이 포함되며, 이미지 속 헤어, 의상, 색상은 예시예요.',
   '판매된 개인작은 포트폴리오에 계속 공개되며, 비공개를 원하시면 포트폴리오 비공개 옵션을 추가해 주세요.',
 ] as const
@@ -63,7 +64,7 @@ export interface OptionGroup {
 }
 
 /** 문의 양식에서 수량을 고를 수 있는 추가 옵션 (가격이 정해진 항목만) */
-export const optionGroups: OptionGroup[] = [
+const allOptionGroups: (OptionGroup & { hidden?: boolean })[] = [
   {
     title: '뚜따 (헤어 · 의상 등)',
     rows: [
@@ -72,12 +73,11 @@ export const optionGroups: OptionGroup[] = [
       { name: '비전용 의상 (1개)', desc: '체형에 맞춰 수정 · 복잡한 의상은 상담 후 조정', price: 30000 },
       {
         name: '바디 교체',
-        desc: '바디로 사용할 아바타는 제가 보유하지 않은 경우 BOOTH 선물하기로 보내 주세요',
+        desc: '바디로 사용할 아바타는 새얀이 보유하지 않은 경우 BOOTH 선물하기로 보내 주세요',
         price: 20000,
       },
-      { name: '액세서리 (1개)', price: 5000 },
-      { name: '동물 귀 · 꼬리 적용 (1세트)', price: 10000 },
-      { name: '가슴 물리 (의상 1개)', desc: 'SpringBone 물리', price: 5000 },
+      { name: '동물 귀 · 꼬리 · 액세서리 (1개)', price: 5000 },
+      { name: '가슴 물리 (의상 1개)', price: 5000 },
       { name: '옷장 리모컨', desc: '아바타에 맞춰 세팅하고, 아바타 색감 맞춤 테마로 제공해요', price: 15000 },
     ],
   },
@@ -96,6 +96,18 @@ export const optionGroups: OptionGroup[] = [
     ],
   },
   {
+    title: 'PotaToon',
+    rows: [
+      {
+        name: 'PotaToon 변환',
+        desc: '아바타 + 헤어 1 · 의상 1 포함 · Meligo 전용 (Warudo Pro는 문의해 주세요)',
+        price: 50000,
+      },
+      { name: 'PotaToon 헤어 추가 (1개)', price: 10000 },
+      { name: 'PotaToon 의상 추가 (1개)', price: 15000 },
+    ],
+  },
+  {
     title: '외형 · 연출',
     rows: [
       {
@@ -103,12 +115,12 @@ export const optionGroups: OptionGroup[] = [
         desc: '눈썹과 눈이 앞머리 너머로 비쳐 보이는 효과 · 비침 강도 조절 가능',
         price: 15000,
       },
-      { name: '뽀잉눈', desc: '속눈썹 움직임은 별도 옵션', price: 20000 },
-      { name: '뽀잉눈 속눈썹 추가', desc: '뽀잉눈 적용 시 속눈썹도 함께 움직이는 효과', price: 15000 },
+      { name: '뽀잉눈', price: 25000 },
       { name: '반응형 눈웃음', desc: '웃을 때 눈 모양 전환', price: 40000 },
       { name: '동물 귀 페이셜 연동', price: 20000 },
       { name: '실시간 그림자 / 페이크 쉐도우', desc: 'VSF: 실시간 / Warudo · Meligo: 페이크 쉐도우', price: 20000 },
-      { name: '파티클 (효과 1개)', desc: '제공하는 효과 중 선택', price: 20000 },
+      { name: 'AFK', desc: '자리를 비우면 잠드는 모션 + Zzz · Warudo 전용', price: 25000 },
+      { name: '이모션 팝', desc: '표정에 맞춰 하트 · 땀 · 꽃 등이 나오는 효과 · Warudo 전용', price: 10000 },
     ],
   },
   {
@@ -129,6 +141,7 @@ export const optionGroups: OptionGroup[] = [
   },
   {
     title: '파일 추가',
+    hidden: true,
     rows: [
       { name: 'VSF (VSeeFace)', price: 10000 },
       { name: 'Meligo', price: 40000 },
@@ -155,13 +168,13 @@ export const optionGroups: OptionGroup[] = [
       },
       {
         name: '헤어 · 의상 추가 변환 (1개)',
-        desc: '이미 작업된 파츠를 VRC용으로 변환 · 새로 추가하는 파츠는 뚜따 가격 + 이 금액',
-        price: 10000,
+        desc: '이미 뚜따한 파츠만 · 새 파츠는 뚜따 값만',
+        price: 5000,
       },
       { name: '표정 프리셋 추가 (1개)', desc: '기본 7개 외 추가 · 메뉴에서 선택', price: 3000 },
       {
         name: '업로드 파일 분리 (1개)',
-        desc: '옷장은 한 파일 최대 3벌 · 용량에 따라 파일 분리가 필요할 수 있습니다',
+        desc: '옷장은 한 파일 최대 3벌 · 용량에 따라 파일 분리가 필요할 수 있어요',
         price: 10000,
       },
     ],
@@ -169,11 +182,14 @@ export const optionGroups: OptionGroup[] = [
   {
     title: '기타',
     rows: [
-      { name: '포트폴리오 비공개', desc: '공개 시기 조율은 추가금 없이 가능합니다', price: 50000 },
+      { name: '포트폴리오 비공개', desc: '공개 시기 조율은 추가금 없이 가능해요', price: 50000 },
       { name: '수정 횟수 추가 (1회)', price: 10000 },
     ],
   },
 ]
+
+/** hidden: 일단 안 보이게 (지우면 다시 나옴) */
+export const optionGroups: OptionGroup[] = allOptionGroups.filter((g) => !g.hidden)
 
 export const HAIR_COLOR_STYLES = ['투톤 (1개)', '브릿지 (1개)', '그라데이션 (1개)']
 
@@ -189,6 +205,7 @@ export const reviewGifts = [
 export function setInclusion(name: string, kind: string): string {
   if (kind !== 'debut' && kind !== 'personal') return ''
   if (name === '뽀잉눈' || name === '실시간 그림자 / 페이크 쉐도우') return '세트 포함'
+  if (kind === 'personal' && name === '반응형 눈웃음') return '세트 포함'
   return ''
 }
 
@@ -198,7 +215,7 @@ export function optionPrice(name: string): number {
   return 0
 }
 
-/** 옵션 이름 → 작업물(연출 예시) id. 예시 이미지가 있는 옵션만 */
+/** 옵션 이름 → 작업물(연출 예시) id. 그 id의 작업물이 works에 올라가야 '예시 보기'가 뜸 */
 export function exampleWorkId(name: string): string | null {
   const map: Record<string, string> = {
     'MagicaCloth2 첫 세팅': 'magica',
@@ -208,6 +225,9 @@ export function exampleWorkId(name: string): string | null {
     '투톤 (1개)': 'twotone',
     '브릿지 (1개)': 'bridge',
     '그라데이션 (1개)': 'gradation',
+    'PotaToon 변환': 'potatoon',
+    AFK: 'afk',
+    '이모션 팝': 'emotion-pop',
   }
   return map[name] ?? null
 }

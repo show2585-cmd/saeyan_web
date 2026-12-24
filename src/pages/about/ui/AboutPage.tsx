@@ -1,7 +1,9 @@
 import { Link } from "react-router-dom";
 
 import { routePaths, site } from "@/shared/config";
-import { Button, LoopVideo, PageTitle, TiltFrame } from "@/shared/ui";
+import { Button, PageTitle } from "@/shared/ui";
+
+import { HeroStage } from "./HeroStage";
 
 import { PlanCards } from "./PlanCards";
 
@@ -50,8 +52,8 @@ export function AboutPage() {
     <>
       <PageTitle />
       {/* 첫 화면 */}
-      <section className="mx-auto grid max-w-6xl items-center gap-12 px-5 pt-10 pb-14 md:grid-cols-[1.15fr_1fr] md:gap-16 md:pt-12 md:pb-20">
-        <div className="order-2 md:order-1">
+      <section className="mx-auto flex max-w-6xl flex-col gap-6 px-5 pt-10 md:h-[36rem] md:flex-row md:justify-between md:pt-6">
+        <div className="md:self-center md:pt-16">
           <h1 className="text-[clamp(1.75rem,3.2vw,2.5rem)] leading-[1.3] font-bold tracking-[-0.03em]">
             {site.tagline}
           </h1>
@@ -75,30 +77,14 @@ export function AboutPage() {
             <dd className="text-foreground m-0 font-medium">
               {site.programs.join(" · ")}
             </dd>
-            <dt>문의 답변</dt>
-            <dd className="text-foreground m-0">{site.replyHours}</dd>
+            <dt>문의</dt>
+            <dd className="text-foreground m-0 break-keep text-balance">{site.replyHours}</dd>
           </dl>
         </div>
 
-        <div className="order-1 flex justify-center md:order-2 md:justify-end">
-          {/* 기울어지는 액자 안에서 페이셜 영상이 반복 재생됨. */}
-          <TiltFrame max={8} className="w-[min(78vw,360px)]">
-            <figure className="m-0">
-              <div
-                className="frame-reveal rounded-[28px] p-[5px] shadow-[0_24px_48px_-12px_rgb(44_55_96/0.35)] dark:shadow-[0_24px_48px_-12px_rgb(0_0_0/0.7)]"
-                style={{ background: "var(--hair)" }}
-              >
-                <LoopVideo
-                  src={site.heroVideo}
-                  poster={site.heroImage}
-                  className="aspect-[4/5] w-full rounded-[23px] bg-black object-cover"
-                />
-              </div>
-              <figcaption className="sr-only">
-                마누카 A 페이셜 시연 영상
-              </figcaption>
-            </figure>
-          </TiltFrame>
+        {/* 작품이 돌아가며 크게 나옴. 모바일은 글 아래, 밑선에 붙음 */}
+        <div className="-mx-3 flex justify-center md:mx-0 md:min-h-0 md:items-end md:justify-end">
+          <HeroStage />
         </div>
       </section>
 
@@ -182,7 +168,7 @@ export function AboutPage() {
                 작업 문의
               </h2>
               <p className="text-muted-foreground mt-2">
-                견적을 복사해 디스코드나 X DM으로 보내 주세요.
+                견적을 복사해 디스코드 채팅으로 보내 주세요.
               </p>
             </div>
             <Button size="lg" className="rounded-full px-6" asChild>
