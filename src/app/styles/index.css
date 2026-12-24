@@ -158,6 +158,30 @@
 }
 ::selection { background: var(--sky); color: var(--ink); }
 
+/* 메인 보유 상품 띠: 같은 목록을 두 번 이어 붙여 절반만큼 흐르면 처음과 같아짐 (간격은 칸마다 오른쪽 여백이라 정확히 절반). 양 끝은 바탕색으로 흐리게 */
+@keyframes owned-strip {
+  to { transform: translateX(-50%); }
+}
+.owned-strip {
+  -webkit-mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.owned-strip-track { animation: owned-strip 60s linear infinite; }
+.owned-strip:hover .owned-strip-track { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .owned-strip { overflow-x: auto; }
+  .owned-strip-track { animation: none; }
+}
+
+/* 메인 접수 중 배지 점: 천천히 퍼지는 고리 */
+@keyframes status-ping {
+  75%, 100% { transform: scale(2.2); opacity: 0; }
+}
+.status-ping { animation: status-ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .status-ping { animation: none; }
+}
+
 /* 문의 양식: 단계 전환, 잠긴 옵션 흔들림 */
 @theme {
   --animate-step-in-fwd: step-in-fwd 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;

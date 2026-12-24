@@ -10,6 +10,12 @@ export const site = {
   profileImage: '/profile.jpg',
   replyHours: '편하게 문의 주세요. 답이 없으면 자는 중이에요.',
   programs: ['VSF', 'Meligo', 'Warudo'],
+  /** 메인 첫 화면 접수 상태 배지. 쉬는 동안은 open을 false로 (문구도 바꿀 수 있어요) */
+  commission: {
+    open: true,
+    openLabel: '커미션 접수 중',
+    closedLabel: '잠시 접수 쉬는 중',
+  },
   links: {
     /**
      * 아트머그 작가 페이지 주소. 아직 등록 전이면 null로 두세요.

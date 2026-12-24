@@ -4,8 +4,9 @@ import { routePaths, site } from "@/shared/config";
 import { Button, PageTitle } from "@/shared/ui";
 
 import { HeroStage } from "./HeroStage";
-
+import { OwnedStrip } from "./OwnedStrip";
 import { PlanCards } from "./PlanCards";
+import { WorksShowcase } from "./WorksShowcase";
 
 /** 작업 소개: 커미션 페이지 아이콘과 같은 그림. 다섯 가지를 같은 모양으로 가로 배치 (원래 홈처럼 사각 아이콘 칸). 가격은 안내 페이지 */
 const crafts = [
@@ -54,6 +55,24 @@ export function AboutPage() {
       {/* 첫 화면 */}
       <section className="mx-auto flex max-w-6xl flex-col gap-6 px-5 pt-10 md:h-[36rem] md:flex-row md:justify-between md:pt-6">
         <div className="md:self-center md:pt-16">
+          {/* 접수 상태: site.commission.open으로 켜고 끔 */}
+          <p className="bg-card mb-5 inline-flex h-8 items-center gap-2 rounded-full border px-3.5 text-[13px] font-bold shadow-[0_4px_14px_-6px_rgb(44_55_96/0.18)]">
+            <span aria-hidden className="relative flex size-2">
+              {site.commission.open && (
+                <span className="status-ping absolute inline-flex size-full rounded-full bg-emerald-400" />
+              )}
+              <span
+                className={
+                  site.commission.open
+                    ? "relative inline-flex size-2 rounded-full bg-emerald-500"
+                    : "bg-muted-foreground relative inline-flex size-2 rounded-full"
+                }
+              />
+            </span>
+            <span className="pill-text">
+              {site.commission.open ? site.commission.openLabel : site.commission.closedLabel}
+            </span>
+          </p>
           <h1 className="text-[clamp(1.75rem,3.2vw,2.5rem)] leading-[1.3] font-bold tracking-[-0.03em]">
             {site.tagline}
           </h1>
@@ -62,7 +81,12 @@ export function AboutPage() {
           </p>
 
           <div className="mt-8 flex flex-wrap gap-3">
-            <Button size="lg" className="rounded-full px-6" asChild>
+            {/* <Button size="lg" className="rounded-full px-6" asChild>
+              <Link to={routePaths.contact}>
+                <span className="pill-text">견적 내기</span>
+              </Link>
+            </Button> */}
+            <Button size="lg" variant="outline" className="bg-card rounded-full px-6" asChild>
               <Link to={routePaths.works}>
                 <span className="pill-text">
                   포트폴리오 보기
@@ -83,7 +107,13 @@ export function AboutPage() {
         </div>
 
         {/* 작품이 돌아가며 크게 나옴. 모바일은 글 아래, 밑선에 붙음 */}
-        <div className="-mx-3 flex justify-center md:mx-0 md:min-h-0 md:items-end md:justify-end">
+        <div className="relative isolate -mx-3 flex justify-center md:mx-0 md:min-h-0 md:items-end md:justify-end">
+          {/* 작품 뒤 하늘빛 원 (커미션 페이지 민트 그라데이션) */}
+          <span
+            aria-hidden
+            className="absolute bottom-[6%] left-1/2 -z-10 aspect-square w-[82%] -translate-x-1/2 rounded-full opacity-80 md:w-[min(82%,30rem)]"
+            style={{ background: "var(--hair)" }}
+          />
           <HeroStage />
         </div>
       </section>
@@ -145,13 +175,22 @@ export function AboutPage() {
         </div>
       </section>
 
+      {/* 최근 작업: 개인작 + 움직이는 옵션 예시 */}
+      <WorksShowcase />
+
       {/* 맡길 수 있는 구성: 가격 카드 3개 */}
       <PlanCards />
 
+      {/* 보유 상품: 썸네일이 흐르는 띠 */}
+      <OwnedStrip />
+
       {/* 문의 안내: 프로필 + 연락 방법 + 견적 버튼 (X·디코는 푸터에 있어서 뺌) */}
-      <section className="border-t">
+      <section>
         <div className="mx-auto max-w-6xl px-5 py-14 md:py-20">
-          <div className="flex flex-col items-start gap-6 rounded-3xl border bg-card p-8 sm:flex-row sm:items-center sm:p-10">
+          <div
+            className="flex flex-col items-start gap-6 overflow-hidden rounded-3xl p-8 sm:flex-row sm:items-center sm:p-10"
+            style={{ background: "var(--hair)" }}
+          >
             {/* 동그라미 외곽선: 민트 원 2px(다크는 밝은 원) + 안쪽 배경색 띠 2px (커미션 페이지와 같게) */}
             <span
               aria-hidden
@@ -160,14 +199,14 @@ export function AboutPage() {
               <img
                 src={site.profileImage}
                 alt=""
-                className="size-full rounded-full object-cover ring-2 ring-card"
+                className="ring-card size-full rounded-full object-cover ring-2"
               />
             </span>
             <div className="flex-1">
               <h2 className="text-2xl font-bold tracking-[-0.02em]">
                 작업 문의
               </h2>
-              <p className="text-muted-foreground mt-2">
+              <p className="mt-2 text-[#2c3760]/80 dark:text-white/80">
                 견적을 복사해 디스코드 채팅으로 보내 주세요.
               </p>
             </div>
