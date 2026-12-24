@@ -77,7 +77,7 @@ export const works: Work[] = [
     cover: '/eye-smile-card.webp',
     preview: '/eye-smile-preview.mp4',
     images: [{ src: '/eye-smile.webp', video: '/eye-smile.mp4' }],
-    description: '웃으면 눈 모양이 반달로 바뀌어요.',
+    description: '웃으면 웃는 눈으로 전환돼요.',
   },
   {
     id: 'ear-pendulum',

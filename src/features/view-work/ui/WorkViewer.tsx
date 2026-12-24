@@ -106,9 +106,10 @@ function WorkViewerBody({ work }: { work: Work }) {
       <div className="flex flex-col gap-3 p-6">
         <p className="text-point text-sm font-medium">{workKindLabel[work.kind]}</p>
         <DialogTitle className="font-heading text-2xl">{work.title}</DialogTitle>
-        <DialogDescription className="text-foreground/80 text-base leading-relaxed">
+        <DialogDescription className={work.kind === 'example' ? 'sr-only' : 'text-foreground/80 text-base leading-relaxed'}>
           {work.description}
         </DialogDescription>
+        {work.kind === 'personal' && <p className="text-muted-foreground text-sm">셰이더: lilToon</p>}
         {work.base && (
           <p className="text-muted-foreground text-sm">
             베이스 아바타:{' '}
@@ -120,10 +121,6 @@ function WorkViewerBody({ work }: { work: Work }) {
               work.base
             )}
           </p>
-        )}
-        {/* '이미지 3'처럼 번호뿐인 설명은 보여 줄 게 없어서 숨김 */}
-        {current.caption && work.images.length > 1 && !/^(이미지 )?\d+$/.test(current.caption) && (
-          <p className="text-muted-foreground text-sm">지금 보는 것: {current.caption}</p>
         )}
         {work.kind === 'personal' && (
           <div className="mt-2 flex flex-col items-start gap-2">
