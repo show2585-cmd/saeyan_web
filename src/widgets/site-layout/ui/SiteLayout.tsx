@@ -5,20 +5,23 @@ import { routePaths, site } from '@/shared/config'
 import { cn } from '@/shared/lib'
 import { SocialLinks } from '@/shared/ui'
 
+import { FloatingAssistant } from './FloatingAssistant'
+import { MobileNav } from './MobileNav'
 import { ScrollToTop } from './ScrollToTop'
 import { ThemeToggle } from './ThemeToggle'
+import { useBottomLift } from './useBottomLift'
 
-const nav: { to: string; label: string; wideOnly?: boolean }[] = [
+const nav: { to: string; label: string }[] = [
   { to: routePaths.about, label: '홈' },
   { to: routePaths.works, label: '포트폴리오' },
   { to: routePaths.guide, label: '안내' },
-  // 휴대폰은 머리글 메뉴가 꽉 차서 아래 푸터에 둠
-  { to: routePaths.owned, label: '보유 상품', wideOnly: true },
+  { to: routePaths.owned, label: '보유 상품' },
   { to: routePaths.contact, label: '문의' },
 ]
 
 export function SiteLayout() {
   const { pathname, hash } = useLocation()
+  const { lift, scrolled } = useBottomLift()
   // 페이지 이동 시 맨 위로, 주소에 #이 있으면 그 칸으로 (예: 홈 구성 카드 → 안내 #plan-debut)
   useEffect(() => {
     const target = hash ? document.getElementById(decodeURIComponent(hash.slice(1))) : null
@@ -48,17 +51,19 @@ export function SiteLayout() {
             <span aria-hidden className="logo-cat bg-foreground block h-[34px] w-[46px]" />
             <span className="site-name text-lg">{site.name}</span>
           </Link>
-          <div className="flex items-center gap-1 sm:gap-2">
+          {/* 휴대폰: 햄버거 메뉴 → 옆 시트 */}
+          <MobileNav items={nav} className="sm:hidden" />
+          <div className="flex items-center gap-2 max-sm:hidden">
             <nav aria-label="주 메뉴">
-              <ul className="flex gap-1 sm:gap-2">
+              <ul className="flex gap-2">
                 {nav.map((item) => (
-                  <li key={item.to} className={cn(item.wideOnly && 'max-sm:hidden')}>
+                  <li key={item.to}>
                     <NavLink
                       to={item.to}
                       end
                       className={({ isActive }) =>
                         cn(
-                          'relative block min-w-12 rounded-md px-2.5 py-2 text-center text-sm transition-colors sm:min-w-14 sm:px-3 sm:text-[15px]',
+                          'relative block min-w-14 rounded-md px-3 py-2 text-center text-[15px] transition-colors',
                           isActive ? 'text-foreground font-semibold' : 'text-muted-foreground hover:text-foreground',
                         )
                       }
@@ -69,7 +74,7 @@ export function SiteLayout() {
                           {isActive && (
                             <span
                               aria-hidden
-                              className="absolute inset-x-2.5 -bottom-[13px] h-[3px] rounded-full sm:inset-x-3"
+                              className="absolute inset-x-3 -bottom-[13px] h-[3px] rounded-full"
                               style={{ background: 'var(--point)' }}
                             />
                           )}
@@ -80,8 +85,7 @@ export function SiteLayout() {
                 ))}
               </ul>
             </nav>
-            {/* 휴대폰은 머리글 메뉴가 꽉 차서 아래 푸터에 둠 */}
-            <ThemeToggle className="max-sm:hidden" />
+            <ThemeToggle />
           </div>
         </div>
       </header>
@@ -90,7 +94,8 @@ export function SiteLayout() {
         <Outlet />
       </main>
 
-      <ScrollToTop />
+      <ScrollToTop show={scrolled} lift={lift} />
+      <FloatingAssistant lift={lift} />
 
       <footer className="border-t">
         <div className="text-muted-foreground mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-8 text-sm">
@@ -98,13 +103,6 @@ export function SiteLayout() {
             © {new Date().getFullYear()} {site.nameEn}
           </p>
           <div className="flex items-center gap-2">
-            <Link
-              to={routePaths.owned}
-              className="bg-card text-foreground hover:border-foreground/40 inline-flex h-9 items-center rounded-full border px-3.5 text-sm font-medium sm:hidden"
-            >
-              <span className="pill-text">보유 상품</span>
-            </Link>
-            <ThemeToggle className="bg-card text-foreground hover:border-foreground/40 size-9 border sm:hidden" />
             <SocialLinks />
           </div>
         </div>
