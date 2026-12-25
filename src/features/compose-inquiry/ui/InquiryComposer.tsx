@@ -12,11 +12,11 @@ import {
 import {
   reviewGifts,
   sets,
-  singleTypes,
   TermHint,
   won,
   type GlossaryTerm,
 } from "@/entities/commission";
+import { works } from "@/entities/work";
 import { cn, copyText, useCountUp } from "@/shared/lib";
 import {
   Button,
@@ -33,9 +33,7 @@ import {
 import {
   inquiryText,
   kinds,
-  hasBodySwap,
   missingFields,
-  programs,
   reviewEligible,
   showsLook,
   steps,
@@ -234,61 +232,25 @@ export function InquiryComposer({ onShowExample }: InquiryComposerProps) {
               )}
 
               {form.kind === "personal" && (
-                <SubField label="작품 이름" htmlFor={fid("work")}>
-                  <Input
-                    id={fid("work")}
-                    value={form.work}
-                    onChange={(e) => set("work", e.target.value)}
-                    placeholder="예: SY-01"
-                    autoComplete="off"
-                  />
+                <SubField label="작품 선택">
+                  <ChipGroup label="작품 선택">
+                    {works
+                      .filter((w) => w.kind === "personal" && w.status !== "sold")
+                      .map((w, i) => (
+                        <Chip
+                          key={w.id}
+                          id={i === 0 ? fid("work") : undefined}
+                          name={fid("work")}
+                          checked={form.work === w.title}
+                          onSelect={() => set("work", w.title)}
+                        >
+                          {w.title}
+                        </Chip>
+                      ))}
+                  </ChipGroup>
                 </SubField>
               )}
 
-              {form.kind === "single" && (
-                <SubField
-                  label="작업 종류 (선택)"
-                  hint="여러 개 고를 수 있어요. 뚜따 · 옵션만 맡기실 땐 비워 두세요"
-                >
-                  <ChipGroup label="작업 종류" multiple>
-                    {singleTypes.map((s, i) => (
-                      <Chip
-                        key={s.label}
-                        multiple
-                        id={i === 0 ? fid("single") : undefined}
-                        name={fid("single")}
-                        checked={form.singles.includes(i)}
-                        onSelect={() =>
-                          set(
-                            "singles",
-                            form.singles.includes(i)
-                              ? form.singles.filter((x) => x !== i)
-                              : [...form.singles, i].sort((a, b) => a - b),
-                          )
-                        }
-                      >
-                        {s.label}
-                      </Chip>
-                    ))}
-                  </ChipGroup>
-                  {hasBodySwap(form) && (
-                    <SubField label="사용 프로그램" term="프로그램">
-                      <ChipGroup label="사용 프로그램">
-                        {programs.map((p) => (
-                          <Chip
-                            key={p}
-                            name={fid("bodyprog")}
-                            checked={form.bodyprog === p}
-                            onSelect={() => set("bodyprog", p)}
-                          >
-                            {p}
-                          </Chip>
-                        ))}
-                      </ChipGroup>
-                    </SubField>
-                  )}
-                </SubField>
-              )}
             </Field>
           </>,
         )}
@@ -296,7 +258,7 @@ export function InquiryComposer({ onShowExample }: InquiryComposerProps) {
         {stepSection(
           1,
           <Field
-            label="추가 옵션"
+            label={form.kind === "single" ? "작업 선택" : "추가 옵션"}
             hint="필요한 만큼 개수를 골라 주세요. ? 를 누르면 설명이 나와요"
           >
             <OptionPicker
@@ -311,6 +273,7 @@ export function InquiryComposer({ onShowExample }: InquiryComposerProps) {
                     : [...form.bundleOn, name],
                 )
               }
+              onSingles={(next) => set("singles", next)}
               onShowExample={onShowExample}
             />
           </Field>,

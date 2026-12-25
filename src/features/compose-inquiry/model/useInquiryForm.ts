@@ -1,6 +1,7 @@
 import { useCallback, useMemo, useState } from 'react'
 
 import { mergePicksInto } from '@/entities/booth-item'
+import { optionGroups } from '@/entities/commission'
 import { works } from '@/entities/work'
 
 import { build, initialForm, kinds, sanitizeCounts, type Counts, type InquiryForm } from './form'
@@ -35,7 +36,9 @@ export function useInquiryForm() {
 
   const changeCount = useCallback((key: string, delta: number) => {
     setState((s) => {
-      const counts = { ...s.counts, [key]: Math.max(0, (s.counts[key] || 0) + delta) }
+      const [gi, ri] = key.split('-').map(Number)
+      const cap = optionGroups[gi].rows[ri].name.includes('당 1개') ? 1 : Infinity
+      const counts = { ...s.counts, [key]: Math.min(cap, Math.max(0, (s.counts[key] || 0) + delta)) }
       return { form: s.form, counts: sanitizeCounts(s.form, counts) }
     })
   }, [])

@@ -29,7 +29,6 @@ export interface InquiryForm {
   /** 단독 작업 종류 (singleTypes 인덱스). 여러 개 · 비워도 됨 (뚜따 · 옵션만 맡길 때) */
   singles: number[]
   /** 바디 교체 시 사용 프로그램 */
-  bodyprog: (typeof programs)[number]
   use: (typeof uses)[number]
   date: string
   review: '네' | '아니요'
@@ -51,7 +50,6 @@ export const initialForm: InquiryForm = {
   platform: 0,
   work: '',
   singles: [],
-  bodyprog: 'VSF',
   use: '개인 방송',
   date: '',
   review: '네',
@@ -80,10 +78,10 @@ export const bundlePrice = (f: InquiryForm, name: string) => (f.bundleFree.inclu
 /** 개인작 아바타 묶음이 보이는지 (개인작 버튼으로 들어와 개인작을 고른 상태) */
 export const hasBundle = (f: InquiryForm) => f.kind === 'personal' && f.bundle.length > 0
 
-/** 고른 작업 기준 프로그램. 단독 작업은 바디 교체일 때만 프로그램이 있음 */
+/** 고른 작업 기준 프로그램. 단독 작업은 프로그램을 고르지 않음 */
 export function currentProgram(f: InquiryForm): string {
   if (isSet(f.kind)) return sets.debut.list[f.platform].name
-  return hasBodySwap(f) ? f.bodyprog : ''
+  return ''
 }
 
 /** 후기 이벤트는 최종 결제 금액이 이 이상일 때만 (선물은 결제 금액을 바꾸지 않으므로 선물 없이 계산) */
@@ -193,7 +191,7 @@ export function build(f: InquiryForm, counts: Counts, useGift = true) {
     const fbx = ss.filter((s) => s.label !== '바디 교체').map((s) => s.label.replace(/만$/, ''))
     const parts = [
       ...(fbx.length ? [`${fbx.join(' + ')} (FBX 전달)`] : []),
-      ...(hasBodySwap(f) ? [`바디 교체 (${f.bodyprog})`] : []),
+      ...(hasBodySwap(f) ? ['바디 교체'] : []),
     ]
     work = parts.length ? `단독 작업 · ${parts.join(' + ')}` : '단독 작업 · 추가 옵션만'
   }

@@ -20,7 +20,6 @@ export const works: Work[] = [
     ],
     description:
       '1인 한정 · 성형 · 페이셜 완료 · 헤어 · 의상 변경 가능',
-    includedOptions: ['헤어 스텐실 (헤어 1개)'],
   },
   {
     id: 'miltina-a',
@@ -41,7 +40,6 @@ export const works: Work[] = [
     ],
     description:
       '1인 한정 · 성형 · 페이셜 완료 · 헤어 · 의상 변경 가능',
-    includedOptions: ['헤어 스텐실 (헤어 1개)'],
   },
   {
     id: 'magica',

@@ -8,6 +8,7 @@ import { boothItems, boothTabs, type BoothItem, type BoothTab } from '@/entities
 import {
   environment,
   exampleWorkId,
+  HAIR_COLOR_STYLES,
   faqs,
   glossary,
   groupTerm,
@@ -70,7 +71,6 @@ const synonyms: Partial<Record<GlossaryTerm, string[]>> = {
   '이모션 팝': ['이모션', '하트효과', '만화효과'],
   '특수 표정': ['특수표정', '하트눈', '반짝눈', '눈물'],
   PotaToon: ['포타툰'],
-  닐로툰: ['nilotoon'],
   'VRC 변환': ['vrc', 'vrchat', '브이알챗', '브알챗', '브챗'],
   PhysBone: ['피직스본'],
   'MMD 표정': ['mmd', '춤월드'],
@@ -99,7 +99,12 @@ function termEntries(): Entry[] {
   return (Object.keys(glossary) as GlossaryTerm[]).filter((t) => !planTerms.includes(t)).map((term) => {
     // 이 용어에 해당하는 옵션 가격 (옵션 이름이 이 용어를 가리키거나, 옵션 묶음 제목이 이 용어)
     const rows = optionGroups.flatMap((g) =>
-      g.rows.filter((r) => optionTerm(r.name) === term || groupTerm(g.title) === term),
+      g.rows.filter(
+        (r) =>
+          optionTerm(r.name) === term ||
+          groupTerm(g.title) === term ||
+          (HAIR_COLOR_STYLES.includes(r.name) && ['투톤', '브릿지', '그라데이션'].includes(term)),
+      ),
     )
     const prices = rows.length ? `\n\n${bullet(rows.map((r) => `${r.name}: ${won(r.price)}`))}` : ''
     const extra =
@@ -222,7 +227,7 @@ function guideEntries(): Entry[] {
         .join('\n\n')}\n\n${requestTips.outro}`,
       link: { to: routePaths.guide, label: '안내 보기' },
     },
-    envEntry('shader', ['쉐이더', '셰이더', 'liltoon', '릴툰', '닐로툰']),
+    envEntry('shader', ['쉐이더', '셰이더', 'liltoon', '릴툰']),
     envEntry('facial', ['아이폰', '아이패드', 'ifacialmocap', '트래킹', '기기']),
     envEntry('chat', ['디스코드', '소통', '연락']),
     envEntry('files', ['전달파일', '파일형식', '어떤파일']),

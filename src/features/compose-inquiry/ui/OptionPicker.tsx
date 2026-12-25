@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 
-import { exampleWorkId, groupTerm, optionGroups, optionTerm, TermHint, won, type OptionGroup } from '@/entities/commission'
+import { exampleWorkId, groupTerm, HAIR_COLOR_STYLES, optionGroups, optionTerm, singleTypes, TermHint, won, type OptionGroup } from '@/entities/commission'
 import { works } from '@/entities/work'
 import { cn } from '@/shared/lib'
 
@@ -10,6 +10,7 @@ const MC2_MSG =
   'VSF 파일에는 MagicaCloth2를 적용할 수 없어요. 프로그램을 Meligo나 Warudo로 바꿔 주세요.'
 
 interface OptionPickerProps {
+  onSingles: (next: number[]) => void
   form: InquiryForm
   counts: Counts
   onChange: (key: string, delta: number) => void
@@ -18,11 +19,19 @@ interface OptionPickerProps {
   onShowExample?: (workId: string) => void
 }
 
-export function OptionPicker({ form, counts, onChange, onToggleBundle, onShowExample }: OptionPickerProps) {
+export function OptionPicker({
+  form,
+  counts,
+  onChange,
+  onToggleBundle,
+  onShowExample,
+  onSingles,
+}: OptionPickerProps) {
   return (
     <div className="flex flex-col gap-4">
       {hasBundle(form) && <BundlePicker form={form} onToggle={onToggleBundle} onShowExample={onShowExample} />}
       <div className="divide-y rounded-xl border">
+      {form.kind === 'single' && <SingleGroup form={form} onSingles={onSingles} />}
       {optionGroups
         .map((g, gi) => ({ g, gi }))
         // 아바타 묶음으로 옮겨서 남은 줄이 없는 그룹은 숨김
@@ -85,7 +94,78 @@ function BundlePicker({
   )
 }
 
-function ExampleButton({ workId, onShow }: { workId: string | null; onShow?: (id: string) => void }) {
+/** 단독 작업: 다른 옵션 묶음과 같은 목록으로 */
+function SingleGroup({
+  form,
+  onSingles,
+}: {
+  form: InquiryForm
+  onSingles: (next: number[]) => void
+}) {
+  const [open, setOpen] = useState(true)
+  const id = useId()
+  const total = form.singles.length
+
+  return (
+    <div className={cn(open && 'bg-accent/40')}>
+      <div className="flex items-center gap-3 px-4">
+        <button
+          type="button"
+          onClick={() => setOpen((v) => !v)}
+          aria-expanded={open}
+          aria-controls={id}
+          className="focus-visible:ring-ring flex flex-1 items-center gap-3 rounded-md py-3.5 text-left outline-none focus-visible:ring-2"
+        >
+          <span className="font-medium">단독 작업</span>
+          {total > 0 && <b className="text-point ml-auto text-sm font-semibold">{total}개 선택</b>}
+          <span
+            aria-hidden
+            className={cn(
+              'border-muted-foreground size-2 shrink-0 rotate-45 border-r-2 border-b-2 transition-transform',
+              total > 0 ? '' : 'ml-auto',
+              open && '-rotate-[135deg]',
+            )}
+          />
+        </button>
+      </div>
+      <ul id={id} hidden={!open} className="flex flex-col gap-1 px-4 pb-4">
+        {singleTypes.map((s, i) => (
+          <li key={s.label} className="bg-card rounded-lg border px-3 py-2.5">
+            <label className="flex cursor-pointer items-center gap-4">
+              <span className="min-w-0 flex-1">
+                <span className="text-sm font-medium">{s.label}</span>
+                <span className="text-muted-foreground mt-0.5 block text-xs leading-relaxed">{s.desc}</span>
+              </span>
+              <span className="text-muted-foreground text-sm tabular-nums">{won(s.price)}</span>
+              <input
+                type="checkbox"
+                checked={form.singles.includes(i)}
+                onChange={() =>
+                  onSingles(
+                    form.singles.includes(i)
+                      ? form.singles.filter((x) => x !== i)
+                      : [...form.singles, i].sort((a, b) => a - b),
+                  )
+                }
+                className="accent-primary size-4 shrink-0"
+              />
+            </label>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
+function ExampleButton({
+  workId,
+  label = '예시 보기',
+  onShow,
+}: {
+  workId: string | null
+  label?: string
+  onShow?: (id: string) => void
+}) {
   // 예시 자료가 아직 없으면 버튼을 숨김
   if (!workId || !onShow || !works.some((w) => w.id === workId)) return null
   return (
@@ -97,7 +177,7 @@ function ExampleButton({ workId, onShow }: { workId: string | null; onShow?: (id
       }}
       className="text-point focus-visible:ring-ring rounded text-xs font-medium underline-offset-4 outline-none hover:underline focus-visible:ring-2"
     >
-      예시 보기
+      {label}
     </button>
   )
 }
@@ -225,7 +305,15 @@ function OptionGroupItem({
                       <span className="pill-text">{badge}</span>
                     </span>
                   )}
-                  <ExampleButton workId={exampleWorkId(r.name)} onShow={onShowExample} />
+                  {HAIR_COLOR_STYLES.includes(r.name) ? (
+                    [
+                      ['twotone', '투톤'],
+                      ['bridge', '브릿지'],
+                      ['gradation', '그라데이션'],
+                    ].map(([id, label]) => <ExampleButton key={id} workId={id} label={label} onShow={onShowExample} />)
+                  ) : (
+                    <ExampleButton workId={exampleWorkId(r.name)} onShow={onShowExample} />
+                  )}
                 </div>
                 {r.desc && (
                   <p className="text-muted-foreground mt-0.5 text-xs leading-relaxed whitespace-pre-line">{r.desc}</p>
@@ -251,8 +339,9 @@ function OptionGroupItem({
                     <button
                       type="button"
                       onClick={() => onChange(k, 1)}
+                      disabled={r.name.includes('당 1개') && c >= 1}
                       aria-label={`${r.name} 더하기`}
-                      className="focus-visible:ring-ring grid size-8 place-items-center rounded-full text-lg outline-none focus-visible:ring-2"
+                      className="focus-visible:ring-ring grid size-8 place-items-center rounded-full text-lg outline-none focus-visible:ring-2 disabled:opacity-30"
                     >
                       +
                     </button>

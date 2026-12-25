@@ -77,7 +77,7 @@ const allOptionGroups: (OptionGroup & { hidden?: boolean })[] = [
         price: 20000,
       },
       { name: '동물 귀 · 꼬리 · 액세서리 (1개)', price: 5000 },
-      { name: '가슴 물리 (의상 1개)', price: 5000 },
+      { name: '가슴 물리 (아바타당 1개)', desc: '맡기신 옷 전부에 적용', price: 5000 },
       { name: '옷장 리모컨', desc: '아바타에 맞춰 세팅하고, 아바타 색감 맞춤 테마로 제공해요', price: 15000 },
     ],
   },
@@ -119,24 +119,24 @@ const allOptionGroups: (OptionGroup & { hidden?: boolean })[] = [
       { name: '반응형 눈웃음', desc: '웃으면 웃는 눈으로 전환', price: 35000 },
       { name: '동물 귀 페이셜 연동', price: 20000 },
       { name: '실시간 그림자 / 페이크 쉐도우', desc: 'VSF: 실시간 / Warudo · Meligo: 페이크 쉐도우', price: 20000 },
-      { name: 'AFK', desc: '자리를 비우면 잠드는 모션 + Zzz · Warudo 전용', price: 25000 },
+      { name: 'AFK', desc: '자리를 비우면 잠드는 모션 + Zzz 파티클 · Warudo 전용', price: 25000 },
       { name: '이모션 팝', desc: '표정에 맞춰 하트 · 땀 · 꽃 등이 나오는 효과 · Warudo 전용', price: 10000 },
     ],
   },
   {
     title: '특수 표정',
     rows: [
-      { name: '특수 표정 6종 세트', desc: '하트 · 반짝 · 눈물 · >< · 다크 · 홍조', price: 35000 },
-      { name: '특수 표정 (1개)', price: 8000 },
+      { name: '특수 표정 (1개)', desc: '하트 · 반짝 · 구루구루 · >< 등 토글 추가', price: 5000 },
+      { name: '특수 표정 제작 (1개)', desc: '베이스 아바타에 없는 표정 제작', price: 15000 },
+      { name: '추가 표정 (1개)', desc: '아와와 · 세모입 등 토글 추가', price: 10000 },
+      { name: '표정 연동 (1개)', desc: '조건 맞춰 자동 반응', price: 5000 },
     ],
   },
   {
     title: '텍스쳐',
     rows: [
       { name: '상품에 없는 색상으로 변경 (1개)', desc: '헤어 · 의상 등', price: 5000 },
-      { name: '투톤 (1개)', desc: '색상 포함', price: 10000 },
-      { name: '브릿지 (1개)', desc: '색상 포함', price: 10000 },
-      { name: '그라데이션 (1개)', desc: '색상 포함', price: 10000 },
+      { name: '투톤 · 브릿지 · 그라데이션 (색상 1개)', desc: '색상 포함', price: 10000 },
     ],
   },
   {
@@ -148,7 +148,7 @@ const allOptionGroups: (OptionGroup & { hidden?: boolean })[] = [
       { name: 'Warudo (기본 씬 포함)', price: 100000 },
       {
         name: '유니티 패키지',
-        desc: 'FBX · 세팅 포함 (상품 및 상품 기반 파일 제외)\n닐로툰 변환용은 문의해 주세요',
+        desc: 'FBX · 세팅 포함 (상품 및 상품 기반 파일 제외)',
         price: 30000,
       },
     ],
@@ -158,7 +158,7 @@ const allOptionGroups: (OptionGroup & { hidden?: boolean })[] = [
     rows: [
       {
         name: 'VRC 변환',
-        desc: '입 모양 · 눈 깜빡임 · 표정 프리셋 7개 · 옷장 연결\n전용 헤어 · 의상 각 1 포함 · PhysBone 물리 재세팅\n성형한 얼굴에 맞춰 입 모양 · 눈 깜빡임 조정',
+        desc: 'VRC 입 · 눈 키 작업 · 옷장 연결\n전용 헤어 · 의상 각 1 포함 · PhysBone 물리 재세팅',
         price: 40000,
       },
       {
@@ -171,7 +171,7 @@ const allOptionGroups: (OptionGroup & { hidden?: boolean })[] = [
         desc: '이미 뚜따한 파츠만 · 새 파츠는 뚜따 값만',
         price: 5000,
       },
-      { name: '표정 프리셋 추가 (1개)', desc: '기본 7개 외 추가 · 메뉴에서 선택', price: 3000 },
+      { name: '표정 프리셋 추가 (1개)', price: 3000 },
       {
         name: '업로드 파일 분리 (1개)',
         desc: '옷장은 한 파일 최대 3벌 · 용량에 따라 파일 분리가 필요할 수 있어요',
@@ -191,7 +191,7 @@ const allOptionGroups: (OptionGroup & { hidden?: boolean })[] = [
 /** hidden: 일단 안 보이게 (지우면 다시 나옴) */
 export const optionGroups: OptionGroup[] = allOptionGroups.filter((g) => !g.hidden)
 
-export const HAIR_COLOR_STYLES = ['투톤 (1개)', '브릿지 (1개)', '그라데이션 (1개)']
+export const HAIR_COLOR_STYLES = ['투톤 · 브릿지 · 그라데이션 (색상 1개)']
 
 export const reviewGifts = [
   '미정',
@@ -222,9 +222,7 @@ export function exampleWorkId(name: string): string | null {
     뽀잉눈: 'eye-jiggle',
     '반응형 눈웃음': 'eye-smile',
     '동물 귀 페이셜 연동': 'ear-pendulum',
-    '투톤 (1개)': 'twotone',
-    '브릿지 (1개)': 'bridge',
-    '그라데이션 (1개)': 'gradation',
+    '투톤 · 브릿지 · 그라데이션 (색상 1개)': 'twotone',
     'PotaToon 변환': 'potatoon',
     AFK: 'afk',
     '이모션 팝': 'emotion-pop',
