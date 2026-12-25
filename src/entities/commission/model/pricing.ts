@@ -20,11 +20,11 @@ export const sets = {
   },
   personal: {
     label: '개인작',
-    // 데뷔세트 가격 + 반응형 눈웃음 35,000 (개인작에 이미 작업해 둠)
+    // 데뷔세트 가격 + 반응형 눈웃음 30,000 + 추가 표정 2종 20,000 (개인작에 이미 작업해 둠)
     list: [
-      { name: 'VSF', price: 255000 },
-      { name: 'Meligo', price: 275000 },
-      { name: 'Warudo', price: 295000 },
+      { name: 'VSF', price: 270000 },
+      { name: 'Meligo', price: 290000 },
+      { name: 'Warudo', price: 310000 },
     ] as PlatformPrice[],
   },
 } as const
@@ -47,7 +47,7 @@ export const programFeatures: Record<PlatformPrice['name'], { physics: string; s
 export const personalNotes = [
   '성형과 페이셜이 이미 완성되어 있어 작업 기간이 단축돼요.',
   '성형과 페이셜은 작업 오류를 제외하고 수정할 수 없어요.',
-  '데뷔세트 구성 + 반응형 눈웃음',
+  '데뷔세트 구성 + 반응형 눈웃음 + 추가 표정 2종',
   '전용 헤어 1개와 전용 의상 1개의 적용 작업이 포함되며, 이미지 속 헤어, 의상, 색상은 예시예요.',
   '판매된 개인작은 포트폴리오에 계속 공개되며, 비공개를 원하시면 포트폴리오 비공개 옵션을 추가해 주세요.',
 ] as const
@@ -116,7 +116,7 @@ const allOptionGroups: (OptionGroup & { hidden?: boolean })[] = [
         price: 15000,
       },
       { name: '뽀잉눈', price: 25000 },
-      { name: '반응형 눈웃음', desc: '웃으면 웃는 눈으로 전환', price: 35000 },
+      { name: '반응형 눈웃음', desc: '웃으면 웃는 눈으로 전환', price: 30000 },
       { name: '동물 귀 페이셜 연동', price: 20000 },
       { name: '실시간 그림자 / 페이크 쉐도우', desc: 'VSF: 실시간 / Warudo · Meligo: 페이크 쉐도우', price: 20000 },
       { name: 'AFK', desc: '자리를 비우면 잠드는 모션 + Zzz 파티클 · Warudo 전용', price: 25000 },
