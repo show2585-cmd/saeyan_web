@@ -36,7 +36,7 @@ export const singleTypes = [
 ] as const
 
 /** 데뷔세트 구성 (원본 사이트 SETS.debut의 items · note · 프로그램별 물리 · 그림자 · 제공 파일) */
-export const setIncludes = ['블렌더 성형', 'ARKit 52 페이셜', '전용 헤어 · 의상 각 1', '뽀잉눈'] as const
+export const setIncludes = ['블렌더 성형', 'ARKit 52 페이셜', '전용 헤어 · 의상 각 1', '뽀잉눈', '특수 표정 3종 (하트 · 반짝 · 빙글)'] as const
 export const setNotes = ['가슴 물리는 별도 옵션이에요.', 'BOOTH 상품 구매 비용은 포함되지 않아요.'] as const
 export const programFeatures: Record<PlatformPrice['name'], { physics: string; shadow: string; file: string }> = {
   VSF: { physics: '상반신 물리', shadow: '실시간 그림자', file: 'VSF(VSeeFace) 파일 제공' },
@@ -126,7 +126,7 @@ const allOptionGroups: (OptionGroup & { hidden?: boolean })[] = [
   {
     title: '특수 표정',
     rows: [
-      { name: '특수 표정 (1개)', desc: '하트 · 반짝 · 구루구루 · >< 등 토글 추가', price: 5000 },
+      { name: '특수 표정 (1개)', desc: '하트 · 반짝 · 빙글 · >< 등 토글 추가', price: 5000 },
       { name: '특수 표정 제작 (1개)', desc: '베이스 아바타에 없는 표정 제작', price: 15000 },
       { name: '추가 표정 (1개)', desc: '아와와 · 세모입 등 토글 추가', price: 10000 },
       { name: '표정 연동 (1개)', desc: '조건 맞춰 자동 반응', price: 5000 },

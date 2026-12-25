@@ -1,4 +1,4 @@
-export { boothItems } from './model/items'
+export { boothItems } from './model/list'
 export {
   clearOwnedLines,
   mergePicksInto,

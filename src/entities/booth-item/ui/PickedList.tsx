@@ -1,7 +1,7 @@
 import { ChevronDown } from 'lucide-react'
 import { useState } from 'react'
 
-import { boothItems } from '../model/items'
+import { boothItems } from '../model/list'
 import { ownedItemUrl, type OwnedItemId } from '../model/types'
 
 type PickedListProps = {

@@ -3,7 +3,7 @@ import { useEffect, useId, useMemo, useRef, useState } from 'react'
 
 import { cn } from '@/shared/lib'
 
-import { boothItems } from '../model/items'
+import { boothItems } from '../model/list'
 import { boothTabs, ownedItemUrl, ownedShopLabel, type BoothItem, type BoothTab, type OwnedItemId } from '../model/types'
 
 interface OwnedBrowserProps {

@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react'
 
-import { boothItems } from './items'
+import { boothItems } from './list'
 import { ownedItemIdOf, ownedItemUrl, type BoothItem, type OwnedItemId } from './types'
 
 /**
