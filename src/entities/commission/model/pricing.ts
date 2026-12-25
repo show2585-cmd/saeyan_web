@@ -14,17 +14,17 @@ export const sets = {
     label: '데뷔세트',
     list: [
       { name: 'VSF', price: 220000 },
-      { name: 'Meligo', price: 250000 },
+      { name: 'Meligo', price: 240000 },
       { name: 'Warudo', price: 260000 },
     ] as PlatformPrice[],
   },
   personal: {
     label: '개인작',
-    // 데뷔세트 가격 + 반응형 눈웃음 40,000 (개인작에 이미 작업해 둠)
+    // 데뷔세트 가격 + 반응형 눈웃음 35,000 (개인작에 이미 작업해 둠)
     list: [
-      { name: 'VSF', price: 260000 },
-      { name: 'Meligo', price: 290000 },
-      { name: 'Warudo', price: 300000 },
+      { name: 'VSF', price: 255000 },
+      { name: 'Meligo', price: 275000 },
+      { name: 'Warudo', price: 295000 },
     ] as PlatformPrice[],
   },
 } as const
@@ -116,7 +116,7 @@ const allOptionGroups: (OptionGroup & { hidden?: boolean })[] = [
         price: 15000,
       },
       { name: '뽀잉눈', price: 25000 },
-      { name: '반응형 눈웃음', desc: '웃으면 웃는 눈으로 전환', price: 40000 },
+      { name: '반응형 눈웃음', desc: '웃으면 웃는 눈으로 전환', price: 35000 },
       { name: '동물 귀 페이셜 연동', price: 20000 },
       { name: '실시간 그림자 / 페이크 쉐도우', desc: 'VSF: 실시간 / Warudo · Meligo: 페이크 쉐도우', price: 20000 },
       { name: 'AFK', desc: '자리를 비우면 잠드는 모션 + Zzz · Warudo 전용', price: 25000 },
@@ -143,9 +143,9 @@ const allOptionGroups: (OptionGroup & { hidden?: boolean })[] = [
     title: '파일 추가',
     hidden: true,
     rows: [
-      { name: 'VSF (VSeeFace)', price: 10000 },
-      { name: 'Meligo', price: 40000 },
-      { name: 'Warudo (기본 씬 포함)', price: 50000 },
+      { name: 'VSF (VSeeFace)', price: 60000 },
+      { name: 'Meligo', price: 80000 },
+      { name: 'Warudo (기본 씬 포함)', price: 100000 },
       {
         name: '유니티 패키지',
         desc: 'FBX · 세팅 포함 (상품 및 상품 기반 파일 제외)\n닐로툰 변환용은 문의해 주세요',
