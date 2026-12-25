@@ -14,7 +14,8 @@ export function OwnedStrip() {
       <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 pt-14 sm:flex-row sm:items-end sm:justify-between md:pt-16">
         <div>
           <h2 id="owned-strip-title" className="text-2xl font-bold sm:text-3xl">
-            보유 상품 {boothItems.length}개
+            보유 상품
+            <span className="text-muted-foreground ml-2 text-sm font-medium">{boothItems.length}개</span>
           </h2>
           <p className="text-muted-foreground mt-3 leading-relaxed">
             새얀이 가진 상품은 선물하기 없이 바로 작업할 수 있어요.
