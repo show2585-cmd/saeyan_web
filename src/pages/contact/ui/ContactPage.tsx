@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 
 import { faqs } from '@/entities/commission'
-import { works, type Work } from '@/entities/work'
+import { findExample, type Work } from '@/entities/work'
 import { InquiryComposer } from '@/features/compose-inquiry'
 import { WorkViewer } from '@/features/view-work'
 import { routePaths } from '@/shared/config'
@@ -10,7 +10,7 @@ import { PageTitle } from '@/shared/ui'
 
 export function ContactPage() {
   const [example, setExample] = useState<Work | null>(null)
-  const showExample = (id: string) => setExample(works.find((w) => w.id === id) ?? null)
+  const showExample = (id: string) => setExample(findExample(id) ?? null)
 
   return (
     <div className="mx-auto max-w-3xl overflow-x-clip px-5 py-12 md:py-16">

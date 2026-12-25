@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react'
 
-import { exampleWorkId, groupTerm, HAIR_COLOR_STYLES, optionGroups, optionTerm, singleTypes, TermHint, won, type OptionGroup } from '@/entities/commission'
-import { works } from '@/entities/work'
+import { exampleWorkId, groupTerm, optionGroups, optionTerm, singleTypes, TermHint, won, type OptionGroup } from '@/entities/commission'
+import { findExample } from '@/entities/work'
 import { cn } from '@/shared/lib'
 
 import { bundlePrice, countKey, hasBundle, optionState, type Counts, type InquiryForm } from '../model/form'
@@ -159,15 +159,13 @@ function SingleGroup({
 
 function ExampleButton({
   workId,
-  label = '예시 보기',
   onShow,
 }: {
   workId: string | null
-  label?: string
   onShow?: (id: string) => void
 }) {
   // 예시 자료가 아직 없으면 버튼을 숨김
-  if (!workId || !onShow || !works.some((w) => w.id === workId)) return null
+  if (!workId || !onShow || !findExample(workId)) return null
   return (
     <button
       type="button"
@@ -177,7 +175,7 @@ function ExampleButton({
       }}
       className="text-point focus-visible:ring-ring rounded text-xs font-medium underline-offset-4 outline-none hover:underline focus-visible:ring-2"
     >
-      {label}
+      예시 보기
     </button>
   )
 }
@@ -305,15 +303,7 @@ function OptionGroupItem({
                       <span className="pill-text">{badge}</span>
                     </span>
                   )}
-                  {HAIR_COLOR_STYLES.includes(r.name) ? (
-                    [
-                      ['twotone', '투톤'],
-                      ['bridge', '브릿지'],
-                      ['gradation', '그라데이션'],
-                    ].map(([id, label]) => <ExampleButton key={id} workId={id} label={label} onShow={onShowExample} />)
-                  ) : (
-                    <ExampleButton workId={exampleWorkId(r.name)} onShow={onShowExample} />
-                  )}
+                  <ExampleButton workId={exampleWorkId(r.name)} onShow={onShowExample} />
                 </div>
                 {r.desc && (
                   <p className="text-muted-foreground mt-0.5 text-xs leading-relaxed whitespace-pre-line">{r.desc}</p>

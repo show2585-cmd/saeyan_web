@@ -2,7 +2,7 @@ import { ArrowRight, ArrowUp, ChevronDown, Sparkles } from 'lucide-react'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 
-import { works } from '@/entities/work'
+import { findExample } from '@/entities/work'
 import { cn } from '@/shared/lib'
 
 import { answer, popularQuestions, type Reply } from '../model/answer'
@@ -153,7 +153,7 @@ function Answer({
   onShowExample: (id: string) => void
   onNavigate?: () => void
 }) {
-  const work = reply.example ? works.find((w) => w.id === reply.example) : undefined
+  const work = reply.example ? findExample(reply.example) : undefined
   // 못 찾았을 때는 처음부터 펼쳐 둠
   const [faqOpen, setFaqOpen] = useState(!!reply.miss)
   const faq = popularQuestions.filter((q) => !asked.includes(q))

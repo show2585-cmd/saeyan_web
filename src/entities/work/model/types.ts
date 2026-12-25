@@ -34,6 +34,8 @@ export interface Work {
   /** 연출 예시 주제 (커미션 페이지 옵션 예시와 같은 구분) */
   category?: ExampleCategory
   images: WorkImage[]
+  /** 있으면 상세 창에서 이 예시들(id)을 옆으로 나란히 보여 줌 */
+  compare?: string[]
   description: string
   /** 개인작 아바타에 이미 들어간 옵션 (옵션 이름). 이 아바타로 견적 낼 때 맨 위에 체크된 채로 보여 줌 */
   includedOptions?: string[]
@@ -42,7 +44,7 @@ export interface Work {
 }
 
 /** 커미션 페이지 옵션 예시 순서 그대로 */
-export const exampleCategories = ['물리', '외형 · 연출', '특수 표정', '텍스쳐'] as const
+export const exampleCategories = ['물리', '외형 · 연출', '표정', '텍스쳐'] as const
 export type ExampleCategory = (typeof exampleCategories)[number]
 
 export const workKindLabel: Record<WorkKind, string> = {

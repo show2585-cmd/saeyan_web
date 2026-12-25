@@ -1,7 +1,7 @@
 import { MessageCircleQuestion, X } from 'lucide-react'
 import { useEffect, useId, useRef, useState } from 'react'
 
-import { works, type Work } from '@/entities/work'
+import { findExample, type Work } from '@/entities/work'
 import { AssistantChat } from '@/features/ask-assistant'
 import { WorkViewer } from '@/features/view-work'
 import { cn } from '@/shared/lib'
@@ -64,7 +64,7 @@ export function FloatingAssistant({ lift }: { lift: number }) {
         </div>
         <AssistantChat
           className="min-h-0 flex-1"
-          onShowExample={(id) => setExample(works.find((w) => w.id === id) ?? null)}
+          onShowExample={(id) => setExample(findExample(id) ?? null)}
           onNavigate={() => setOpen(false)}
         />
       </section>

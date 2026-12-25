@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 
-import { workKindLabel, type Work } from '@/entities/work'
+import { findExample, workKindLabel, type Work } from '@/entities/work'
 import { routePaths } from '@/shared/config'
 import { cn, useReducedMotion } from '@/shared/lib'
 import { AlphaVideo, Button, Dialog, DialogContent, DialogDescription, DialogTitle } from '@/shared/ui'
@@ -15,9 +15,38 @@ export function WorkViewer({ work, onClose }: WorkViewerProps) {
   return (
     <Dialog open={work !== null} onOpenChange={(open) => !open && onClose()}>
       <DialogContent className="max-h-[92svh] overflow-y-auto p-0 sm:max-w-4xl">
-        {work && <WorkViewerBody key={work.id} work={work} />}
+        {work && (work.compare ? <CompareBody work={work} /> : <WorkViewerBody key={work.id} work={work} />)}
       </DialogContent>
     </Dialog>
+  )
+}
+
+/** 색상 예시: 버튼으로 방식을 바꾸고, 그 아래는 원래 예시 창 그대로 */
+function CompareBody({ work }: { work: Work }) {
+  const items = work.compare!.map((id) => findExample(id)).filter((w) => w !== undefined)
+  const [picked, setPicked] = useState(0)
+  const current = items[picked]
+
+  return (
+    <div>
+      <div className="flex justify-center gap-2 px-4 pt-12 pb-2" role="group" aria-label="색상 방식 고르기">
+        {items.map((item, i) => (
+          <button
+            key={item.id}
+            type="button"
+            aria-pressed={i === picked}
+            onClick={() => setPicked(i)}
+            className={cn(
+              'focus-visible:ring-ring inline-flex h-9 items-center rounded-full border px-4 text-sm font-semibold outline-none focus-visible:ring-2',
+              i === picked ? 'border-point text-point bg-accent/60' : 'text-muted-foreground',
+            )}
+          >
+            <span className="pill-text">{item.title.replace(' 헤어', '')}</span>
+          </button>
+        ))}
+      </div>
+      <WorkViewerBody key={current.id} work={current} />
+    </div>
   )
 }
 

@@ -134,3 +134,16 @@ export const works: Work[] = [
     description: '머리끝으로 갈수록 색이 자연스럽게 바뀌어요.',
   },
 ]
+
+/** 옵션 목록의 '예시 보기'에서만 여는 모아 보기 (작업물 목록에는 안 나옴) */
+const colorCompare: Work = {
+  id: 'haircolor',
+  title: '투톤 · 브릿지 · 그라데이션',
+  kind: 'example',
+  cover: '/twotone-front.webp',
+  images: [],
+  compare: ['twotone', 'bridge', 'gradation'],
+  description: '',
+}
+
+export const findExample = (id: string) => (id === colorCompare.id ? colorCompare : works.find((w) => w.id === id))

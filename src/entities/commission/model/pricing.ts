@@ -103,8 +103,8 @@ const allOptionGroups: (OptionGroup & { hidden?: boolean })[] = [
         desc: '아바타 + 헤어 1 · 의상 1 포함 · Meligo 전용 (Warudo Pro는 문의해 주세요)',
         price: 45000,
       },
-      { name: 'PotaToon 헤어 추가 (1개)', price: 10000 },
-      { name: 'PotaToon 의상 추가 (1개)', price: 15000 },
+      { name: 'PotaToon 헤어 추가 (1개)', price: 5000 },
+      { name: 'PotaToon 의상 추가 (1개)', price: 10000 },
     ],
   },
   {
@@ -124,7 +124,7 @@ const allOptionGroups: (OptionGroup & { hidden?: boolean })[] = [
     ],
   },
   {
-    title: '특수 표정',
+    title: '표정',
     rows: [
       { name: '특수 표정 (1개)', desc: '하트 · 반짝 · 빙글 · >< 등 토글 추가', price: 5000 },
       { name: '특수 표정 제작 (1개)', desc: '베이스 아바타에 없는 표정 제작', price: 15000 },
@@ -222,7 +222,7 @@ export function exampleWorkId(name: string): string | null {
     뽀잉눈: 'eye-jiggle',
     '반응형 눈웃음': 'eye-smile',
     '동물 귀 페이셜 연동': 'ear-pendulum',
-    '투톤 · 브릿지 · 그라데이션 (색상 1개)': 'twotone',
+    '투톤 · 브릿지 · 그라데이션 (색상 1개)': 'haircolor',
     'PotaToon 변환': 'potatoon',
     AFK: 'afk',
     '이모션 팝': 'emotion-pop',

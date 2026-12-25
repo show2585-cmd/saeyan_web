@@ -82,7 +82,7 @@ const groupTerms: Record<string, GlossaryTerm> = {
   '뚜따 (헤어 · 의상 등)': '뚜따',
   MagicaCloth2: 'MagicaCloth2',
   PotaToon: 'PotaToon',
-  '특수 표정': '특수 표정',
+  표정: '특수 표정',
   'VRC 추가': 'PhysBone',
 }
 
