@@ -17,6 +17,7 @@ const theme = {
   '--ev-accent': 'var(--lav)',
   '--ev-tag-bg': 'color-mix(in srgb, var(--lav) 55%, var(--card))',
   '--ev-tag-ink': 'var(--foreground)',
+  '--ev-en': 'var(--point)',
 } as CSSProperties
 
 /** 커미션 페이지의 event-banner.js를 그대로 씀. 그 파일이 없으면 아무것도 안 보임 */
