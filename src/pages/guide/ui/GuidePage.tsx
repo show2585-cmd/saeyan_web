@@ -4,6 +4,7 @@ import { routePaths } from '@/shared/config'
 import { cn } from '@/shared/lib'
 import { Button, PageTitle } from '@/shared/ui'
 
+import { EventBanner } from './EventBanner'
 import { GuideSection } from './GuideSection'
 import { PolicySection } from './PolicySection'
 import { PriceSection } from './PriceSection'
@@ -24,6 +25,7 @@ export function GuidePage() {
   return (
     <>
       <PageTitle name="안내" />
+      <EventBanner />
       <div className="mx-auto max-w-6xl px-5 pt-12 pb-10 md:pt-16 md:pb-14">
         <h1 className="text-4xl font-bold tracking-[-0.03em] sm:text-5xl">커미션 안내</h1>
         <p className="text-muted-foreground mt-4 max-w-xl leading-relaxed">

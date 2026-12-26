@@ -110,7 +110,7 @@ export function PriceSection() {
                     <span className="font-heading text-xl font-semibold tabular-nums">{won(p.price)}</span>
                   </div>
                   <div className="mt-3">
-                    <Ticks items={[f.physics, f.shadow, f.file]} />
+                    <Ticks items={[f.physics, f.shadow, ...(f.extra ? [f.extra] : []), f.file]} />
                   </div>
                 </li>
               )

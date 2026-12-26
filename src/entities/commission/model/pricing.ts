@@ -38,8 +38,8 @@ export const singleTypes = [
 /** 데뷔세트 구성 (원본 사이트 SETS.debut의 items · note · 프로그램별 물리 · 그림자 · 제공 파일) */
 export const setIncludes = ['블렌더 성형', 'ARKit 52 페이셜', '전용 헤어 · 의상 각 1', '뽀잉눈', '특수 표정 3종 (하트 · 반짝 · 빙글)'] as const
 export const setNotes = ['가슴 물리는 별도 옵션이에요.', 'BOOTH 상품 구매 비용은 포함되지 않아요.'] as const
-export const programFeatures: Record<PlatformPrice['name'], { physics: string; shadow: string; file: string }> = {
-  VSF: { physics: '상반신 물리', shadow: '실시간 그림자', file: 'VSF(VSeeFace) 파일 제공' },
+export const programFeatures: Record<PlatformPrice['name'], { physics: string; shadow: string; file: string; extra?: string }> = {
+  VSF: { physics: '상반신 물리', shadow: '실시간 그림자', extra: 'Shoost 세팅', file: 'VSF(VSeeFace) 파일 제공' },
   Meligo: { physics: '전신 물리', shadow: '페이크 쉐도우', file: 'Meligo 파일 제공' },
   Warudo: { physics: '전신 물리', shadow: '페이크 쉐도우', file: 'Warudo 기본 씬 파일 제공' },
 }
@@ -129,7 +129,6 @@ const allOptionGroups: (OptionGroup & { hidden?: boolean })[] = [
       { name: '특수 표정 (1개)', desc: '하트 · 반짝 · 빙글 · >< 등 토글 추가', price: 5000 },
       { name: '특수 표정 제작 (1개)', desc: '베이스 아바타에 없는 표정 제작', price: 15000 },
       { name: '추가 표정 (1개)', desc: '아와와 · 세모입 등 토글 추가', price: 10000 },
-      { name: '표정 연동 (1개)', desc: '조건 맞춰 자동 반응', price: 5000 },
     ],
   },
   {
@@ -220,9 +219,12 @@ export function exampleWorkId(name: string): string | null {
   const map: Record<string, string> = {
     'MagicaCloth2 첫 세팅': 'magica',
     뽀잉눈: 'eye-jiggle',
+    '헤어 스텐실 (헤어 1개)': 'hair-stencil',
+    '실시간 그림자 / 페이크 쉐도우': 'shadow',
     '반응형 눈웃음': 'eye-smile',
     '동물 귀 페이셜 연동': 'ear-pendulum',
     '투톤 · 브릿지 · 그라데이션 (색상 1개)': 'haircolor',
+    '특수 표정 (1개)': 'special-expression',
     'PotaToon 변환': 'potatoon',
     AFK: 'afk',
     '이모션 팝': 'emotion-pop',

@@ -27,10 +27,14 @@ export interface Work {
   transparent?: boolean
   /** 영상 배경이 투명: .mp4(사파리용 색+투명도)와 같은 이름의 .webm */
   alpha?: boolean
-  /** 메인에 돌아가며 나올 투명 영상(.mp4, 5.5초). 같은 이름의 .webm · .webp가 함께 있어야 함 */
-  hero?: string
-  /** hero 영상 속 캐릭터가 치우친 만큼 옮김(%) */
+  /** 메인에 돌아가며 나올 투명 사진. 첫 장은 정면, 모두 같은 크기(1200x1028) */
+  heroStills?: string[]
+  /** 메인 사진 속 캐릭터가 치우친 만큼 옮김(%) */
   heroShift?: number
+  /** 작품끼리 머리 크기를 맞추는 배율(아래 가운데 기준) */
+  heroScale?: number
+  /** 작품끼리 눈높이를 맞추려고 아래로 내리는 정도(%) */
+  heroDrop?: number
   /** 연출 예시 주제 (커미션 페이지 옵션 예시와 같은 구분) */
   category?: ExampleCategory
   images: WorkImage[]

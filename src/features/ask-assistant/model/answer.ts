@@ -175,7 +175,7 @@ function planEntries(): Entry[] {
     {
       title: '프로그램별 차이',
       keys: ['vsf', 'vseeface', 'meligo', '메리고', '멜리고', 'warudo', '와루도', '프로그램', '차이'],
-      text: `지원 프로그램별 차이예요.\n\n${bullet(Object.entries(programFeatures).map(([n, f]) => `${n}: ${f.physics}, ${f.shadow}, ${f.file}`))}\n\n데뷔세트 가격: ${priceLine('debut')}${PRICE_NOTE}`,
+      text: `지원 프로그램별 차이예요.\n\n${bullet(Object.entries(programFeatures).map(([n, f]) => `${n}: ${[f.physics, f.shadow, f.extra, f.file].filter(Boolean).join(', ')}`))}\n\n데뷔세트 가격: ${priceLine('debut')}${PRICE_NOTE}`,
       link: { to: routePaths.guide, label: '구성과 가격 보기' },
     },
     {

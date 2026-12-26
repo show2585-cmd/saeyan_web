@@ -2,14 +2,16 @@ import { useEffect, useRef, useState } from "react";
 
 import { works, workKindLabel } from "@/entities/work";
 import { cn, useReducedMotion } from "@/shared/lib";
-import { AlphaVideo } from "@/shared/ui";
 
-/** 메인에 돌아가며 나오는 작품: works.ts에 hero 영상이 있는 개인작 · 의뢰작 */
-const items = works.filter((w) => w.hero);
-/** 한 작품을 보여 주는 시간. hero 영상 길이(5.5초)와 같게 */
-const SHOW_MS = 5500;
+/** 메인에 돌아가며 나오는 사진: works.ts의 heroStills를 작품끼리 번갈아 */
+const stillWorks = works.filter((w) => w.heroStills?.length);
+const slides = Array.from({ length: Math.max(0, ...stillWorks.map((w) => w.heroStills!.length)) }).flatMap(
+  (_, n) => stillWorks.flatMap((w) => (w.heroStills![n] ? [{ work: w, src: w.heroStills![n] }] : [])),
+);
+/** 사진 한 장을 보여 주는 시간 */
+const SHOW_MS = 3500;
 
-/** 첫 화면에 크게 서는 메인 영상. 틀 없이 몸 아래를 구역 밑선에 붙임 */
+/** 첫 화면에 크게 서는 메인 사진. 틀 없이 몸 아래를 구역 밑선에 붙임 */
 export function HeroStage() {
   const [index, setIndex] = useState(0);
   const [visible, setVisible] = useState(true);
@@ -27,48 +29,39 @@ export function HeroStage() {
   }, []);
 
   useEffect(() => {
-    if (!visible || reduced || items.length < 2) return;
+    if (!visible || reduced || slides.length < 2) return;
     const timer = setInterval(
-      () => setIndex((i) => (i + 1) % items.length),
+      () => setIndex((i) => (i + 1) % slides.length),
       SHOW_MS,
     );
     return () => clearInterval(timer);
   }, [visible, reduced]);
 
-  const current = items[index];
+  const current = slides[index];
   if (!current) return null;
 
   return (
     <figure ref={ref} className="m-0 aspect-[10/11] w-full self-end md:h-full md:w-auto lg:h-[122%]">
-      <div className="relative size-full">
-        {items.map((w, i) => {
-          const poster = w.hero!.replace(/\.mp4$/, ".webp");
-          const on = i === index;
-          return (
-            <div
-              key={w.id}
-              className={cn(
-                "absolute inset-0 transition-opacity duration-300",
-                on ? "opacity-100 delay-150" : "opacity-0",
-              )}
-              style={w.heroShift ? { translate: `${w.heroShift}% 0` } : undefined}
-            >
-              {reduced ? (
-                <img src={poster} alt="" className="size-full object-contain object-bottom" />
-              ) : (
-                <AlphaVideo
-                  src={w.hero!}
-                  poster={poster}
-                  play={visible && on ? "auto" : "off"}
-                  className="size-full object-contain object-bottom"
-                />
-              )}
-            </div>
-          );
-        })}
+      {/* 아래로 내린 사진은 밑선에서 자르고, 위 · 옆은 자르지 않음 */}
+      <div className="relative size-full [clip-path:inset(-20%_-20%_0_-20%)]">
+        {slides.map(({ work, src }, i) => (
+          <img
+            key={src}
+            src={src}
+            alt=""
+            className={cn(
+              "absolute inset-0 size-full origin-bottom object-contain object-bottom transition-opacity duration-500",
+              i === index ? "opacity-100" : "opacity-0",
+            )}
+            style={{
+              translate: `${work.heroShift ?? 0}% ${work.heroDrop ?? 0}%`,
+              scale: work.heroScale,
+            }}
+          />
+        ))}
       </div>
       <figcaption className="sr-only">
-        {workKindLabel[current.kind]} {current.title} 페이셜 영상
+        {workKindLabel[current.work.kind]} {current.work.title}
       </figcaption>
     </figure>
   );
