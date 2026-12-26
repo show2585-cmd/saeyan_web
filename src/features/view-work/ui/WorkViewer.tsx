@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type SyntheticEvent } from 'react'
 import { Link } from 'react-router-dom'
 
 import { findExample, workKindLabel, type Work } from '@/entities/work'
@@ -50,6 +50,18 @@ function CompareBody({ work }: { work: Work }) {
   )
 }
 
+/** 사진·영상은 원본 픽셀보다 크게 늘리지 않음 (휴대폰은 화면이 촘촘해 제외) */
+function capToNative(e: SyntheticEvent) {
+  const el = e.target as HTMLElement
+  if (window.matchMedia('(max-width: 600px)').matches) return
+  const width = el instanceof HTMLImageElement ? el.naturalWidth : el instanceof HTMLVideoElement ? el.videoWidth : 0
+  // 사파리용 투명 영상은 숨긴 video 옆의 canvas가 화면에 보임
+  const shown = el.nextElementSibling instanceof HTMLCanvasElement ? el.nextElementSibling : el
+  if (!width || el.closest('button')) return
+  shown.style.maxWidth = `min(100%, ${Math.floor(width / (window.devicePixelRatio || 1))}px)`
+  shown.style.marginInline = 'auto'
+}
+
 function WorkViewerBody({ work }: { work: Work }) {
   const [index, setIndex] = useState(0)
   const reduced = useReducedMotion()
@@ -72,7 +84,7 @@ function WorkViewerBody({ work }: { work: Work }) {
 
   return (
     <div className="grid sm:grid-cols-[1.4fr_1fr]">
-      <figure className="m-0 flex min-w-0 flex-col justify-center">
+      <figure className="m-0 flex min-w-0 flex-col justify-center" onLoadCapture={capToNative} onLoadedMetadataCapture={capToNative}>
         {current.video && work.alpha ? (
           <AlphaVideo
             key={current.video}
