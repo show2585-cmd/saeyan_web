@@ -78,7 +78,7 @@ const allOptionGroups: (OptionGroup & { hidden?: boolean })[] = [
       },
       { name: '동물 귀 · 꼬리 · 액세서리 (1개)', price: 5000 },
       { name: '가슴 물리 (아바타당 1개)', desc: '맡기신 옷 전부에 적용', price: 5000 },
-      { name: '옷장 리모컨', desc: '옷 갈아입기, 단축키 지원', price: 15000 },
+      { name: '옷장 리모컨', desc: '옷장을 리모컨으로 갈아입기, 단축키 지원', price: 15000 },
     ],
   },
   {
