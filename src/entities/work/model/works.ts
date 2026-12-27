@@ -30,7 +30,7 @@ export const works: Work[] = [
     base: '밀티나',
     baseUrl: 'https://booth.pm/ko/items/6538026',
     cover: '/miltina-a-card.webp',
-    preview: '/miltina-a-facial.mp4',
+    preview: '/miltina-a-preview.mp4',
     heroStills: ['facial', '1', '3', '5'].map((n) => `/miltina-a-${n}.webp`),
     heroShift: -2.5,
     heroDrop: 7,
