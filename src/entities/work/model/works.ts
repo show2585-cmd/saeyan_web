@@ -146,8 +146,7 @@ export const works: Work[] = [
     coverFit: 'contain',
     transparent: true,
     images: [
-      { src: '/twotone-front.webp', caption: '앞' },
-      { src: '/twotone-back.webp', caption: '뒤' },
+      { src: '/twotone-front.webp' },
     ],
     description: '머리카락 안쪽과 바깥쪽을 서로 다른 색으로 나눠요.',
   },
@@ -160,8 +159,7 @@ export const works: Work[] = [
     coverFit: 'contain',
     transparent: true,
     images: [
-      { src: '/bridge-front.webp', caption: '앞' },
-      { src: '/bridge-back.webp', caption: '뒤' },
+      { src: '/bridge-front.webp' },
     ],
     description: '원하는 머리 다발에만 색을 넣어요.',
   },
@@ -174,8 +172,7 @@ export const works: Work[] = [
     coverFit: 'contain',
     transparent: true,
     images: [
-      { src: '/gradation-front.webp', caption: '앞' },
-      { src: '/gradation-back.webp', caption: '뒤' },
+      { src: '/gradation-front.webp' },
     ],
     description: '머리끝으로 갈수록 색이 자연스럽게 바뀌어요.',
   },
