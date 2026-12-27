@@ -3,6 +3,8 @@ export type WorkKind = 'personal' | 'commission' | 'example'
 export interface WorkImage {
   /** 이미지. 영상이 있으면 영상의 대표 이미지(poster) */
   src: string
+  /** 화면 일부를 자른 사진·영상의 원본 폭. PC에서 이보다 크게 늘리지 않음 */
+  maxWidth?: number
   /** 상세 창에서 재생할 영상 */
   video?: string
   caption?: string

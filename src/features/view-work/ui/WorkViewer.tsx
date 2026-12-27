@@ -58,7 +58,9 @@ function capToNative(e: SyntheticEvent) {
   // 사파리용 투명 영상은 숨긴 video 옆의 canvas가 화면에 보임
   const shown = el.nextElementSibling instanceof HTMLCanvasElement ? el.nextElementSibling : el
   if (!width || el.closest('button')) return
-  shown.style.maxWidth = `min(100%, ${Math.floor(width / (window.devicePixelRatio || 1))}px)`
+  // 화면 일부를 늘려 만든 파일은 늘리기 전 폭까지만
+  const limit = Number(el.closest('figure')?.dataset.maxWidth) || Infinity
+  shown.style.maxWidth = `min(100%, ${Math.min(limit, Math.floor(width / (window.devicePixelRatio || 1)))}px)`
   shown.style.marginInline = 'auto'
 }
 
@@ -84,7 +86,7 @@ function WorkViewerBody({ work }: { work: Work }) {
 
   return (
     <div className="grid sm:grid-cols-[1.4fr_1fr]">
-      <figure className="m-0 flex min-w-0 flex-col justify-center" onLoadCapture={capToNative} onLoadedMetadataCapture={capToNative}>
+      <figure data-max-width={current.maxWidth} className="m-0 flex min-w-0 flex-col justify-center" onLoadCapture={capToNative} onLoadedMetadataCapture={capToNative}>
         {current.video && work.alpha ? (
           <AlphaVideo
             key={current.video}

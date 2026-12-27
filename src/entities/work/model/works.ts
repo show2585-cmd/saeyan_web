@@ -100,7 +100,7 @@ export const works: Work[] = [
     alpha: true,
     transparent: true,
     preview: '/stencil-preview.mp4',
-    images: [{ src: '/stencil.webp', video: '/stencil.mp4' }],
+    images: [{ src: '/stencil.webp', video: '/stencil.mp4', maxWidth: 540 }],
     description: '눈썹과 눈이 앞머리 너머로 비쳐 보여요.',
   },
   {
@@ -112,7 +112,7 @@ export const works: Work[] = [
     alpha: true,
     transparent: true,
     preview: '/realtime-shadow-preview.mp4',
-    images: [{ src: '/realtime-shadow.webp', video: '/realtime-shadow.mp4' }],
+    images: [{ src: '/realtime-shadow.webp', video: '/realtime-shadow.mp4', maxWidth: 540 }],
     description: 'VSF에서 조명 색을 바꾸면 그림자 색도 함께 바뀌어요.',
   },
   {
@@ -123,7 +123,7 @@ export const works: Work[] = [
     cover: '/fake-shadow.webp',
     coverFit: 'contain',
     transparent: true,
-    images: [{ src: '/fake-shadow.webp' }],
+    images: [{ src: '/fake-shadow.webp', maxWidth: 567 }],
     description: '앞머리와 머리카락 아래에 그림자를 넣어 입체감을 살려요.',
   },
   {

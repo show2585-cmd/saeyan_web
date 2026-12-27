@@ -261,7 +261,7 @@ function OptionGroupItem({
         </button>
         <TermHint term={groupTerm(group.title)} />
         {blocked && group.title === 'MagicaCloth2' && (
-          <ExampleButton workId={exampleWorkId('MagicaCloth2 첫 세팅')} onShow={onShowExample} />
+          <ExampleButton workId={exampleWorkId('MagicaCloth2 의상 · 복잡 (1개)')} onShow={onShowExample} />
         )}
       </div>
       <p

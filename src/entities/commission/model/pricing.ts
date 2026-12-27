@@ -77,7 +77,7 @@ const allOptionGroups: (OptionGroup & { hidden?: boolean })[] = [
         price: 30000,
       },
       { name: '동물 귀 · 꼬리 · 액세서리 (1개)', price: 5000 },
-      { name: '가슴 물리 (아바타당 1개)', desc: '맡기신 옷 전부에 적용', price: 5000 },
+      { name: '가슴 물리 (아바타당 1개)', price: 5000 },
       { name: '옷장 리모컨', desc: '옷장을 리모컨으로 갈아입기, 단축키 지원', price: 15000 },
     ],
   },
@@ -92,7 +92,7 @@ const allOptionGroups: (OptionGroup & { hidden?: boolean })[] = [
       { name: 'MagicaCloth2 헤어 (1개)', price: 15000 },
       { name: 'MagicaCloth2 의상 · 간단 (1개)', desc: '상의, 짧은 치마 등', price: 15000 },
       { name: 'MagicaCloth2 의상 · 복잡 (1개)', desc: '긴 치마, 코트, 여러 겹 프릴 등', price: 25000 },
-      { name: 'MagicaCloth2 가슴 물리 (의상 1개)', price: 10000 },
+      { name: 'MagicaCloth2 가슴 물리 (아바타당 1개)', price: 10000 },
     ],
   },
   {
@@ -218,7 +218,7 @@ export function optionPrice(name: string): number {
 /** 옵션 이름 → 작업물(연출 예시) id. 그 id의 작업물이 works에 올라가야 '예시 보기'가 뜸 */
 export function exampleWorkId(name: string): string | null {
   const map: Record<string, string> = {
-    'MagicaCloth2 첫 세팅': 'magica',
+    'MagicaCloth2 의상 · 복잡 (1개)': 'magica',
     뽀잉눈: 'eye-jiggle',
     '헤어 스텐실 (헤어 1개)': 'hair-stencil',
     '실시간 그림자': 'realtime-shadow',

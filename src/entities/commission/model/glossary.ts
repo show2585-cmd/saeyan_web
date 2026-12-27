@@ -57,7 +57,7 @@ const optionTerms: Record<string, GlossaryTerm> = {
   '바디 교체': '바디 교체',
   '가슴 물리 (아바타당 1개)': '가슴 물리',
   'MagicaCloth2 첫 세팅': '콜라이더',
-  'MagicaCloth2 가슴 물리 (의상 1개)': '가슴 물리',
+  'MagicaCloth2 가슴 물리 (아바타당 1개)': '가슴 물리',
   '헤어 스텐실 (헤어 1개)': '헤어 스텐실',
   뽀잉눈: '뽀잉눈',
   '반응형 눈웃음': '반응형 눈웃음',
