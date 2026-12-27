@@ -32,7 +32,7 @@ export const sets = {
 export const singleTypes = [
   { label: '성형만', work: '성형만 (FBX 전달)', desc: '블렌더 성형 · FBX 파일로 전달', price: 50000 },
   { label: '페이셜만', work: '페이셜만 (FBX 전달)', desc: 'ARKit 52 페이셜 · FBX 파일로 전달', price: 160000 },
-  { label: '바디 교체', work: '바디 교체', desc: '바디로 사용할 아바타는 새얀이 보유하지 않은 경우 BOOTH 선물하기로 보내 주세요', price: 20000 },
+  { label: '바디 교체', work: '바디 교체', desc: '피부 텍스처 맞춤 포함\n바디로 사용할 아바타는 새얀이 보유하지 않은 경우 BOOTH 선물하기로 보내 주세요', price: 30000 },
 ] as const
 
 /** 데뷔세트 구성 (원본 사이트 SETS.debut의 items · note · 프로그램별 물리 · 그림자 · 제공 파일) */
@@ -73,8 +73,8 @@ const allOptionGroups: (OptionGroup & { hidden?: boolean })[] = [
       { name: '비전용 의상 (1개)', desc: '체형에 맞춰 수정 · 복잡한 의상은 상담 후 조정', price: 30000 },
       {
         name: '바디 교체',
-        desc: '바디로 사용할 아바타는 새얀이 보유하지 않은 경우 BOOTH 선물하기로 보내 주세요',
-        price: 20000,
+        desc: '피부 텍스처 맞춤 포함\n바디로 사용할 아바타는 새얀이 보유하지 않은 경우 BOOTH 선물하기로 보내 주세요',
+        price: 30000,
       },
       { name: '동물 귀 · 꼬리 · 액세서리 (1개)', price: 5000 },
       { name: '가슴 물리 (아바타당 1개)', desc: '맡기신 옷 전부에 적용', price: 5000 },
