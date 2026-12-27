@@ -104,8 +104,20 @@ export const works: Work[] = [
     description: '눈썹과 눈이 앞머리 너머로 비쳐 보여요.',
   },
   {
+    id: 'realtime-shadow',
+    title: '실시간 그림자 (VSF)',
+    kind: 'example',
+    category: '외형 · 연출',
+    cover: '/realtime-shadow-card.webp',
+    alpha: true,
+    transparent: true,
+    preview: '/realtime-shadow-preview.mp4',
+    images: [{ src: '/realtime-shadow.webp', video: '/realtime-shadow.mp4' }],
+    description: 'VSF에서 조명 색을 바꾸면 그림자 색도 함께 바뀌어요.',
+  },
+  {
     id: 'shadow',
-    title: '페이크 쉐도우',
+    title: '페이크 쉐도우 (Warudo · Meligo)',
     kind: 'example',
     category: '외형 · 연출',
     cover: '/fake-shadow.webp',
@@ -180,4 +192,4 @@ const colorCompare: Work = {
   description: '',
 }
 
-export const findExample = (id: string) => (id === colorCompare.id ? colorCompare : works.find((w) => w.id === id))
+export const findExample = (id: string) => [colorCompare, ...works].find((w) => w.id === id)

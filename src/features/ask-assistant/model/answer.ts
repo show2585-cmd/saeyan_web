@@ -30,7 +30,7 @@ import {
   workPeriods,
   type GlossaryTerm,
 } from '@/entities/commission'
-import { works } from '@/entities/work'
+import { findExample, works } from '@/entities/work'
 import { routePaths } from '@/shared/config'
 
 export interface Reply {
@@ -56,7 +56,7 @@ interface Entry extends Omit<Reply, 'related' | 'miss'> {
 const norm = (s: string) => s.toLowerCase().replace(/[^0-9a-z가-힣]/g, '')
 const bullet = (xs: readonly string[]) => xs.map((x) => `- ${x}`).join('\n')
 const PRICE_NOTE = '\n\n예상 금액이며 최종 금액은 상담 후 확정돼요.'
-const hasWork = (id: string | null) => (id && works.some((w) => w.id === id) ? id : undefined)
+const hasWork = (id: string | null) => (id && findExample(id) ? id : undefined)
 
 /** 용어마다 사람들이 흔히 쓸 만한 다른 말 */
 const synonyms: Partial<Record<GlossaryTerm, string[]>> = {
@@ -81,7 +81,8 @@ const synonyms: Partial<Record<GlossaryTerm, string[]>> = {
   뚜따: ['헤어적용', '의상적용', '옷입히', '옷갈아', '헤어바꾸', '의상바꾸'],
   '바디 교체': ['몸교체', '몸바꾸', '바디바꾸'],
   옷장: ['켜고끄', '토글', '옷장리모컨'],
-  '실시간 그림자 / 페이크 쉐도우': ['그림자', '쉐도우', '섀도우'],
+  '실시간 그림자': ['실시간', '그림자'],
+  '페이크 쉐도우': ['페이크', '쉐도우', '섀도우'],
   '유니티 패키지': ['유니티', 'unity'],
   '전용 · 비전용': ['비전용'],
   'BOOTH 선물하기': ['선물하기', '선물'],

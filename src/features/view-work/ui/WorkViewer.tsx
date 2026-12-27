@@ -21,7 +21,7 @@ export function WorkViewer({ work, onClose }: WorkViewerProps) {
   )
 }
 
-/** 색상 예시: 버튼으로 방식을 바꾸고, 그 아래는 원래 예시 창 그대로 */
+/** 모아 보기(색상 · 그림자): 버튼으로 방식을 바꾸고, 그 아래는 원래 예시 창 그대로 */
 function CompareBody({ work }: { work: Work }) {
   const items = work.compare!.map((id) => findExample(id)).filter((w) => w !== undefined)
   const [picked, setPicked] = useState(0)
@@ -29,7 +29,7 @@ function CompareBody({ work }: { work: Work }) {
 
   return (
     <div>
-      <div className="flex justify-center gap-2 px-4 pt-12 pb-2" role="group" aria-label="색상 방식 고르기">
+      <div className="flex justify-center gap-2 px-4 pt-12 pb-2" role="group" aria-label="예시 고르기">
         {items.map((item, i) => (
           <button
             key={item.id}
