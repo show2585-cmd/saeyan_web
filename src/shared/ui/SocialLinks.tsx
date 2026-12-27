@@ -17,6 +17,13 @@ export const DiscordIcon = (
   </svg>
 )
 
+/** 아트머그: 손잡이 달린 머그 */
+const ArtmugIcon = (
+  <svg viewBox="0 0 24 24" aria-hidden className="size-[19px]" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
+    <path d="M4.5 5.5h11v10a3.5 3.5 0 0 1-3.5 3.5H8a3.5 3.5 0 0 1-3.5-3.5v-10ZM15.5 8.5h1.2a3 3 0 0 1 0 6h-1.2" />
+  </svg>
+)
+
 /** 크레페: 몽글몽글한 구름 몸에 눈 두 개 (눈은 동그라미를 채운 6 두 개, 구멍으로 뚫음) */
 function CrepeIcon() {
   // 한 페이지에 채널 목록이 두 번 나오므로 마스크 id가 겹치지 않게
@@ -75,6 +82,7 @@ interface Channel {
 const channels: Channel[] = [
   { key: 'x', label: 'X', url: site.links.x, icon: XIcon, whenEmpty: 'hide' },
   { key: 'discord', label: '디스코드', url: site.links.discord, icon: DiscordIcon, whenEmpty: 'hide' },
+  { key: 'artmug', label: '아트머그', url: site.links.artmug, icon: ArtmugIcon, whenEmpty: 'hide' },
   { key: 'postype', label: '포스타입', url: site.links.postype, icon: PostypeIcon, whenEmpty: 'hide' },
   { key: 'connex', label: '커넥스페이스', url: site.links.connex, icon: ConnexIcon, whenEmpty: 'hide' },
   { key: 'crepe', label: '크레페', url: site.links.crepe, icon: <CrepeIcon />, whenEmpty: 'hide' },

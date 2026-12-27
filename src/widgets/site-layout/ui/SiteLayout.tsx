@@ -98,7 +98,7 @@ export function SiteLayout() {
       <FloatingAssistant lift={lift} />
 
       <footer className="border-t">
-        <div className="text-muted-foreground mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-8 text-sm">
+        <div className="text-muted-foreground mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 py-8 pr-24 pl-5 text-sm min-[1320px]:pr-5">
           <p>
             © {new Date().getFullYear()} {site.nameEn}
           </p>
