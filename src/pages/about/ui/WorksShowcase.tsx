@@ -7,7 +7,8 @@ import { routePaths } from '@/shared/config'
 
 /** 개인작은 크게, 움직이는 옵션 예시(영상 있는 것)는 작게 4개 */
 const personal = works.filter((w) => w.kind === 'personal').slice(0, 2)
-const examples = works.filter((w) => w.kind === 'example' && w.preview).slice(0, 4)
+// 눈 클로즈업과 전신이 번갈아 나오게 고른 순서
+const examples = ['eye-jiggle', 'magica', 'eye-smile', 'ear-pendulum'].flatMap((id) => works.filter((w) => w.id === id))
 
 /** 메인 작업물 미리보기: 넓은 화면은 개인작 2개(큰 칸) + 옵션 예시 2×2 */
 export function WorksShowcase() {
