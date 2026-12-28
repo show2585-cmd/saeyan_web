@@ -430,7 +430,7 @@ export function InquiryComposer({ onShowExample }: InquiryComposerProps) {
           <>
             <Field label="환불 규정">
               <p className="text-muted-foreground text-sm leading-relaxed">
-                작업 시작 후에는 부분 환불만 가능하며, 페이셜 작업 시작 후부터는 환불이 불가해요. (자세한 비율은 환불 정책 참고)
+                작업 시작 후에는 부분 환불만 가능하며, 페이셜 컨펌 후부터는 환불이 불가해요. (자세한 비율은 환불 정책 참고)
               </p>
               <ChipGroup label="환불 규정">
                 {(["읽었고 동의함", "미동의"] as const).map((v, i) => (

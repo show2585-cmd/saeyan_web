@@ -263,7 +263,7 @@ export function inquiryText(f: InquiryForm, counts: Counts): string {
     L(`상품 링크:${linksBlock(f.links)}`),
     ...(personal ? [] : [L(`원하시는 느낌:${block(f.look)}`)]),
     L(`기타 문의:${block(f.etc)}`),
-    L(`환불 규정: 작업 시작 후에는 부분 환불만 가능하며, 페이셜 작업 시작 후부터는 환불 불가${personal ? ' (개인작은 최종 파일 전달 후 불가)' : ''} → ${f.refund || '미선택'}`),
+    L(`환불 규정: 작업 시작 후에는 부분 환불만 가능하며, 페이셜 컨펌 후부터는 환불 불가${personal ? ' (개인작은 최종 파일 전달 후 불가)' : ''} → ${f.refund || '미선택'}`),
     L(`예상 금액: ${won(r.total)} (디스코드 문의 기준, 최종 금액은 상담 후 확정)`),
     ...(personal ? [] : ['(참고 이미지는 문의 창에 직접 첨부해 주세요)']),
   ].join('\n')
