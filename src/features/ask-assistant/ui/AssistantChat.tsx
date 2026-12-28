@@ -3,7 +3,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 
 import { findExample } from '@/entities/work'
-import { cn } from '@/shared/lib'
+import { cn, track } from '@/shared/lib'
 
 import { answer, popularQuestions, type Reply } from '../model/answer'
 
@@ -41,7 +41,10 @@ export function AssistantChat({ onShowExample, onNavigate, className }: Assistan
   const ask = (question: string) => {
     const q = question.trim().slice(0, MAX_CHARS)
     if (!q) return
-    setTurns((ts) => [...ts, { role: 'user', text: q }, { role: 'assistant', ...answer(q) }])
+    const reply = answer(q)
+    // 질문 글은 보내지 않고 답을 찾았는지만
+    track('assistant_ask', { found: reply.miss ? 'no' : 'yes' })
+    setTurns((ts) => [...ts, { role: 'user', text: q }, { role: 'assistant', ...reply }])
     setInput('')
   }
 

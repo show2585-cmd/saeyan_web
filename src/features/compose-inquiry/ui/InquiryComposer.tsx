@@ -17,7 +17,7 @@ import {
   type GlossaryTerm,
 } from "@/entities/commission";
 import { works } from "@/entities/work";
-import { cn, copyText, useCountUp } from "@/shared/lib";
+import { cn, copyText, track, useCountUp } from "@/shared/lib";
 import {
   Button,
   Dialog,
@@ -31,6 +31,7 @@ import {
 } from "@/shared/ui";
 
 import {
+  currentProgram,
   inquiryText,
   kinds,
   missingFields,
@@ -105,11 +106,25 @@ export function InquiryComposer({ onShowExample }: InquiryComposerProps) {
     setPendingFocus(null);
   }, [pendingFocus]);
 
+  /** 통계용 문의 정보. 직접 쓴 글(활동명 · 링크 · 느낌 등)은 넣지 않음 */
+  const inquiryParams = () => ({
+    inquiry_kind: form.kind,
+    program: currentProgram(form) || undefined,
+    work_title: (form.kind === "personal" && form.work) || undefined,
+    estimate: result.total,
+  });
+
   const go = (n: number, focusTarget?: string) => {
     n = Math.max(0, Math.min(last, n));
     if (n !== step) {
       setDir(n > step ? "fwd" : "back");
       setStep(n);
+      if (n > step)
+        track("inquiry_step", {
+          step: n + 1,
+          step_name: steps[n],
+          ...inquiryParams(),
+        });
     }
     setPendingFocus(
       focusTarget
@@ -147,6 +162,7 @@ export function InquiryComposer({ onShowExample }: InquiryComposerProps) {
 
   const onCopy = async () => {
     const ok = await copyText(message);
+    track("inquiry_copy", { copied: ok ? "yes" : "no", ...inquiryParams() });
     setCopyResult({ ok, text: message });
   };
 

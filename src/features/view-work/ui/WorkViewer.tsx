@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 
 import { findExample, workKindLabel, type Work } from '@/entities/work'
 import { routePaths } from '@/shared/config'
-import { cn, useReducedMotion } from '@/shared/lib'
+import { cn, track, useReducedMotion } from '@/shared/lib'
 import { AlphaVideo, Button, Dialog, DialogContent, DialogDescription, DialogTitle } from '@/shared/ui'
 
 interface WorkViewerProps {
@@ -70,6 +70,10 @@ function WorkViewerBody({ work }: { work: Work }) {
   const current = work.images[index] ?? work.images[0]
   const label = current.caption ?? work.title
   const count = work.images.length
+
+  useEffect(() => {
+    track('view_work', { work_id: work.id, work_title: work.title, work_kind: work.kind })
+  }, [work.id, work.title, work.kind])
 
   // 좌우 방향키로 앞뒤 사진. 영상에 초점이 있어도 넘어가게 먼저 받는다
   useEffect(() => {

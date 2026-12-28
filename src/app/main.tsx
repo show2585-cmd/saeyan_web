@@ -2,8 +2,11 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 
 import { OWNED_BASE } from '@/shared/config/owned'
+import { startAnalytics } from '@/shared/lib/analytics'
 
 import './styles/index.css'
+
+startAnalytics()
 
 // 사진·영상 복사 막기: 사진·영상 위에서 우클릭 메뉴(이미지 저장·복사)와 끌어다 놓기 저장을 막음
 const isMedia = (t: EventTarget | null) => t instanceof Element && !!t.closest('img, video, canvas, picture')

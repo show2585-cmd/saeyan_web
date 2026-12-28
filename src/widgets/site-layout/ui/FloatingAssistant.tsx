@@ -4,7 +4,7 @@ import { useEffect, useId, useRef, useState } from 'react'
 import { findExample, type Work } from '@/entities/work'
 import { AssistantChat } from '@/features/ask-assistant'
 import { WorkViewer } from '@/features/view-work'
-import { cn } from '@/shared/lib'
+import { cn, track } from '@/shared/lib'
 
 /**
  * 모든 페이지 오른쪽 아래 떠 있는 사이트 안내 도우미.
@@ -76,7 +76,10 @@ export function FloatingAssistant({ lift }: { lift: number }) {
         title={open ? '도우미 닫기' : '궁금한 점 물어보기'}
         aria-expanded={open}
         aria-controls={panelId}
-        onClick={() => setOpen((o) => !o)}
+        onClick={() => {
+          if (!open) track('assistant_open')
+          setOpen(!open)
+        }}
         style={{ bottom: lift + 16 }}
         className={cn(
           'bg-primary text-primary-foreground fixed right-4 z-40 grid size-14 place-items-center rounded-full shadow-[0_8px_24px_-6px_rgb(44_55_96/0.45)]',
