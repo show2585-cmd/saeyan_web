@@ -13,18 +13,18 @@ export const sets = {
   debut: {
     label: '데뷔세트',
     list: [
-      { name: 'VSF', price: 220000 },
-      { name: 'Meligo', price: 240000 },
-      { name: 'Warudo', price: 260000 },
+      { name: 'VSF', price: 200000 },
+      { name: 'Meligo', price: 220000 },
+      { name: 'Warudo', price: 240000 },
     ] as PlatformPrice[],
   },
   personal: {
     label: '개인작',
     // 데뷔세트 가격 + 반응형 눈웃음 + 추가 표정 2종 (개인작에 이미 작업해 둠)
     list: [
-      { name: 'VSF', price: 270000 },
-      { name: 'Meligo', price: 290000 },
-      { name: 'Warudo', price: 310000 },
+      { name: 'VSF', price: 250000 },
+      { name: 'Meligo', price: 270000 },
+      { name: 'Warudo', price: 290000 },
     ] as PlatformPrice[],
   },
 } as const

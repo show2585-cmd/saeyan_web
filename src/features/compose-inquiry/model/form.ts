@@ -33,6 +33,8 @@ export interface InquiryForm {
   date: string
   review: '네' | '아니요'
   gift: string
+  /** 환불 규정 동의. 고르기 전에는 빈 값 */
+  refund: '' | '읽었고 동의함' | '미동의'
   links: string
   look: string
   etc: string
@@ -54,6 +56,7 @@ export const initialForm: InquiryForm = {
   date: '',
   review: '네',
   gift: '미정',
+  refund: '',
   links: '',
   look: '',
   etc: '',
@@ -138,6 +141,11 @@ export function optionState(
   if (gift && limit !== Infinity) {
     limit += gift
     included = `후기 선물 ${gift}개 포함`
+  }
+  // 오픈 이벤트: 데뷔세트 · 개인작은 전용 헤어 · 의상 뚜따 1개 무료 (이벤트가 끝나면 이 블록만 지움)
+  if (isSet(f.kind) && name === '전용 헤어 · 의상 (1개)') {
+    limit += 1
+    included = gift ? `오픈 이벤트 · 후기 선물 ${gift + 1}개 포함` : '오픈 이벤트 1개 포함'
   }
   let blocked = ''
   if (group.title === 'MagicaCloth2' && program === 'VSF') {
@@ -255,6 +263,7 @@ export function inquiryText(f: InquiryForm, counts: Counts): string {
     L(`상품 링크:${linksBlock(f.links)}`),
     ...(personal ? [] : [L(`원하시는 느낌:${block(f.look)}`)]),
     L(`기타 문의:${block(f.etc)}`),
+    L(`환불 규정: 작업 시작 후에는 부분 환불만 가능하며, 페이셜 작업 시작 후부터는 환불 불가${personal ? ' (개인작은 최종 파일 전달 후 불가)' : ''} → ${f.refund || '미선택'}`),
     L(`예상 금액: ${won(r.total)} (디스코드 문의 기준, 최종 금액은 상담 후 확정)`),
     ...(personal ? [] : ['(참고 이미지는 문의 창에 직접 첨부해 주세요)']),
   ].join('\n')
@@ -265,6 +274,7 @@ export const requiredFields = [
   { field: 'name', label: '영문 활동명', step: 0 },
   { field: 'links', label: '상품 링크', step: 3 },
   { field: 'look', label: '원하시는 느낌', step: 3 },
+  { field: 'refund', label: '환불 규정 동의', step: 4 },
 ] as const
 
 export function missingFields(f: InquiryForm, counts: Counts) {

@@ -10,6 +10,7 @@ import {
   toggleLinkLine,
 } from "@/entities/booth-item";
 import {
+  refundRules,
   reviewGifts,
   sets,
   TermHint,
@@ -428,6 +429,28 @@ export function InquiryComposer({ onShowExample }: InquiryComposerProps) {
         {stepSection(
           4,
           <>
+            <Field label="환불 규정">
+              <ul className="text-muted-foreground list-disc space-y-1 pl-5 text-sm leading-relaxed">
+                {refundRules.map((r) => (
+                  <li key={r.stage}>
+                    {r.stage}: {r.refund}
+                  </li>
+                ))}
+              </ul>
+              <ChipGroup label="환불 규정">
+                {(["읽었고 동의함", "미동의"] as const).map((v, i) => (
+                  <Chip
+                    key={v}
+                    id={i === 0 ? fid("refund") : undefined}
+                    name={fid("refund-choice")}
+                    checked={form.refund === v}
+                    onSelect={() => set("refund", v)}
+                  >
+                    {v}
+                  </Chip>
+                ))}
+              </ChipGroup>
+            </Field>
             <Field
               label="복사될 내용"
               hint="문의 메시지에 이대로 붙여 넣게 돼요"

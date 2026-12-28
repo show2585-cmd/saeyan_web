@@ -1,7 +1,7 @@
 import { glossary } from './glossary'
 
 /** 문의 페이지 Q&A. 사이트 안내 도우미(챗봇)도 이 내용을 그대로 근거로 씀 */
-export const faqs: { q: string; a: string; owned?: boolean }[] = [
+export const faqs: { q: string; a: string; owned?: boolean; markets?: boolean }[] = [
   {
     q: '페이셜이 영상과 똑같이 나오나요?',
     a: '표정은 사용하는 사람과 설정에 따라 조금 다르게 보일 수 있어요. 실제 모습은 개인작 영상을 참고해 주세요.',
@@ -20,4 +20,5 @@ export const faqs: { q: string; a: string; owned?: boolean }[] = [
     a: '웹캠 트래킹(MediaPipe 등)으로도 가능하지만 페이셜 인식 품질이 떨어질 수 있어요. 웹캠은 손 트래킹 용도로, 페이셜은 Face ID가 있는 아이폰 또는 아이패드로 사용하시는 것을 권장해요.',
   },
   { q: '뚜따가 뭔가요?', a: glossary.뚜따 },
+  { q: '다른 사이트에서도 신청할 수 있나요?', a: '네, 아래 사이트에서도 신청할 수 있어요.', markets: true },
 ]

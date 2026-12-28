@@ -1,4 +1,4 @@
-import { useId, type ReactNode } from 'react'
+import { type ReactNode } from 'react'
 
 import { site } from '@/shared/config'
 import { cn } from '@/shared/lib'
@@ -17,58 +17,6 @@ export const DiscordIcon = (
   </svg>
 )
 
-/** 아트머그: 손잡이 달린 머그 */
-const ArtmugIcon = (
-  <svg viewBox="0 0 24 24" aria-hidden className="size-[19px]" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
-    <path d="M4.5 5.5h11v10a3.5 3.5 0 0 1-3.5 3.5H8a3.5 3.5 0 0 1-3.5-3.5v-10ZM15.5 8.5h1.2a3 3 0 0 1 0 6h-1.2" />
-  </svg>
-)
-
-/** 크레페: 몽글몽글한 구름 몸에 눈 두 개 (눈은 동그라미를 채운 6 두 개, 구멍으로 뚫음) */
-function CrepeIcon() {
-  // 한 페이지에 채널 목록이 두 번 나오므로 마스크 id가 겹치지 않게
-  const id = useId()
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden className="size-[21px]">
-      <mask id={id}>
-        <rect width="24" height="24" fill="#fff" />
-        <g fill="#000">
-          <circle cx="10.6" cy="13.6" r="1.45" />
-          <path d="M9.3 13.6C9.2 11.3 10.4 10.3 11.7 10.0" fill="none" stroke="#000" strokeWidth={1.2} strokeLinecap="round" />
-          <circle cx="14.8" cy="13.6" r="1.45" />
-          <path d="M13.5 13.6C13.4 11.3 14.6 10.3 15.9 10.0" fill="none" stroke="#000" strokeWidth={1.2} strokeLinecap="round" />
-        </g>
-      </mask>
-      <g mask={'url(#' + id + ')'} fill="currentColor">
-        <circle cx="12" cy="12.4" r="7.2" />
-        <circle cx="17.45" cy="14.54" r="3.7" />
-        <circle cx="14.26" cy="17.57" r="3.7" />
-        <circle cx="9.74" cy="17.57" r="3.7" />
-        <circle cx="6.55" cy="14.54" r="3.7" />
-        <circle cx="6.55" cy="10.26" r="3.7" />
-        <circle cx="9.74" cy="7.23" r="3.7" />
-        <circle cx="14.26" cy="7.23" r="3.7" />
-        <circle cx="17.45" cy="10.26" r="3.7" />
-      </g>
-    </svg>
-  )
-}
-
-/** 포스타입: 두 줄 기둥의 T와 P */
-const PostypeIcon = (
-  <svg viewBox="0 0 24 24" aria-hidden className="size-[19px]" fill="none" stroke="currentColor" strokeWidth={1.7} strokeLinecap="square">
-    <path d="M4 5h8.5M7 5v14M9.6 5v14M12.5 5v14M12.5 5h3.5a4 4 0 0 1 0 8h-3.5" />
-  </svg>
-)
-
-/** 커넥스페이스: 왼쪽이 열린(뒤집은) 큰 C, 그 열린 자리에 겹쳐 놓인 거의 닫힌 작은 C */
-const ConnexIcon = (
-  <svg viewBox="0 0 24 24" aria-hidden className="size-[20px]" fill="none" stroke="currentColor" strokeLinecap="round">
-    <path d="M7.78 7.69A7 7 0 1 1 7.78 16.31" strokeWidth={2.4} />
-    <path d="M10.51 10.45A3.3 3.3 0 1 0 10.51 13.55" strokeWidth={2.2} />
-  </svg>
-)
-
 interface Channel {
   key: string
   label: string
@@ -82,10 +30,6 @@ interface Channel {
 const channels: Channel[] = [
   { key: 'x', label: 'X', url: site.links.x, icon: XIcon, whenEmpty: 'hide' },
   { key: 'discord', label: '디스코드', url: site.links.discord, icon: DiscordIcon, whenEmpty: 'hide' },
-  { key: 'artmug', label: '아트머그', url: site.links.artmug, icon: ArtmugIcon, whenEmpty: 'hide' },
-  { key: 'postype', label: '포스타입', url: site.links.postype, icon: PostypeIcon, whenEmpty: 'hide' },
-  { key: 'connex', label: '커넥스페이스', url: site.links.connex, icon: ConnexIcon, whenEmpty: 'hide' },
-  { key: 'crepe', label: '크레페', url: site.links.crepe, icon: <CrepeIcon />, whenEmpty: 'hide' },
 ]
 
 /** X · 디스코드 아이콘 링크. 이름은 마우스를 올리면 보이고, 화면 읽기에도 읽혀요 */

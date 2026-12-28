@@ -5,8 +5,16 @@ import { faqs } from '@/entities/commission'
 import { findExample, type Work } from '@/entities/work'
 import { InquiryComposer } from '@/features/compose-inquiry'
 import { WorkViewer } from '@/features/view-work'
-import { routePaths } from '@/shared/config'
+import { routePaths, site } from '@/shared/config'
 import { PageTitle } from '@/shared/ui'
+
+/** 다른 곳에서 신청하기. 주소가 null인 곳은 빠져요 */
+const markets = [
+  ['아트머그', site.links.artmug],
+  ['크레페', site.links.crepe],
+  ['포스타입', site.links.postype],
+  ['커넥스페이스', site.links.connex],
+].filter((m): m is [string, string] => !!m[1])
 
 export function ContactPage() {
   const [example, setExample] = useState<Work | null>(null)
@@ -49,6 +57,15 @@ export function ContactPage() {
                       보유 상품 보기
                     </Link>
                   </>
+                )}
+                {f.markets && (
+                  <span className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
+                    {markets.map(([name, url]) => (
+                      <a key={name} href={url} target="_blank" rel="noreferrer" className="text-foreground font-semibold underline underline-offset-[3px]">
+                        {name}
+                      </a>
+                    ))}
+                  </span>
                 )}
               </p>
             </details>
