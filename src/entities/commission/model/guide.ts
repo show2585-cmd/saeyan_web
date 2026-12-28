@@ -32,8 +32,7 @@ export const refundRules = [
   { stage: '성형 작업 중 (성형 확정 전)', refund: '60%' },
   { stage: '성형 확정 후 ~ 페이셜 시작 전', refund: '50%' },
   { stage: '페이셜 작업 중 (컨펌 전)', refund: '20%' },
-  { stage: '페이셜 컨펌 후', refund: '불가' },
-  { stage: '개인작 최종 파일 전달 후', refund: '불가' },
+  { stage: '페이셜 컨펌 및 최종 파일 전달 후', refund: '불가' },
 ]
 
 export const refundNotes = [
