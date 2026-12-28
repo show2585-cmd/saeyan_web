@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 
 import { routePaths, site } from "@/shared/config";
-import { Button, PageTitle } from "@/shared/ui";
+import { Button, PageTitle, Popover, PopoverContent, PopoverTrigger } from "@/shared/ui";
 
 import { HeroStage } from "./HeroStage";
 import { OwnedStrip } from "./OwnedStrip";
@@ -47,6 +47,13 @@ const crafts = [
     ],
   },
 ];
+
+/** 플랫폼으로 신청하기. 주소가 null인 곳은 빠져요 */
+const markets = [
+  ["아트머그", site.links.artmug],
+  ["크레페", site.links.crepe],
+  ["포스타입", site.links.postype],
+].filter((m): m is [string, string] => !!m[1]);
 
 export function AboutPage() {
   return (
@@ -207,13 +214,33 @@ export function AboutPage() {
                 견적을 복사해 디스코드 채팅으로 보내 주세요.
               </p>
             </div>
-            <Button size="lg" className="rounded-full px-6" asChild>
-              <Link to={routePaths.contact}>
-                <span className="pill-text">
-                  견적 내고 문의하기
-                </span>
-              </Link>
-            </Button>
+            <div className="flex flex-wrap gap-3">
+              <Button size="lg" className="rounded-full px-6" asChild>
+                <Link to={routePaths.contact}>
+                  <span className="pill-text">견적 내고 문의하기</span>
+                </Link>
+              </Button>
+              <Popover>
+                <PopoverTrigger asChild>
+                  <Button size="lg" variant="outline" className="rounded-full px-6">
+                    <span className="pill-text">플랫폼으로 신청</span>
+                  </Button>
+                </PopoverTrigger>
+                <PopoverContent align="end" className="w-44 gap-0">
+                  {markets.map(([name, url]) => (
+                    <a
+                      key={name}
+                      href={url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="hover:bg-muted focus-visible:ring-ring rounded-md px-3 py-2.5 font-medium outline-none focus-visible:ring-2"
+                    >
+                      {name}
+                    </a>
+                  ))}
+                </PopoverContent>
+              </Popover>
+            </div>
           </div>
         </div>
       </section>
