@@ -12,6 +12,21 @@
         document.documentElement.style.colorScheme = dark ? 'dark' : 'light'
       })()
     </script>
+    <!-- 내 접속 빼기: 브라우저마다 ?me=1로 한 번 열면 GA4 기록을 끔 (?me=0이면 다시 켬). GTM보다 먼저 실행돼야 함 -->
+    <script>
+      (function () {
+        var me = new URLSearchParams(location.search).get('me')
+        try {
+          if (me === '1') localStorage.setItem('no-stats', '1')
+          if (me === '0') localStorage.removeItem('no-stats')
+          if (localStorage.getItem('no-stats')) window['ga-disable-G-HG0EG14KMY'] = true
+          if (me === '1') alert('이 브라우저는 방문 기록에서 빠져요.')
+          if (me === '0') alert('이 브라우저도 다시 방문 기록에 들어가요.')
+        } catch (e) {
+          if (me !== null) alert('이 브라우저는 저장이 막혀 있어 설정하지 못했어요.')
+        }
+      })()
+    </script>
     <!-- Google Tag Manager (GA4는 GTM 컨테이너 안에서 실행) -->
     <script>
       (function (w, d, s, l, i) {
