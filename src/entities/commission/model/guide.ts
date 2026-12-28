@@ -38,6 +38,7 @@ export const refundRules = [
 export const refundNotes = [
   '성형만, 페이셜만 주문도 해당 작업을 시작한 시점부터 같은 기준이에요.',
   '연락을 요청드린 뒤 7일 이상 답이 없으면 거래를 취소하고, 진행한 만큼의 대금을 청구할 수 있어요.',
+  '개인작은 파일 전달 후 환불이 불가해요.',
 ]
 
 export const environment = [
