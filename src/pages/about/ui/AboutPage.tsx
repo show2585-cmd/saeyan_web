@@ -48,7 +48,7 @@ const crafts = [
   },
 ];
 
-/** 플랫폼으로 신청하기. 주소가 null인 곳은 빠져요 */
+/** 플랫폼으로 문의. 주소가 null인 곳은 빠져요 */
 const markets = [
   ["아트머그", site.links.artmug],
   ["크레페", site.links.crepe],
@@ -60,7 +60,7 @@ export function AboutPage() {
     <>
       <PageTitle />
       {/* 첫 화면 */}
-      <section className="mx-auto flex max-w-6xl flex-col gap-6 px-5 pt-10 md:h-[36rem] md:flex-row md:justify-between md:pt-6">
+      <section className="mx-auto flex max-w-6xl flex-col gap-6 overflow-x-clip px-5 pt-10 md:h-[36rem] md:flex-row md:justify-between md:pt-6">
         <div className="md:self-center md:pt-16">
           {/* 접수 상태: site.commission.open으로 켜고 끔 */}
           <p className="mb-5 flex items-center gap-2 text-[13px] font-bold">
@@ -217,13 +217,13 @@ export function AboutPage() {
             <div className="flex flex-wrap gap-3">
               <Button size="lg" className="rounded-full px-6" asChild>
                 <Link to={routePaths.contact}>
-                  <span className="pill-text">견적 내고 문의하기</span>
+                  <span className="pill-text">디스코드 견적 문의</span>
                 </Link>
               </Button>
               <Popover>
                 <PopoverTrigger asChild>
                   <Button size="lg" variant="outline" className="rounded-full px-6">
-                    <span className="pill-text">플랫폼으로 신청</span>
+                    <span className="pill-text">플랫폼으로 문의</span>
                   </Button>
                 </PopoverTrigger>
                 <PopoverContent align="end" className="w-44 gap-0">
