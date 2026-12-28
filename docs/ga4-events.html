@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>새얀 사이트 GA4 이벤트 수집 조건</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<style>
+  :root { --paper:#fafbfd; --card:#fff; --ink:#2c3760; --soft:#66708f; --line:#dfe4ef; --tint:#e7f5fa; color-scheme:light }
+  @media (prefers-color-scheme:dark) {
+    :root { --paper:#141a2e; --card:#1b2239; --ink:#c6cfdf; --soft:#949eb6; --line:#303a57; --tint:#22344a; color-scheme:dark }
+  }
+  * { box-sizing:border-box }
+  body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.7 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif; word-break:keep-all; overflow-wrap:break-word }
+  main { max-width:920px; margin:0 auto; padding:56px 20px 80px }
+  h1 { font-size:clamp(26px,5vw,34px); line-height:1.3; margin:0 0 12px }
+  h2 { font-size:21px; margin:52px 0 8px }
+  p { margin:0 0 14px; max-width:44em }
+  .soft { color:var(--soft) }
+  code { font:600 .9em/1.5 ui-monospace,Consolas,monospace; background:var(--tint); padding:2px 6px; border-radius:5px; overflow-wrap:anywhere }
+  table { width:100%; border-collapse:collapse; margin-top:16px; background:var(--card); border:1px solid var(--line) }
+  th,td { text-align:left; vertical-align:top; padding:13px 16px; border-bottom:1px solid var(--line) }
+  th { font-size:14px; color:var(--soft); font-weight:600 }
+  tbody tr:last-child td { border-bottom:0 }
+  .key { display:inline-block; margin-left:4px; font-size:12px; font-weight:700; border:1px solid currentColor; border-radius:99px; padding:0 8px; white-space:nowrap }
+  ol,ul { padding-left:1.4em; margin:12px 0 }
+  li { margin:7px 0; padding-left:4px }
+  .link { display:block; padding:12px 14px; margin:6px 0 14px; user-select:all }
+  @media (max-width:640px) {
+    main { padding-top:36px }
+    thead { display:none }
+    table,tbody,tr,td { display:block }
+    tr { padding:14px 16px; border-bottom:1px solid var(--line) }
+    tbody tr:last-child { border-bottom:0 }
+    td { padding:3px 0; border:0 }
+    td:last-child { color:var(--soft); font-size:15px }
+  }
+  @media print { body { background:#fff } tr { break-inside:avoid } }
+</style>
+</head>
+<body>
+<main>
+  <h1>GA4 이벤트 수집 조건</h1>
+  <p>heysaeyan.shop에서 어떤 행동을 할 때 어떤 이벤트가 기록되는지 정리했습니다. 모든 맞춤 이벤트에는 그 방문의 유입 경로(<code>visit_from</code>)가 함께 붙습니다.</p>
+  <p class="soft">2026년 12월 28일 기준</p>
+
+  <h2>방문: 어디서 들어왔는지</h2>
+  <p><code>visit_source</code>는 사이트를 열 때 탭마다 한 번 기록됩니다. 새로고침하거나 페이지를 옮길 때는 다시 기록하지 않습니다. 새 탭으로 열거나 같은 탭에 다른 경로로 다시 들어오면 또 기록합니다.</p>
+  <p>유입 경로는 위에서부터 먼저 맞는 것으로 정합니다.</p>
+  <ol>
+    <li>주소에 <code>utm_source</code>가 있으면 그 값 (<code>twitter</code>는 <code>x</code>로 통일)</li>
+    <li>주소에 X 광고 클릭 표시(<code>twclid</code>)가 있으면 <code>x</code></li>
+    <li>직전 사이트 주소. <code>t.co</code>나 <code>x.com</code>이면 <code>x</code>, 등록해 두지 않은 곳은 <code>google.com</code>처럼 주소 그대로</li>
+    <li>X 앱 안의 브라우저면 <code>x</code></li>
+    <li>모두 없으면 <code>direct</code></li>
+  </ol>
+
+  <h2>행동: 무엇을 했는지</h2>
+  <p>‘주요’ 표시는 GA4에서 주요 이벤트로 지정한 것입니다.</p>
+  <table>
+    <thead><tr><th>이벤트</th><th>기록되는 때</th><th>참고</th></tr></thead>
+    <tbody>
+      <tr><td><code>view_work</code></td><td>작업물이나 옵션 예시의 상세 창이 열릴 때</td><td>다시 열면 또 셉니다. 창 안에서 사진만 넘기면 세지 않습니다.</td></tr>
+      <tr><td><code>inquiry_step</code></td><td>문의 양식에서 앞 단계로 나아갈 때</td><td>1단계 화면과 ‘이전’은 세지 않습니다. 되돌아갔다 다시 가면 또 셉니다.</td></tr>
+      <tr><td><code>inquiry_copy</code> <span class="key">주요</span></td><td>‘작성한 양식 복사하기’를 누를 때</td><td>빈칸이 있거나 복사에 실패해도 셉니다. 성공 여부는 <code>copied</code>에 남습니다.</td></tr>
+      <tr><td><code>click_discord</code> <span class="key">주요</span></td><td>디스코드 링크를 누를 때</td><td>아이콘과 문의 버튼 모두 셉니다.</td></tr>
+      <tr><td><code>click_x</code></td><td>새얀 X 프로필 링크를 누를 때</td><td>사이트에서 X로 나가는 클릭입니다. X에서 들어온 방문은 <code>visit_source</code>로 봅니다.</td></tr>
+      <tr><td><code>click_platform</code></td><td>아트머그, 크레페, 포스타입, 커넥스페이스 링크를 누를 때</td><td>어느 곳인지는 <code>platform</code>에 남습니다.</td></tr>
+      <tr><td><code>click_booth</code></td><td>BOOTH 링크를 누를 때</td><td>누른 상품 주소가 남습니다.</td></tr>
+      <tr><td><code>assistant_open</code></td><td>도우미 창을 열 때</td><td>닫을 때는 세지 않습니다.</td></tr>
+      <tr><td><code>assistant_ask</code></td><td>도우미에게 질문할 때마다</td><td>추천 질문도 셉니다. 답을 찾았는지만 남습니다.</td></tr>
+    </tbody>
+  </table>
+  <p style="margin-top:16px"><code>page_view</code>, <code>scroll</code>, <code>click</code>, <code>form_start</code> 등은 GA4가 자동으로 모읍니다. 그래서 디스코드 링크를 한 번 누르면 <code>click</code>과 <code>click_discord</code>가 둘 다 기록됩니다.</p>
+
+  <h2>보고서에서 나눠 볼 수 있는 값</h2>
+  <p>GA4 맞춤 측정기준으로 등록한 항목입니다. 등록한 뒤에 쌓인 데이터부터 보고서에 나옵니다.</p>
+  <table>
+    <thead><tr><th>이름</th><th>매개변수</th><th>붙는 이벤트</th></tr></thead>
+    <tbody>
+      <tr><td>유입 경로</td><td><code>visit_from</code></td><td>모든 맞춤 이벤트</td></tr>
+      <tr><td>문의 단계</td><td><code>step_name</code></td><td><code>inquiry_step</code></td></tr>
+      <tr><td>문의 작업 종류</td><td><code>inquiry_kind</code></td><td><code>inquiry_step</code>, <code>inquiry_copy</code></td></tr>
+      <tr><td>작품 이름</td><td><code>work_title</code></td><td><code>view_work</code>, 개인작을 고른 문의 이벤트</td></tr>
+      <tr><td>신청 플랫폼</td><td><code>platform</code></td><td><code>click_platform</code></td></tr>
+    </tbody>
+  </table>
+
+  <h2>숫자를 볼 때 주의할 점</h2>
+  <ul>
+    <li><b>문의 수가 아닙니다.</b> <code>inquiry_copy</code>와 <code>click_discord</code>는 버튼을 누른 횟수입니다. 실제로 디스코드에 메시지를 보냈는지는 알 수 없습니다.</li>
+    <li><b>횟수와 사람 수는 다릅니다.</b> 한 사람이 여러 번 누르면 모두 셉니다. 사람 수는 ‘총 사용자’로 봅니다.</li>
+    <li><b>빠지는 기록이 있습니다.</b> 광고 차단을 쓰는 방문자는 안 잡힐 수 있고, 링크를 마우스 휠 클릭으로 열면 <code>click_discord</code> 같은 링크 이벤트가 안 잡힙니다.</li>
+    <li><b>본인 접속도 포함됩니다.</b> 직접 테스트한 것도 통계에 들어갑니다.</li>
+  </ul>
+
+  <h2>수집하지 않는 것</h2>
+  <p>활동명, 상품 링크 칸, 원하는 느낌, 기타 문의, 도우미 질문처럼 손님이 직접 쓴 글은 맞춤 이벤트로 보내지 않습니다.</p>
+
+  <h2>X에 올릴 링크</h2>
+  <p>X 앱이 유입 정보를 넘기지 않을 때도 있어서, 아래 주소를 쓰면 가장 정확하게 구분됩니다.</p>
+  <div>프로필용</div>
+  <code class="link">https://heysaeyan.shop/?utm_source=twitter&amp;utm_medium=social&amp;utm_campaign=profile</code>
+  <div>트윗용</div>
+  <code class="link">https://heysaeyan.shop/?utm_source=twitter&amp;utm_medium=social&amp;utm_campaign=tweet</code>
+</main>
+</body>
+</html>
