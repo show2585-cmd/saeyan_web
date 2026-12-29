@@ -10,7 +10,6 @@ import {
   toggleLinkLine,
 } from "@/entities/booth-item";
 import {
-  reviewGifts,
   sets,
   TermHint,
   won,
@@ -347,25 +346,6 @@ export function InquiryComposer({ onShowExample }: InquiryComposerProps) {
                 </Field>
               )}
             </div>
-            {showReview && form.review === "네" && (
-              <Field
-                label="후기 선물 선택"
-                hint="하나를 골라 주세요. 아직 정하지 않았다면 미정으로 두셔도 돼요."
-              >
-                <ChipGroup label="후기 선물">
-                  {reviewGifts.map((g) => (
-                    <Chip
-                      key={g}
-                      name={fid("gift")}
-                      checked={form.gift === g}
-                      onSelect={() => set("gift", g)}
-                    >
-                      {g.endsWith("뚜따") ? `${g} (상품 구매 비용 별도)` : g}
-                    </Chip>
-                  ))}
-                </ChipGroup>
-              </Field>
-            )}
           </>,
         )}
 
@@ -581,7 +561,7 @@ export function InquiryComposer({ onShowExample }: InquiryComposerProps) {
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
           <div className="flex flex-col sm:mr-auto">
             <span className="text-muted-foreground text-xs">
-              예상 금액 <span className="max-sm:hidden">· {totalHint()}</span>
+              예상 금액 <span className="max-sm:hidden">· {totalHint(result)}</span>
             </span>
             <strong
               className="font-heading text-2xl tabular-nums"
@@ -591,7 +571,7 @@ export function InquiryComposer({ onShowExample }: InquiryComposerProps) {
               {won(total)}
             </strong>
             <span className="text-muted-foreground text-xs sm:hidden">
-              {totalHint()}
+              {totalHint(result)}
             </span>
           </div>
           <div className="flex gap-2 sm:gap-3">

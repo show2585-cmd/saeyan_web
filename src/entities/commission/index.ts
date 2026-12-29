@@ -5,7 +5,6 @@ export {
   optionPrice,
   personalNotes,
   programFeatures,
-  reviewGifts,
   setIncludes,
   setInclusion,
   setNotes,

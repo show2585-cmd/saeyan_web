@@ -1,5 +1,4 @@
 import {
-  HAIR_COLOR_STYLES,
   optionGroups,
   optionPrice,
   setInclusion,
@@ -32,7 +31,6 @@ export interface InquiryForm {
   use: (typeof uses)[number]
   date: string
   review: '네' | '아니요'
-  gift: string
   /** 환불 규정 동의. 고르기 전에는 빈 값 */
   refund: '' | '읽었고 동의함' | '미동의'
   links: string
@@ -55,7 +53,6 @@ export const initialForm: InquiryForm = {
   use: '개인 방송',
   date: '',
   review: '네',
-  gift: '미정',
   refund: '',
   links: '',
   look: '',
@@ -87,33 +84,18 @@ export function currentProgram(f: InquiryForm): string {
   return ''
 }
 
-/** 후기 이벤트는 최종 결제 금액이 이 이상일 때만 (선물은 결제 금액을 바꾸지 않으므로 선물 없이 계산) */
+/** 이벤트 할인: 데뷔세트 · 개인작 오픈 할인, 후기 작성 약속 할인 */
+export const OPEN_DISCOUNT = 10000
+export const REVIEW_DISCOUNT = 10000
+/** 후기 이벤트는 오픈 할인을 뺀 금액이 이 이상일 때만 */
 export const REVIEW_MIN = 100000
-export const reviewEligible = (f: InquiryForm, counts: Counts) => build(f, counts, false).total >= REVIEW_MIN
-
-function giftAllowance(name: string, f: InquiryForm, counts: Counts): number {
-  if (f.review !== '네' || !reviewEligible(f, counts)) return 0
-  const g = f.gift
-  if (g === '특수 표정 1개' && name === '특수 표정 (1개)') return 1
-  if (g === '투톤 · 브릿지 · 그라데이션 1개' && HAIR_COLOR_STYLES.includes(name)) {
-    // 셋 중 먼저 담은 1개에만 선물 적용
-    const gi = optionGroups.findIndex((x) => x.title === '텍스쳐')
-    const first =
-      gi < 0
-        ? undefined
-        : HAIR_COLOR_STYLES.find((n) => {
-            const ri = optionGroups[gi].rows.findIndex((r) => r.name === n)
-            return ri >= 0 && (counts[countKey(gi, ri)] || 0) > 0
-          })
-    return !first || first === name ? 1 : 0
-  }
-  if (g === '상품에 없는 색상 변경 2개' && name === '상품에 없는 색상으로 변경 (1개)') return 2
-  if (g === '전용 헤어 또는 의상 1개 뚜따' && name === '전용 헤어 · 의상 (1개)') return 1
-  return 0
+export const reviewEligible = (f: InquiryForm, counts: Counts) => {
+  const r = build(f, counts)
+  return r.base + r.extra - r.open >= REVIEW_MIN
 }
 
 export interface OptionState {
-  /** 포함 배지 문구 (포함, 후기 선물 N개 포함 등) */
+  /** 포함 배지 문구 (포함, 선택 파일 포함 등) */
   included: string
   /** 기본 포함 수량. Infinity면 고를 필요 없음 */
   limit: number
@@ -128,7 +110,6 @@ export function optionState(
   name: string,
   f: InquiryForm,
   counts: Counts,
-  useGift = true,
 ): OptionState {
   let included = setInclusion(name, f.kind)
   let limit = included === '1개 포함' ? 1 : included ? Infinity : 0
@@ -136,16 +117,6 @@ export function optionState(
   if (isSet(f.kind) && group.title === '파일 추가' && name.split(' ')[0] === program) {
     included = '선택 파일 포함'
     limit = Infinity
-  }
-  const gift = useGift ? giftAllowance(name, f, counts) : 0
-  if (gift && limit !== Infinity) {
-    limit += gift
-    included = `후기 선물 ${gift}개 포함`
-  }
-  // 오픈 이벤트: 데뷔세트 · 개인작은 전용 헤어 · 의상 뚜따 1개 무료 (이벤트가 끝나면 이 블록만 지움)
-  if (isSet(f.kind) && name === '전용 헤어 · 의상 (1개)') {
-    limit += 1
-    included = gift ? `오픈 이벤트 · 후기 선물 ${gift + 1}개 포함` : '오픈 이벤트 1개 포함'
   }
   let blocked = ''
   if (group.title === 'MagicaCloth2' && program === 'VSF') {
@@ -184,7 +155,7 @@ export function sanitizeCounts(f: InquiryForm, counts: Counts): Counts {
   return next
 }
 
-export function build(f: InquiryForm, counts: Counts, useGift = true) {
+export function build(f: InquiryForm, counts: Counts) {
   let work: string
   let base: number
   if (f.kind === 'debut' || f.kind === 'personal') {
@@ -214,7 +185,7 @@ export function build(f: InquiryForm, counts: Counts, useGift = true) {
   }
   optionGroups.forEach((g, gi) =>
     g.rows.forEach((r, ri) => {
-      const s = optionState(g, r.name, f, counts, useGift)
+      const s = optionState(g, r.name, f, counts)
       const c = g.soon || s.limit === Infinity || s.blocked || s.hidden ? 0 : counts[countKey(gi, ri)] || 0
       if (c) {
         picked.push(`${r.name} ${c}개`)
@@ -222,10 +193,19 @@ export function build(f: InquiryForm, counts: Counts, useGift = true) {
       }
     }),
   )
-  return { work, base, extra, total: base + extra, picked }
+  const open = isSet(f.kind) ? OPEN_DISCOUNT : 0
+  const review = f.review === '네' && base + extra - open >= REVIEW_MIN ? REVIEW_DISCOUNT : 0
+  return { work, base, extra, open, review, total: base + extra - open - review, picked }
 }
 
-export const totalHint = () => '최종 금액은 상담 후 확정돼요'
+/** 금액에서 빠진 할인 이름 */
+const discounts = (r: { open: number; review: number }) =>
+  [r.open ? `오픈 할인 ${won(r.open)}` : '', r.review ? `후기 할인 ${won(r.review)}` : ''].filter(Boolean)
+
+export const totalHint = (r: { open: number; review: number }) => {
+  const d = discounts(r)
+  return `${d.length ? `${d.join(' · ')} 적용 · ` : ''}최종 금액은 상담 후 확정돼요`
+}
 
 /** 원하시는 느낌은 개인작(완성 작품)에서는 받지 않음 */
 export const showsLook = (kind: Kind) => kind !== 'personal'
@@ -259,12 +239,12 @@ export function inquiryText(f: InquiryForm, counts: Counts): string {
     L(`추가 옵션: ${r.picked.length ? r.picked.join(', ') : '없음'}`),
     L(`사용 용도: ${f.use}`),
     L(`희망 완료일 (작업 기간보다 여유 있게): ${f.date.trim()}`),
-    ...(reviewEligible(f, counts) ? [L(`후기 이벤트 참여: ${f.review}${f.review === '네' ? ' · 선물: ' + f.gift : ''}`)] : []),
+    ...(reviewEligible(f, counts) ? [L(`후기 이벤트 참여: ${f.review}`)] : []),
     L(`상품 링크:${linksBlock(f.links)}`),
     ...(personal ? [] : [L(`원하시는 느낌:${block(f.look)}`)]),
     L(`기타 문의:${block(f.etc)}`),
     L(`환불 규정: 작업 시작 후에는 부분 환불만 가능하며, 페이셜 컨펌 후부터는 환불 불가${personal ? ' (개인작은 최종 파일 전달 후 불가)' : ''} → ${f.refund || '미선택'}`),
-    L(`예상 금액: ${won(r.total)} (디스코드 문의 기준, 최종 금액은 상담 후 확정)`),
+    L(`예상 금액: ${won(r.total)} (디스코드 문의 기준, ${discounts(r).length ? `${discounts(r).join(', ')} 적용, ` : ''}최종 금액은 상담 후 확정)`),
     ...(personal ? [] : ['(참고 이미지는 문의 창에 직접 첨부해 주세요)']),
   ].join('\n')
 }

@@ -188,14 +188,6 @@ export const optionGroups: OptionGroup[] = allOptionGroups.filter((g) => !g.hidd
 
 export const HAIR_COLOR_STYLES = ['투톤 · 브릿지 · 그라데이션 (색상 1개)']
 
-export const reviewGifts = [
-  '미정',
-  '특수 표정 1개',
-  '투톤 · 브릿지 · 그라데이션 1개',
-  '상품에 없는 색상 변경 2개',
-  '전용 헤어 또는 의상 1개 뚜따',
-] as const
-
 /** 데뷔세트 · 개인작에 기본 포함된 옵션. 개인작 아바타에 이미 들어간 옵션은 작품마다 따로(works.ts includedOptions) */
 export function setInclusion(name: string, kind: string): string {
   if (kind !== 'debut' && kind !== 'personal') return ''

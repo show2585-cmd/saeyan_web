@@ -20,7 +20,6 @@ import {
   refundNotes,
   refundRules,
   requestTips,
-  reviewGifts,
   setIncludes,
   setNotes,
   sets,
@@ -108,13 +107,11 @@ function termEntries(): Entry[] {
       ),
     )
     const prices = rows.length ? `\n\n${bullet(rows.map((r) => `${r.name}: ${r.soon ? '준비중' : won(r.price)}`))}` : ''
-    const extra =
-      term === '후기 이벤트' ? `\n\n받을 수 있는 선물:\n${bullet(reviewGifts.filter((g) => g !== '미정'))}` : ''
     const example = rows.map((r) => hasWork(exampleWorkId(r.name))).find(Boolean)
     return {
       title: term,
       keys: [term, ...term.split(/\s*[/·]\s*/), ...(synonyms[term] ?? [])],
-      text: `${term}: ${glossary[term]}${prices}${extra}${prices ? PRICE_NOTE : ''}`,
+      text: `${term}: ${glossary[term]}${prices}${prices ? PRICE_NOTE : ''}`,
       example,
       link: rows.length ? { to: routePaths.guide, label: '구성과 가격 보기' } : undefined,
     }

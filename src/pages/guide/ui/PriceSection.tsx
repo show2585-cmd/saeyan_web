@@ -1,4 +1,4 @@
-import { Check, Wallet } from 'lucide-react'
+import { Wallet } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
 import {
@@ -57,19 +57,6 @@ function Plan({
   )
 }
 
-function Ticks({ items }: { items: readonly string[] }) {
-  return (
-    <ul className="flex flex-col gap-1.5">
-      {items.map((t) => (
-        <li key={t} className="flex items-start gap-2 text-[15px]">
-          <Check aria-hidden className="text-point mt-0.5 size-4 shrink-0" strokeWidth={2.25} />
-          {t}
-        </li>
-      ))}
-    </ul>
-  )
-}
-
 function Notes({ items }: { items: readonly string[] }) {
   return (
     <ul className="text-muted-foreground mt-5 flex list-disc flex-col gap-1 pl-5 text-sm leading-relaxed">
@@ -98,9 +85,7 @@ export function PriceSection() {
             </Button>
           }
         >
-          <p className="text-muted-foreground mb-3 text-sm font-semibold">모든 프로그램 공통</p>
-          <Ticks items={setIncludes} />
-          <ul className="mt-6 grid gap-3 md:grid-cols-3">
+          <ul className="grid gap-3 md:grid-cols-3">
             {sets.debut.list.map((p) => {
               const f = programFeatures[p.name]
               return (
@@ -110,7 +95,15 @@ export function PriceSection() {
                     <span className="font-heading text-xl font-semibold tabular-nums">{won(p.price)}</span>
                   </div>
                   <div className="mt-3">
-                    <Ticks items={[f.physics, f.shadow, ...(f.extra ? [f.extra] : []), f.file]} />
+                    <ul className="flex flex-col gap-1.5 text-[15px]">
+                      {setIncludes.map((t) => (
+                        <li key={t}>{t}</li>
+                      ))}
+                      {/* 프로그램마다 다른 것은 색을 다르게 (커미션 페이지와 같게) */}
+                      {[f.physics, f.shadow, ...(f.extra ? [f.extra] : []), f.file].map((t) => (
+                        <li key={t} className="text-[#1c73a8] dark:text-[#b7dae4]">{t}</li>
+                      ))}
+                    </ul>
                   </div>
                 </li>
               )
@@ -149,7 +142,7 @@ export function PriceSection() {
           <Plan
             id="plan-single"
             title="단독 작업"
-            lead="필요한 작업만 골라 주문 가능 · 성형 · 페이셜은 FBX 파일 전달"
+            lead="필요한 작업만 골라 주문할 수 있어요. 성형 · 페이셜은 FBX 파일로 드려요."
             action={
               <Button size="lg" className="rounded-full px-6" asChild>
                 <Link to={`${routePaths.contact}?kind=single`}><span className="pill-text">단독 작업으로 문의하기</span></Link>
