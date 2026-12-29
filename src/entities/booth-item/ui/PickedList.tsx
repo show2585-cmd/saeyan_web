@@ -22,7 +22,7 @@ export function PickedList({ ids, onRemove, onClear, className }: PickedListProp
           type="button"
           aria-expanded={open}
           onClick={() => setOpen((o) => !o)}
-          className="hover:bg-accent -ml-2 inline-flex items-center gap-1 rounded-lg px-2 py-1"
+          className="-ml-2 [-webkit-tap-highlight-color:transparent] inline-flex items-center gap-1 rounded-lg px-2 py-1"
         >
           <span>
             담은 상품 <b className="text-foreground">{picked.length}</b>개
@@ -37,7 +37,7 @@ export function PickedList({ ids, onRemove, onClear, className }: PickedListProp
           type="button"
           onClick={onClear}
           disabled={!picked.length}
-          className="hover:bg-accent hover:text-foreground rounded-lg px-2 py-1 text-[13px] font-bold disabled:pointer-events-none disabled:opacity-40"
+          className="[-webkit-tap-highlight-color:transparent] rounded-lg px-2 py-1 text-[13px] font-bold disabled:pointer-events-none disabled:opacity-40"
         >
           전부 빼기
         </button>
