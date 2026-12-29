@@ -222,3 +222,7 @@ export function exampleWorkId(name: string): string | null {
 }
 
 export const won = (n: number) => `${n.toLocaleString('ko-KR')}원`
+
+/** 오픈 할인 이벤트 (데뷔세트 · 개인작). 끝나면 0으로 두면 가격 표시와 견적에서 함께 빠져요 */
+export const OPEN_DISCOUNT = 10000
+export const REVIEW_DISCOUNT = 10000

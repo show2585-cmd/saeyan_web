@@ -2,7 +2,9 @@ import { Wallet } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
 import {
+  OPEN_DISCOUNT,
   optionGroups,
+  REVIEW_DISCOUNT,
   personalNotes,
   programFeatures,
   setIncludes,
@@ -57,6 +59,22 @@ function Plan({
   )
 }
 
+/** 가격: 원래 가격과 오픈 할인가, 아래 줄에 후기 약속 시 가격 */
+function SalePrice({ price }: { price: number }) {
+  const open = price - OPEN_DISCOUNT
+  return (
+    <span className="flex flex-col items-end tabular-nums">
+      <span className="flex items-baseline gap-2 whitespace-nowrap">
+        {OPEN_DISCOUNT > 0 && <s className="text-muted-foreground text-sm">{won(price)}</s>}
+        <span className="font-heading text-xl font-semibold">{won(open)}</span>
+      </span>
+      {REVIEW_DISCOUNT > 0 && (
+        <span className="text-muted-foreground text-xs whitespace-nowrap">후기 작성 약속 시 {won(open - REVIEW_DISCOUNT)}</span>
+      )}
+    </span>
+  )
+}
+
 function Notes({ items }: { items: readonly string[] }) {
   return (
     <ul className="text-muted-foreground mt-5 flex list-disc flex-col gap-1 pl-5 text-sm leading-relaxed">
@@ -92,7 +110,7 @@ export function PriceSection() {
                 <li key={p.name} className="rounded-2xl border p-5">
                   <div className="flex items-baseline justify-between gap-3">
                     <b className="text-lg">{p.name}</b>
-                    <span className="font-heading text-xl font-semibold tabular-nums">{won(p.price)}</span>
+                    <SalePrice price={p.price} />
                   </div>
                   <div className="mt-3">
                     <ul className="flex flex-col gap-1.5 text-[15px]">
@@ -131,7 +149,7 @@ export function PriceSection() {
                 {sets.personal.list.map((p) => (
                   <tr key={p.name}>
                     <th scope="row" className="py-3 font-medium">{p.name}</th>
-                    <td className="font-heading py-3 text-right text-lg font-semibold tabular-nums">{won(p.price)}</td>
+                    <td className="py-3"><SalePrice price={p.price} /></td>
                   </tr>
                 ))}
               </tbody>

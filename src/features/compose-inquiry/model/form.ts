@@ -1,3 +1,4 @@
+import { OPEN_DISCOUNT, REVIEW_DISCOUNT } from '@/entities/commission'
 import {
   optionGroups,
   optionPrice,
@@ -85,8 +86,6 @@ export function currentProgram(f: InquiryForm): string {
 }
 
 /** 이벤트 할인: 데뷔세트 · 개인작 오픈 할인, 후기 작성 약속 할인 */
-export const OPEN_DISCOUNT = 10000
-export const REVIEW_DISCOUNT = 10000
 /** 후기 이벤트는 오픈 할인을 뺀 금액이 이 이상일 때만 */
 export const REVIEW_MIN = 100000
 export const reviewEligible = (f: InquiryForm, counts: Counts) => {
