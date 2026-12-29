@@ -264,3 +264,8 @@ button:disabled { cursor: default; }
     background: var(--background);
     color: var(--foreground);
 }
+
+/* 휴대폰: 누를 때 칠해지는 브라우저 기본 하늘색 끔 */
+html {
+    -webkit-tap-highlight-color: transparent;
+}
