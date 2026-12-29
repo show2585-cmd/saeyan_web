@@ -15,6 +15,7 @@ const sections: { value: WorkKind; label: string; desc: string }[] = [
 const comingSoon = ([
   { id: 'afk', title: 'AFK', category: '외형 · 연출' },
   { id: 'emotion-pop', title: '이모션 팝', category: '외형 · 연출' },
+  { id: 'flow-tear', title: '입체 흐르는 눈물 (자체제작)', category: '표정' },
   { id: 'potatoon', title: 'PotaToon', category: '외형 · 연출' },
 ] as const satisfies readonly {
   id: string
