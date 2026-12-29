@@ -4,7 +4,6 @@ import { routePaths } from '@/shared/config'
 import { cn } from '@/shared/lib'
 import { Button, PageTitle } from '@/shared/ui'
 
-import { EventBanner } from './EventBanner'
 import { GuideSection } from './GuideSection'
 import { PolicySection } from './PolicySection'
 import { PriceSection } from './PriceSection'
@@ -25,7 +24,6 @@ export function GuidePage() {
   return (
     <>
       <PageTitle name="안내" />
-      <EventBanner />
       <div className="mx-auto max-w-6xl px-5 pt-12 pb-10 md:pt-16 md:pb-14">
         <h1 className="text-4xl font-bold tracking-[-0.03em] sm:text-5xl">커미션 안내</h1>
         <p className="text-muted-foreground mt-4 max-w-xl leading-relaxed">
@@ -50,7 +48,7 @@ export function GuidePage() {
       <GuideSection />
 
       <section className="mx-auto max-w-6xl px-5 pb-20">
-        <div className="bg-card flex flex-col items-start justify-between gap-5 rounded-3xl border p-8 sm:flex-row sm:items-center sm:p-10">
+        <div className="bg-accent flex flex-col items-start justify-between gap-5 rounded-3xl p-8 sm:flex-row sm:items-center sm:p-10">
           <div>
             <h2 className="text-2xl font-bold tracking-[-0.02em]">준비가 되셨다면</h2>
             <p className="text-muted-foreground mt-2">원하는 구성을 골라 예상 견적을 먼저 확인해 보세요.</p>

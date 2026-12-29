@@ -10,7 +10,7 @@ const recent = [...boothItems].sort((a, b) => b.released.localeCompare(a.release
 export function OwnedStrip() {
   if (!recent.length) return null
   return (
-    <section aria-labelledby="owned-strip-title" className="bg-card overflow-hidden border-y">
+    <section aria-labelledby="owned-strip-title" className="overflow-hidden">
       <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 pt-14 sm:flex-row sm:items-end sm:justify-between md:pt-16">
         <div>
           <h2 id="owned-strip-title" className="text-2xl font-bold sm:text-3xl">

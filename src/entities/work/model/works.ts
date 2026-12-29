@@ -11,6 +11,7 @@ export const works: Work[] = [
     baseUrl: 'https://booth.pm/ko/items/5058077',
     cover: '/manuka-a-card.webp',
     preview: '/manuka-a-preview.mp4',
+    previewClass: 'translate-x-[5.5%]', // 영상 속 인물이 왼쪽으로 치우쳐 있어 가운데로
     heroStills: ['facial', '1', '3', '2'].map((n) => `/manuka-a-${n}.webp`),
     heroScale: 0.89,
     alpha: true,

@@ -23,6 +23,8 @@ export interface Work {
   cover: string
   /** 목록 카드에서 자동 반복 재생할 짧은 영상 (cover가 첫 장면) */
   preview?: string
+  /** 반복 영상에만 주는 클래스 (영상 속 위치 보정) */
+  previewClass?: string
   /** 목록에서 표지 이미지 맞춤. 가로로 긴 이미지는 contain */
   coverFit?: 'cover' | 'contain' | 'bottom'
   /** 배경이 투명한 사진 (헤어 예시): 검은 바탕 대신 연한 하늘빛 바탕에 보여 줌 (커미션 페이지와 같게) */

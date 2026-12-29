@@ -5,6 +5,7 @@ import { routePaths, site } from '@/shared/config'
 import { cn } from '@/shared/lib'
 import { SocialLinks } from '@/shared/ui'
 
+import { EventStrip } from './EventStrip'
 import { FloatingAssistant } from './FloatingAssistant'
 import { MobileNav } from './MobileNav'
 import { ScrollToTop } from './ScrollToTop'
@@ -37,7 +38,9 @@ export function SiteLayout() {
       >
         본문으로 건너뛰기
       </a>
-      <header className="bg-background/85 sticky top-0 z-40 border-b backdrop-blur">
+      <EventStrip />
+      {/* 홈은 남색 머리(첫 화면과 이어짐), 나머지는 밝은 머리 */}
+      <header className={cn('sticky top-0 z-40 border-b', pathname === routePaths.about ? 'navy-top' : 'bg-background/85 backdrop-blur')}>
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5">
           {/* 로고는 오른쪽 클릭 · 끌기 · 선택으로 복사 · 저장하지 못하게 막음 */}
           <Link
@@ -75,7 +78,7 @@ export function SiteLayout() {
                             <span
                               aria-hidden
                               className="absolute inset-x-3 -bottom-[13px] h-[3px] rounded-full"
-                              style={{ background: 'var(--point)' }}
+                              style={{ background: pathname === routePaths.about ? '#a8ddeb' : '#8ed0e0' }}
                             />
                           )}
                         </>

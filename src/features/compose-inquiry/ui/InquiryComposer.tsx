@@ -555,7 +555,7 @@ export function InquiryComposer({ onShowExample }: InquiryComposerProps) {
       {/* 예상 금액 + 이전/다음 */}
       <div
         data-bottom-bar
-        className="bg-background/90 sticky bottom-0 z-10 -mx-5 border-t px-5 py-3 backdrop-blur sm:mx-0 sm:rounded-2xl sm:border"
+        className="bg-accent sticky bottom-0 z-10 -mx-5 border-t px-5 py-3 backdrop-blur sm:mx-0 sm:rounded-2xl sm:border"
       >
         {/* 휴대폰: 금액 줄 아래 버튼 줄을 항상 따로 (단계마다 같은 자리) · PC: 한 줄 */}
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center">

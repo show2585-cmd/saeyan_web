@@ -248,3 +248,19 @@ img, video, canvas { -webkit-user-drag: none; user-select: none; -webkit-user-se
 /* 누를 수 있는 것은 손가락 커서 (Tailwind 기본은 화살표) */
 button:not(:disabled),[role="button"],[role="tab"],[role="option"],summary,select,label:has(input[type="checkbox"],input[type="radio"]),input[type="checkbox"],input[type="radio"],input[type="submit"],input[type="button"],input[type="range"]{cursor:pointer}
 button:disabled { cursor: default; }
+
+/* 홈 머리와 첫 화면의 남색 면: 안에서 쓰는 색 이름만 바꿔 끼움 */
+.navy-top {
+    --background: #222b52;
+    --foreground: #ffffff;
+    --muted-foreground: #b9c1da;
+    --point: #a8ddeb;
+    --primary: #a8ddeb;
+    --primary-foreground: #222b52;
+    --accent: #2c3760;
+    --accent-foreground: #ffffff;
+    --muted: #2c3760;
+    --border: #3b4570;
+    background: var(--background);
+    color: var(--foreground);
+}

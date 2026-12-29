@@ -185,7 +185,7 @@ export function OwnedBrowser({
       {shown.length ? (
         <ul
           className={cn(
-            'grid grid-cols-2 gap-x-3 gap-y-6 pt-5 pb-6 sm:grid-cols-3 sm:gap-x-4',
+            'grid grid-cols-3 gap-x-2 gap-y-4 pt-3 pb-6 sm:gap-x-4 sm:gap-y-6 sm:pt-5',
             wide ? 'lg:grid-cols-5 lg:gap-x-5 lg:gap-y-8' : 'lg:grid-cols-4',
           )}
         >
@@ -226,14 +226,14 @@ export function OwnedBrowser({
                     aria-label={`${b.name} ${on ? '빼기' : '담기'}`}
                     onClick={() => onToggle(b.id)}
                     className={cn(
-                      'group/add absolute top-2.5 right-2.5 size-[34px] rounded-full before:absolute before:-inset-[9px] before:rounded-full before:content-[""]',
+                      'group/add absolute top-[5px] right-[5px] size-7 rounded-full sm:top-2.5 sm:right-2.5 sm:size-[34px] before:absolute before:-inset-[9px] before:rounded-full before:content-[""]',
                       on
                         ? 'text-white'
                         : 'text-[#2c3760]',
                     )}
                   >
                     {/* 원과 기호를 한 그림에 같이 그려야 카드 위치가 어디든 가운데가 맞음 */}
-                    <svg aria-hidden viewBox="0 0 34 34" className={cn('block size-[34px]', on && 'drop-shadow-[0_2px_5px_rgba(44,55,96,.2)]')}>
+                    <svg aria-hidden viewBox="0 0 34 34" className={cn('block size-7 sm:size-[34px]', on && 'drop-shadow-[0_2px_5px_rgba(44,55,96,.2)]')}>
                       <circle cx="17" cy="17" r="17" className={on ? 'fill-[#2c3760]' : 'fill-white [fill-opacity:.75] group-hover/add:[fill-opacity:1]'} />
                       <path d={on ? 'm10.5 17.5 4.5 4.5 8.5-9.5' : 'M17 10.5v13M10.5 17h13'} fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth={on ? 2.3 : 2} className={on ? undefined : '[stroke-opacity:.7] group-hover/add:[stroke-opacity:1]'} />
                     </svg>
@@ -243,11 +243,11 @@ export function OwnedBrowser({
                   href={ownedItemUrl(b.id)}
                   target="_blank"
                   rel="noopener"
-                  className="font-heading group mt-2.5 flex items-center gap-1 px-0.5 text-[15px] leading-snug font-extrabold sm:text-base"
+                  className="font-heading group mt-1.5 flex items-center gap-1 px-0.5 text-[12.5px] leading-snug font-extrabold sm:mt-2.5 sm:text-base"
                 >
                   <span className="truncate group-hover:underline group-hover:underline-offset-[3px]">{b.name}</span>
                 </a>
-                <div className="mt-1 flex items-center justify-between gap-2 px-0.5">
+                <div className="mt-0.5 flex flex-col items-start gap-1 px-0.5 sm:mt-1 sm:flex-row sm:items-center sm:justify-between sm:gap-2">
                   <button
                     type="button"
                     title={`${b.shop} 상품만 보기`}
@@ -257,7 +257,7 @@ export function OwnedBrowser({
                       if (scrollTop) scrollTop()
                       else toListTop()
                     }}
-                    className="text-muted-foreground/80 hover:text-muted-foreground min-w-0 truncate py-0.5 text-left text-xs hover:underline hover:underline-offset-[3px]"
+                    className="text-muted-foreground/80 hover:text-muted-foreground max-w-full min-w-0 truncate py-0.5 text-left text-xs hover:underline hover:underline-offset-[3px]"
                   >
                     {ownedShopLabel(b)}
                   </button>

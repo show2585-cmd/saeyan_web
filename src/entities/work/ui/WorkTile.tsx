@@ -32,7 +32,7 @@ export function WorkTile({ work, onOpen, featured, fill, className }: WorkTilePr
       {/* 배경 없이 실선 테두리만. 이름은 칸 안 아래에 글자로 (알약은 태그만) */}
       <span className="border-border bg-accent/20 relative isolate block min-h-0 w-full flex-1 overflow-hidden rounded-2xl border">
         {work.preview ? (
-          <LoopVideo src={work.preview} alpha={work.alpha} poster={work.cover} className={media} />
+          <LoopVideo src={work.preview} alpha={work.alpha} poster={work.cover} className={cn(media, work.previewClass)} />
         ) : (
           <img src={work.cover} alt="" loading="lazy" className={media} />
         )}
