@@ -215,7 +215,7 @@ export function build(f: InquiryForm, counts: Counts, useGift = true) {
   optionGroups.forEach((g, gi) =>
     g.rows.forEach((r, ri) => {
       const s = optionState(g, r.name, f, counts, useGift)
-      const c = s.limit === Infinity || s.blocked || s.hidden ? 0 : counts[countKey(gi, ri)] || 0
+      const c = g.soon || s.limit === Infinity || s.blocked || s.hidden ? 0 : counts[countKey(gi, ri)] || 0
       if (c) {
         picked.push(`${r.name} ${c}개`)
         extra += r.price * c

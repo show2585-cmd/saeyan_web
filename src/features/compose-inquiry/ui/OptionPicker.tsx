@@ -35,7 +35,7 @@ export function OptionPicker({
       {optionGroups
         .map((g, gi) => ({ g, gi }))
         // 아바타 묶음으로 옮겨서 남은 줄이 없는 그룹은 숨김
-        .filter(({ g }) => g.rows.some((r) => !optionState(g, r.name, form, counts).hidden))
+        .filter(({ g }) => !g.soon && g.rows.some((r) => !optionState(g, r.name, form, counts).hidden))
         .map(({ g, gi }) => (
         <OptionGroupItem
           key={g.title}

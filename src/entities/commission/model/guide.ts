@@ -44,7 +44,7 @@ export const refundNotes = [
 export const environment = [
   { key: 'programs', term: '지원 프로그램', desc: 'VSF, Meligo, Warudo, VRChat' },
   { key: 'chat', term: '소통', desc: '디스코드로 컨펌 진행' },
-  { key: 'shader', term: '쉐이더', desc: 'lilToon · PotaToon 변환 가능 (Meligo) · 와루도 Pro는 문의 · NiloToon 작업 불가' },
+  { key: 'shader', term: '쉐이더', desc: 'lilToon · PotaToon 변환 준비중 · NiloToon 작업 불가' },
   { key: 'physics', term: '물리', desc: 'SpringBone 기본 포함, MagicaCloth2는 추가 옵션' },
   {
     key: 'facial',

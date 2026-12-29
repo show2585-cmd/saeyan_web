@@ -100,14 +100,14 @@ function termEntries(): Entry[] {
   return (Object.keys(glossary) as GlossaryTerm[]).filter((t) => !planTerms.includes(t)).map((term) => {
     // 이 용어에 해당하는 옵션 가격 (옵션 이름이 이 용어를 가리키거나, 옵션 묶음 제목이 이 용어)
     const rows = optionGroups.flatMap((g) =>
-      g.rows.filter(
+      g.rows.map((r) => ({ ...r, soon: g.soon })).filter(
         (r) =>
           optionTerm(r.name) === term ||
           groupTerm(g.title) === term ||
           (HAIR_COLOR_STYLES.includes(r.name) && ['투톤', '브릿지', '그라데이션'].includes(term)),
       ),
     )
-    const prices = rows.length ? `\n\n${bullet(rows.map((r) => `${r.name}: ${won(r.price)}`))}` : ''
+    const prices = rows.length ? `\n\n${bullet(rows.map((r) => `${r.name}: ${r.soon ? '준비중' : won(r.price)}`))}` : ''
     const extra =
       term === '후기 이벤트' ? `\n\n받을 수 있는 선물:\n${bullet(reviewGifts.filter((g) => g !== '미정'))}` : ''
     const example = rows.map((r) => hasWork(exampleWorkId(r.name))).find(Boolean)
@@ -137,7 +137,7 @@ function optionEntries(): Entry[] {
         return {
           title: core,
           keys: [core],
-          text: `${r.name}: ${won(r.price)}${r.desc ? `\n${r.desc}` : ''}${PRICE_NOTE}`,
+          text: `${r.name}: ${g.soon ? '준비중' : won(r.price)}${r.desc ? `\n${r.desc}` : ''}${PRICE_NOTE}`,
           example: hasWork(exampleWorkId(r.name)),
           link: { to: routePaths.guide, label: '구성과 가격 보기' },
         }

@@ -189,7 +189,7 @@ export function PriceSection() {
                     <p className="text-sm font-medium">{r.name}</p>
                     {r.desc && <p className="text-muted-foreground mt-0.5 text-xs leading-relaxed whitespace-pre-line">{r.desc}</p>}
                   </div>
-                  <span className="shrink-0 text-sm font-semibold tabular-nums">{won(r.price)}</span>
+                  <span className="shrink-0 text-sm font-semibold tabular-nums">{g.soon ? '준비중' : won(r.price)}</span>
                 </li>
               ))}
             </ul>

@@ -39,7 +39,7 @@ export const singleTypes = [
 export const setIncludes = ['블렌더 성형', 'ARKit 52 페이셜', '전용 헤어 · 의상 각 1', '뽀잉눈', '특수 표정 3종 (하트 · 반짝 · 빙글)'] as const
 export const setNotes = ['가슴 물리는 별도 옵션이에요.', 'BOOTH 상품 구매 비용은 포함되지 않아요.', '특수 표정 모양은 베이스 아바타마다 달라질 수 있어요.'] as const
 export const programFeatures: Record<PlatformPrice['name'], { physics: string; shadow: string; file: string; extra?: string }> = {
-  VSF: { physics: '상반신 물리', shadow: '실시간 그림자', extra: 'Shoost 세팅', file: 'VSF(VSeeFace) 파일 제공' },
+  VSF: { physics: '상반신 물리', shadow: '실시간 그림자', file: 'VSF(VSeeFace) 파일 제공' },
   Meligo: { physics: '전신 물리', shadow: '페이크 쉐도우', file: 'Meligo 파일 제공' },
   Warudo: { physics: '전신 물리', shadow: '페이크 쉐도우', file: 'Warudo 기본 씬 파일 제공' },
 }
@@ -59,6 +59,8 @@ export interface OptionRow {
 }
 
 export interface OptionGroup {
+  /** 아직 받지 않는 작업: 가격 대신 준비중, 문의 양식에서는 고를 수 없음 */
+  soon?: boolean
   title: string
   rows: OptionRow[]
 }
@@ -97,15 +99,8 @@ const allOptionGroups: (OptionGroup & { hidden?: boolean })[] = [
   },
   {
     title: 'PotaToon',
-    rows: [
-      {
-        name: 'PotaToon 변환',
-        desc: '아바타 + 헤어 1 · 의상 1 포함 · Meligo 전용 (Warudo Pro 문의)',
-        price: 45000,
-      },
-      { name: 'PotaToon 헤어 추가 (1개)', price: 5000 },
-      { name: 'PotaToon 의상 추가 (1개)', price: 10000 },
-    ],
+    soon: true,
+    rows: [{ name: 'PotaToon 변환', desc: 'Meligo 전용 · Warudo Pro는 문의', price: 0 }],
   },
   {
     title: '외형 · 연출',
