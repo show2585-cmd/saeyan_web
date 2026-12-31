@@ -117,6 +117,7 @@ const allOptionGroups: (OptionGroup & { hidden?: boolean })[] = [
       { name: '페이크 쉐도우', desc: 'Warudo · Meligo 전용', price: 20000 },
       { name: 'AFK', desc: '자리 비움 시 잠드는 모션 + Zzz 파티클 · Warudo 전용', price: 25000 },
       { name: '이모션 팝', desc: '표정에 맞춰 하트 · 땀 · 꽃 등 다양한 효과 · Warudo 전용', price: 10000 },
+      { name: '흐르는 눈물', desc: '자체제작 3D 흐르는 눈물', price: 50000 },
     ],
   },
   {
@@ -217,6 +218,7 @@ export function exampleWorkId(name: string): string | null {
     'PotaToon 변환': 'potatoon',
     AFK: 'afk',
     '이모션 팝': 'emotion-pop',
+    '흐르는 눈물': 'flow-tear',
   }
   return map[name] ?? null
 }

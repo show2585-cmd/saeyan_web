@@ -130,6 +130,18 @@ export const works: Work[] = [
     description: '앞머리와 머리카락 아래에 그림자를 넣어 입체감을 살려요.',
   },
   {
+    id: 'flow-tear',
+    title: '흐르는 눈물',
+    kind: 'example',
+    category: '외형 · 연출',
+    cover: '/flow-tear-card.webp',
+    alpha: true,
+    transparent: true,
+    preview: '/flow-tear-preview.mp4',
+    images: [{ src: '/flow-tear.webp', video: '/flow-tear.mp4' }],
+    description: '자체제작 3D 흐르는 눈물',
+  },
+  {
     id: 'special-expression',
     title: '특수 표정',
     kind: 'example',
