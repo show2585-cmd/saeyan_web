@@ -104,7 +104,7 @@ export const works: Work[] = [
     transparent: true,
     preview: '/ear-pendulum-preview.mp4',
     images: [{ src: '/ear-pendulum.webp', video: '/ear-pendulum.mp4' }],
-    description: '표정에 맞춰 동물 귀가 함께 움직여요.',
+    description: '표정에 맞춰 동물 귀가 함께 움직여요. 예시는 말랑 버전이에요.',
   },
   {
     id: 'realtime-shadow',

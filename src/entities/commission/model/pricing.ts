@@ -112,7 +112,7 @@ const allOptionGroups: (OptionGroup & { hidden?: boolean })[] = [
       },
       { name: '뽀잉눈', price: 25000 },
       { name: '반응형 눈웃음', desc: '웃으면 웃는 눈으로 전환', price: 30000 },
-      { name: '동물 귀 페이셜 연동', price: 20000 },
+      { name: '동물 귀 페이셜 연동', desc: '표정 따라 움직임 · 말랑한 정도 조절 가능', price: 20000 },
       { name: '실시간 그림자', desc: 'VSF 전용', price: 20000 },
       { name: '페이크 쉐도우', desc: 'Warudo · Meligo 전용', price: 20000 },
       { name: 'AFK', desc: '자리 비움 시 잠드는 모션 + Zzz 파티클 · Warudo 전용', price: 25000 },
