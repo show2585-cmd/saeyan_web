@@ -114,8 +114,10 @@ export function splitLinks(links: string) {
     const item = id ? boothItems.find((b) => b.id === id) : undefined
     if (item) {
       if (!owned.includes(item)) owned.push(item)
-    } else if (typeof id === 'number') notOwned.push(line)
-    else notes.push(line)
+    } else if (typeof id === 'number') {
+      // 링크를 뒤에서부터 지우는 중이면 번호가 보유 상품 번호의 앞부분만 남음 — 미보유로 세지 않음
+      if (!boothItems.some((b) => typeof b.id === 'number' && String(b.id).startsWith(String(id)))) notOwned.push(line)
+    } else notes.push(line)
   }
   return { owned, notOwned, notes }
 }
