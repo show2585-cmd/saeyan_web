@@ -95,7 +95,7 @@ export const works: Work[] = [
   },
   {
     id: 'ear-pendulum',
-    title: '동물 귀 페이셜 연동',
+    title: '동물 귀 페이셜 연동 (말랑 버전)',
     kind: 'example',
     category: '외형 · 연출',
     cover: '/ear-pendulum-card.webp',
