@@ -15,7 +15,7 @@ export function EventStrip() {
       )}
       {REVIEW_DISCOUNT > 0 && (
         <span>
-          후기 작성 약속 시 {won(REVIEW_DISCOUNT)} 추가 할인 <small className="text-[11.5px] font-medium">(최종 결제 10만 원 이상)</small>
+          후기 작성 약속 시 최대 {won(REVIEW_DISCOUNT)} 추가 할인
         </span>
       )}
     </p>

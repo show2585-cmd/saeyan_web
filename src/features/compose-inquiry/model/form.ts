@@ -86,8 +86,10 @@ export function currentProgram(f: InquiryForm): string {
 }
 
 /** 이벤트 할인: 데뷔세트 · 개인작 오픈 할인, 후기 작성 약속 할인 */
-/** 후기 이벤트는 오픈 할인을 뺀 금액이 이 이상일 때만 */
-export const REVIEW_MIN = 100000
+/** 후기 이벤트는 오픈 할인을 뺀 금액이 이 이상일 때만. 5만 원 이상은 절반, 10만 원 이상은 전액 */
+export const REVIEW_MIN = 50000
+export const reviewDiscount = (amount: number) =>
+  amount >= 100000 ? REVIEW_DISCOUNT : amount >= REVIEW_MIN ? REVIEW_DISCOUNT / 2 : 0
 export const reviewEligible = (f: InquiryForm, counts: Counts) => {
   const r = build(f, counts)
   return r.base + r.extra - r.open >= REVIEW_MIN
@@ -193,7 +195,7 @@ export function build(f: InquiryForm, counts: Counts) {
     }),
   )
   const open = isSet(f.kind) ? OPEN_DISCOUNT : 0
-  const review = f.review === '네' && base + extra - open >= REVIEW_MIN ? REVIEW_DISCOUNT : 0
+  const review = f.review === '네' ? reviewDiscount(base + extra - open) : 0
   return { work, base, extra, open, review, total: base + extra - open - review, picked }
 }
 
