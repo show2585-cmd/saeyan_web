@@ -60,7 +60,7 @@ export function InfoHint({ title, children, className }: InfoHintProps) {
         className="w-72 p-3.5"
       >
         <p className="font-heading text-sm font-semibold">{title}</p>
-        <p className="text-muted-foreground mt-1 text-sm leading-relaxed">{children}</p>
+        <p className="text-muted-foreground mt-1 text-sm leading-relaxed whitespace-pre-line">{children}</p>
       </PopoverContent>
     </Popover>
   )
