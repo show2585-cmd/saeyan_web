@@ -1,12 +1,18 @@
-import type { Work } from './types'
+import { queryClient } from '@/shared/api'
 
-/** 작업물 목록. 새 작업은 배열에 추가하면 됩니다. 앞에 있을수록 먼저 보여요. */
-export const works: Work[] = [
+import { workStatusQuery } from '../api/queries'
+import { savedWorkStatus } from './status-saved'
+import type { Work, WorkStatus } from './types'
+
+/** DB에서 받은 판매 상태. 못 받았으면 빌드할 때 저장해 둔 값(status-saved.ts) */
+const statuses: Record<string, WorkStatus> = queryClient.getQueryData(workStatusQuery.queryKey) ?? savedWorkStatus
+
+/** 작업물 목록. 새 작업은 배열에 추가하면 됩니다. 앞에 있을수록 먼저 보여요. 개인작 판매 상태는 DB의 work_status 표에 추가 */
+const list: Work[] = [
   {
     id: 'manuka-a',
     title: 'SY-01',
     kind: 'personal',
-    status: 'available',
     base: '마누카',
     baseUrl: 'https://booth.pm/ko/items/5058077',
     cover: '/manuka-a-card.webp',
@@ -27,7 +33,6 @@ export const works: Work[] = [
     id: 'miltina-a',
     title: 'SY-02',
     kind: 'personal',
-    status: 'reserved',
     base: '밀티나',
     baseUrl: 'https://booth.pm/ko/items/6538026',
     cover: '/miltina-a-card.webp',
@@ -192,6 +197,8 @@ export const works: Work[] = [
     description: '머리끝으로 갈수록 색이 자연스럽게 바뀌어요.',
   },
 ]
+
+export const works: Work[] = list.map((w) => ({ ...w, status: statuses[w.id] ?? w.status }))
 
 /** 옵션 목록의 '예시 보기'에서만 여는 모아 보기 (작업물 목록에는 안 나옴) */
 const colorCompare: Work = {

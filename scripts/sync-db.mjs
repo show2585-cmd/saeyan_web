@@ -1,4 +1,4 @@
-// 보유 상품 · 가격 원본은 Supabase DB. 빌드할 때 받아서 예비 값(items.ts · pricing-saved.ts)을 만든다.
+// 보유 상품 · 가격 · Q&A · 판매 상태 원본은 Supabase DB. 빌드할 때 받아서 예비 값(items.ts · *-saved.ts)을 만든다.
 // (사이트가 DB를 못 읽을 때 쓰는 값) DB를 못 읽으면 저장돼 있는 파일을 그대로 쓴다.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 
@@ -94,10 +94,46 @@ ${d.groups.map((g) => `    {\n      title: ${quote(g.title)},\n${g.soon ? '     
   )
 }
 
-if (!base || !key) console.warn('Supabase 환경변수가 없어 저장된 상품 · 가격을 씀')
+async function syncFaqs() {
+  const rows = await read('faqs?select=question,answer,link,keywords&order=sort_order,id')
+  if (!rows.length) throw new Error('목록이 비어 있음')
+  const faqs = rows.map((r) => ({
+    q: r.question,
+    a: r.answer,
+    ...(r.link && { link: r.link }),
+    ...(r.keywords && { keywords: r.keywords }),
+  }))
+  save(
+    'commission/model/faq-saved.ts',
+    `${NOTE} faqs 표 (scripts/sync-db.mjs)
+import type { Faq } from './types'
+
+export const savedFaqs: Faq[] = [
+${lines(faqs, '  ')}
+]
+`,
+  )
+}
+
+async function syncWorkStatus() {
+  const rows = await read('work_status?select=work_id,status&order=work_id')
+  if (!rows.length) throw new Error('목록이 비어 있음')
+  save(
+    'work/model/status-saved.ts',
+    `${NOTE} work_status 표 (scripts/sync-db.mjs)
+import type { WorkStatus } from './types'
+
+export const savedWorkStatus: Record<string, WorkStatus> = {
+${rows.map((r) => `  ${quote(r.work_id)}: ${quote(r.status)},`).join('\n')}
+}
+`,
+  )
+}
+
+if (!base || !key) console.warn('Supabase 환경변수가 없어 저장된 값을 씀')
 else
   await Promise.all(
-    Object.entries({ '보유 상품': syncItems, 가격: syncPricing }).map(([name, run]) =>
+    Object.entries({ '보유 상품': syncItems, 가격: syncPricing, 'Q&A': syncFaqs, '판매 상태': syncWorkStatus }).map(([name, run]) =>
       run().catch((e) => console.warn(`${name}: DB를 못 읽어 저장된 값을 씀 (${e.message})`)),
     ),
   )

@@ -34,3 +34,12 @@ export interface PricingData {
   singles: SingleType[]
   groups: OptionGroup[]
 }
+
+export interface Faq {
+  q: string
+  a: string
+  /** 답 아래에 붙일 것. owned: 보유 상품 링크, markets: 신청 사이트 버튼 */
+  link?: 'owned' | 'markets'
+  /** 챗봇이 이 질문으로 알아들을 말. 없으면 챗봇은 이 질문을 안 씀 */
+  keywords?: string[]
+}

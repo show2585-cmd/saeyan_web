@@ -241,23 +241,20 @@ function guideEntries(): Entry[] {
   ]
 }
 
-/** Q&A: 질문마다 흔히 쓸 만한 말 (뚜따는 용어 설명이 맡음) */
-const extraKeys: Record<string, string[]> = {
-  '페이셜이 영상과 똑같이 나오나요?': ['영상과똑같', '영상이랑똑같', '똑같이나', '실제랑', '다르게보'],
-  '수정은 몇 번까지 가능한가요?': ['수정', '몇번', '수정횟수'],
-  '헤어와 의상은 직접 구매해야 하나요?': ['직접구매', '구매해야', '구매비용', '상품구매', '사야'],
-  '개인작은 헤어·의상·색을 바꿀 수 있나요?': ['헤어바꾸', '의상바꾸', '색바꾸', '색변경', '의상변경', '헤어변경', '표정추가'],
-  '웹캠으로도 페이셜을 사용할 수 있나요?': ['웹캠', '캠으로', '아이폰없', 'faceid'],
-}
+/** Q&A: 알아들을 말(keywords)은 DB에서 질문마다 적음. 없는 질문(뚜따 등)은 다른 답이 맡음 */
 function faqEntries(): Entry[] {
-  return faqs
-    .filter((f) => extraKeys[f.q])
-    .map((f) => ({
-      title: f.q,
-      keys: [f.q, ...extraKeys[f.q]],
-      text: f.a,
-      link: f.owned ? { to: routePaths.owned, label: '보유 상품 보기' } : undefined,
-    }))
+  return faqs.flatMap((f) =>
+    f.keywords
+      ? [
+          {
+            title: f.q,
+            keys: [f.q, ...f.keywords],
+            text: f.a,
+            link: f.link === 'owned' ? { to: routePaths.owned, label: '보유 상품 보기' } : undefined,
+          },
+        ]
+      : [],
+  )
 }
 
 const entries: Entry[] = [

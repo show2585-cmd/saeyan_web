@@ -50,7 +50,7 @@ export function ContactPage() {
               </summary>
               <p className="text-muted-foreground pb-5 leading-relaxed">
                 {f.a}
-                {f.owned && (
+                {f.link === 'owned' && (
                   <>
                     {' '}
                     <Link to={routePaths.owned} className="text-foreground font-semibold underline underline-offset-[3px]">
@@ -58,7 +58,7 @@ export function ContactPage() {
                     </Link>
                   </>
                 )}
-                {f.markets && (
+                {f.link === 'markets' && (
                   <span className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
                     {markets.map(([name, url]) => (
                       <a key={name} href={url} target="_blank" rel="noreferrer" className="text-foreground font-semibold underline underline-offset-[3px]">

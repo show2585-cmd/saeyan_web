@@ -1,3 +1,6 @@
+/** 판매중 · 예약중 · 판매 완료 */
+export type WorkStatus = 'available' | 'reserved' | 'sold'
+
 export type WorkKind = 'personal' | 'commission' | 'example'
 
 export interface WorkImage {
@@ -14,8 +17,8 @@ export interface Work {
   id: string
   title: string
   kind: WorkKind
-  /** 개인작 판매 상태 */
-  status?: 'available' | 'reserved' | 'sold'
+  /** 개인작 판매 상태. Supabase의 work_status 표에서 고침 (표에 없는 작품만 여기 적은 값을 씀) */
+  status?: WorkStatus
   /** 사용한 BOOTH 베이스 아바타 */
   base?: string
   /** 베이스 아바타 BOOTH 링크 (상세 창에서만 보여 줌) */
