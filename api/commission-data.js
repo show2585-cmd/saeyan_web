@@ -34,14 +34,14 @@ function client(db) {
       for (const g of GROUPS) {
         const rows = g.title === '단독 작업' ? db.singles : db.groups.find((x) => x.title === g.title)?.rows
         if (!rows) continue
-        // '무료', '상담 후 안내'처럼 금액이 아닌 줄은 페이지에 적힌 대로 둠
-        const kept = g.rows.flatMap((r) => {
-          if (!fixed(r[2])) return [r]
-          const o = rows.find((x) => x.name === r[0])
-          return o ? [[o.name, o.desc || '', `${won(o.price)}원`]] : []
+        // 순서는 관리자 페이지를 따름. '무료', '상담 후 안내'처럼 금액이 아닌 줄은 페이지에 적힌 자리에 그대로 둠
+        const next = rows
+          .filter((o) => !g.rows.some((r) => r[0] === o.name && !fixed(r[2])))
+          .map((o) => [o.name, o.desc || '', `${won(o.price)}원`])
+        g.rows.forEach((r, i) => {
+          if (!fixed(r[2])) next.splice(i, 0, r)
         })
-        const added = rows.filter((o) => !g.rows.some((r) => r[0] === o.name))
-        g.rows = [...kept, ...added.map((o) => [o.name, o.desc || '', `${won(o.price)}원`])]
+        g.rows = next
         if (fixed(String(g.from).replace('~', '')) && rows.length)
           g.from = `${won(Math.min(...rows.map((o) => o.price)))}원~`
       }

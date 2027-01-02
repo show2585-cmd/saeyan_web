@@ -1,3 +1,4 @@
+import { ArrowDown, ArrowUp } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { toast } from 'sonner'
 
@@ -126,7 +127,15 @@ export function PricingTab() {
       {groups.data.map((g) => {
         const soon = edit('commission_option_groups', { title: g.title }, g, 'soon')
         const visible = edit('commission_option_groups', { title: g.title }, g, 'visible')
-        const list = options.data.filter((o) => o.group_title === g.title)
+        const order = (o: OptionRow) => edit('commission_options', { name: o.name }, o, 'sort_order')
+        const list = options.data.filter((o) => o.group_title === g.title).sort((a, b) => order(a).value - order(b).value)
+        /** 묶음 안에서 한 칸 옮기고 번호를 0부터 다시 매김. 다른 칸처럼 저장을 눌러야 반영됨 */
+        const move = (i: number, by: number) => {
+          const next = [...list]
+          const [x] = next.splice(i, 1)
+          next.splice(i + by, 0, x)
+          next.forEach((o, n) => order(o).onChange(n))
+        }
         return (
           <Section
             key={g.title}
@@ -140,13 +149,17 @@ export function PricingTab() {
             }
           >
             <ul className={`divide-y ${visible.value ? '' : 'opacity-50'}`}>
-              {list.map((o: OptionRow) => {
+              {list.map((o, i) => {
                 const key = { name: o.name }
                 const price = edit('commission_options', key, o, 'price')
                 const desc = edit('commission_options', key, o, 'description')
                 const shown = edit('commission_options', key, o, 'visible')
                 return (
-                  <li key={o.name} className="grid gap-2 py-3 first:pt-0 last:pb-0 sm:grid-cols-[1fr_auto_auto] sm:items-start sm:gap-4">
+                  <li key={o.name} className="grid gap-2 py-3 first:pt-0 last:pb-0 sm:grid-cols-[auto_1fr_auto_auto] sm:items-start sm:gap-4">
+                    <div className="flex sm:flex-col">
+                      <Button variant="ghost" size="icon-sm" aria-label={`${o.name} 위로`} disabled={!i || save.isPending} onClick={() => move(i, -1)}><ArrowUp /></Button>
+                      <Button variant="ghost" size="icon-sm" aria-label={`${o.name} 아래로`} disabled={i === list.length - 1 || save.isPending} onClick={() => move(i, 1)}><ArrowDown /></Button>
+                    </div>
                     <div className={shown.value ? '' : 'opacity-50'}>
                       <p className="mb-1.5 text-sm font-semibold">{o.name}</p>
                       <Textarea
