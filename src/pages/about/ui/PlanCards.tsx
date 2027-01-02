@@ -1,12 +1,10 @@
-import { useState } from "react";
 import { Link } from "react-router-dom";
 
-import { works, type Work } from "@/entities/work";
-import { WorkViewer } from "@/features/view-work";
+import { works } from "@/entities/work";
 import { routePaths } from "@/shared/config";
 import { cn } from "@/shared/lib";
 
-/** 개인작 카드를 누르면 열 작품: 판매 중인 개인작이 먼저 */
+/** 판매 완료 표시에 쓸 작품: 판매 중인 개인작이 먼저 */
 const personalWork =
   works.find((w) => w.kind === "personal" && w.status === "available") ??
   works.find((w) => w.kind === "personal") ??
@@ -34,7 +32,6 @@ function RowBody({ no, title, tag, body, first }: { no: string; title: string; t
 
 /** 홈 구성 안내: 데뷔세트(추천) · 개인작 · 단독 작업과 추가 옵션 */
 export function PlanCards() {
-  const [opened, setOpened] = useState<Work | null>(null);
   const sold = personalWork?.status === "sold";
 
   return (
@@ -61,14 +58,14 @@ export function PlanCards() {
           </Link>
         </li>
         <li>
-          <button type="button" onClick={() => setOpened(personalWork)} disabled={!personalWork} className={rowClass}>
+          <Link to={routePaths.works} className={rowClass}>
             <RowBody
               no="02"
               title="개인작"
               tag={sold ? <span className="text-muted-foreground text-xs font-bold">판매 완료</span> : undefined}
               body="완성된 1인 한정 아바타, 더 빠르게"
             />
-          </button>
+          </Link>
         </li>
         <li>
           <Link to={`${routePaths.guide}#plan-single`} className={rowClass}>
@@ -76,8 +73,6 @@ export function PlanCards() {
           </Link>
         </li>
       </ul>
-
-      <WorkViewer work={opened} onClose={() => setOpened(null)} />
     </section>
   );
 }
