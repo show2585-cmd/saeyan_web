@@ -1,8 +1,20 @@
-// 관리자 페이지에서 BOOTH 상품 링크를 넣으면 이름 · 상점 · 사진 · 출시일을 채워 줌. 관리자만 쓸 수 있음
+// 관리자 페이지에서 BOOTH 상품 링크를 넣으면 이름 · 상점 · 사진 · 출시일과 대응 아바타를 찾을 상품 글을 줌. 관리자만 쓸 수 있음
 const reply = (body, status = 200) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } })
 
 /** BOOTH 분류 → 보유 상품 탭 (모르면 비워서 직접 고르게) */
 const tabOf = (name = '') => (/character/i.test(name) ? ['avatar'] : /clothing/i.test(name) ? ['outfit'] : /hair/i.test(name) ? ['hair'] : [])
+
+/** 상품 페이지에만 있는 추가 글 (대응 아바타를 여기 적는 상점이 많음). 못 받으면 비움 */
+async function moreText(id) {
+  try {
+    const res = await fetch(`https://booth.pm/ko/items/${id}`, { signal: AbortSignal.timeout(8000) })
+    if (!res.ok) return ''
+    const parts = (await res.text()).matchAll(/<section class="[^"]*shop__text[^"]*"[^>]*>([\s\S]*?)<\/section>/g)
+    return [...parts].map((m) => m[1].replace(/<br[^>]*>|<\/(?:p|h2|div)>/g, '\n').replace(/<[^>]+>/g, '')).join('\n')
+  } catch {
+    return ''
+  }
+}
 
 export async function GET(request) {
   const { VITE_SUPABASE_URL: base, VITE_SUPABASE_PUBLISHABLE_KEY: key } = process.env
@@ -19,7 +31,7 @@ export async function GET(request) {
     })
     if (!admin.ok || (await admin.json()) !== true) return reply({ error: '관리자만 쓸 수 있어요.' }, 403)
 
-    const res = await fetch(`https://booth.pm/ko/items/${id}.json`, { signal: AbortSignal.timeout(8000) })
+    const [res, more] = await Promise.all([fetch(`https://booth.pm/ko/items/${id}.json`, { signal: AbortSignal.timeout(8000) }), moreText(id)])
     if (res.status === 404) return reply({ error: 'BOOTH에 없는 상품이에요.' }, 404)
     if (!res.ok) throw new Error(`BOOTH ${res.status}`)
     const d = await res.json()
@@ -29,6 +41,11 @@ export async function GET(request) {
       thumb: d.images?.[0]?.resized?.replace('/c/72x72_a2_g5/', '/c/300x300_a2_g5/') ?? '',
       released: d.published_at?.slice(0, 10) ?? '',
       tabs: tabOf(d.category?.name),
+      text: {
+        title: d.name ?? '',
+        body: [d.description, more, ...(d.variations ?? []).map((v) => v.name)].filter(Boolean).join('\n'),
+        tags: (d.tags ?? []).map((t) => t.name),
+      },
     })
   } catch {
     return reply({ error: 'BOOTH에서 정보를 못 받았어요. 직접 적어 주세요.' }, 502)

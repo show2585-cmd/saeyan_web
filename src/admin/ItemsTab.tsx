@@ -5,6 +5,7 @@ import { boothTabs, type BoothTab } from '@/entities/booth-item'
 import { cn } from '@/shared/lib'
 import { Button, Dialog, DialogContent, DialogTitle, Input } from '@/shared/ui'
 
+import { findAvatars, type BoothText } from './avatars'
 import { db, deleteRow, insertRow, updateRow, useSave, useTable, type ItemRow } from './db'
 import { Chip, DeleteButton, Field, Loading, Section, Toggle } from './parts'
 import { splitWords } from './words'
@@ -18,7 +19,7 @@ function idOf(text: string): string {
   return text.match(/booth\.pm\/(?:[a-z-]+\/)?items\/(\d+)/i)?.[1] ?? text.trim().match(/^\d{4,}$/)?.[0] ?? ''
 }
 
-async function fetchBooth(id: string): Promise<Partial<ItemRow>> {
+async function fetchBooth(id: string): Promise<Partial<ItemRow> & { text?: BoothText }> {
   const { data } = await db!.auth.getSession()
   const res = await fetch(`/api/booth-item?id=${id}`, { headers: { Authorization: `Bearer ${data.session?.access_token}` } })
   const body = await res.json().catch(() => null)
@@ -47,8 +48,13 @@ function ItemForm({ row, all, onClose }: { row: ItemRow | null; all: ItemRow[]; 
     if (id.startsWith('eden:')) return toast.info('EDEN 상품은 나머지를 직접 적어 주세요.')
     setBusy(true)
     try {
-      set(await fetchBooth(id))
-      toast.success('불러왔어요. 이름과 분류를 확인해 주세요.')
+      const { text, ...info } = await fetchBooth(id)
+      // 아바타 상품의 글에는 다른 아바타 이름이 섞여 있어 옷 · 헤어 등에서만 찾음
+      const found = text && !info.tabs?.includes('avatar') ? findAvatars(text, all) : { avatars: [], count: 0 }
+      set({ ...info, avatars: found.avatars, avatar_count: found.count })
+      if (!found.avatars.length) toast.success('불러왔어요. 이름과 분류, 대응 아바타를 확인해 주세요.')
+      else if (found.count > found.avatars.length) toast.warning(`대응 ${found.count}개 중 ${found.avatars.length}개를 찾았어요. 나머지는 직접 골라 주세요.`)
+      else toast.success(`불러왔어요. 대응 아바타 ${found.avatars.length}개도 골라 뒀으니 확인해 주세요.`)
     } catch (e) {
       toast.error((e as Error).message)
     }
@@ -65,7 +71,7 @@ function ItemForm({ row, all, onClose }: { row: ItemRow | null; all: ItemRow[]; 
     <form className="grid gap-4" onSubmit={(e) => { e.preventDefault(); submit() }}>
       {!row && (
         <div className="bg-muted grid gap-2 rounded-xl p-3">
-          <Field label="상품 링크" hint={f.id ? `상품 번호: ${f.id}` : 'BOOTH 링크는 이름 · 상점 · 사진 · 출시일을 자동으로 채워요.'}>
+          <Field label="상품 링크" hint={f.id ? `상품 번호: ${f.id}` : 'BOOTH 링크는 이름 · 상점 · 사진 · 출시일 · 대응 아바타를 자동으로 채워요.'}>
             <Input value={link} placeholder="https://booth.pm/ko/items/…" onChange={(e) => setLink(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); void load() } }} className="bg-background h-10" />
           </Field>
           <Button type="button" variant="outline" disabled={busy} onClick={() => void load()}>{busy ? '불러오는 중…' : '불러오기'}</Button>
