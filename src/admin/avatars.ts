@@ -83,6 +83,14 @@ const known: Record<string, [id: number, ...words: string[]]> = {
   키샤: [6655159, 'キシャ'],
 }
 
+/** 아바타를 부르는 모든 이름 (상품 이름에서 빼는 데 씀) */
+export const avatarWords = new Set(Object.entries(known).flatMap(([name, [, ...words]]) => [name, ...words]))
+/** 아바타 상품이면 영문 이름. 모르는 번호면 빈 글 */
+export const avatarNameOf = (id: string) => {
+  const word = Object.values(known).find((a) => String(a[0]) === id)?.[1]
+  return word && /^[a-z]/.test(word) ? word[0].toUpperCase() + word.slice(1) : ''
+}
+
 const clean = (s: string) => s.normalize('NFKC').toLowerCase()
 /** 같은 종류의 글자가 앞뒤로 이어지면 다른 낱말로 봄 (예: 少しお得 속의 しお) */
 const around = (w: string) => (/[a-z]/.test(w) ? 'a-z' : /[ァ-ヴ]/.test(w) ? 'ァ-ヴー' : /[ぁ-ん]/.test(w) ? 'ぁ-ん' : /[가-힣]/.test(w) ? '가-힣' : '')

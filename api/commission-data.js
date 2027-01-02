@@ -103,7 +103,7 @@ export async function GET() {
         ]),
       ),
       items: rows.map((r) => ({
-        id: r.id.startsWith('eden:') ? r.id : Number(r.id),
+        id: /^\d+$/.test(r.id) ? Number(r.id) : r.id,
         name: r.name,
         shop: r.shop,
         thumb: r.thumb.startsWith('/') ? SITE + r.thumb : r.thumb,

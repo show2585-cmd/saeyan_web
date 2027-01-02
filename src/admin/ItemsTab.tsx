@@ -5,26 +5,29 @@ import { boothTabs, type BoothTab } from '@/entities/booth-item'
 import { cn } from '@/shared/lib'
 import { Button, Dialog, DialogContent, DialogTitle, Input } from '@/shared/ui'
 
-import { findAvatars, type BoothText } from './avatars'
+import { avatarNameOf, findAvatars, type BoothText } from './avatars'
 import { db, deleteRow, insertRow, updateRow, useSave, useTable, type ItemRow } from './db'
+import { cleanName, plainText } from './names'
 import { findNote } from './notes'
 import { Chip, DeleteButton, Field, Loading, Section, Toggle } from './parts'
 import { splitWords } from './words'
 
 const kinds = boothTabs.filter((t): t is { value: BoothTab; label: string } => t.value !== 'all')
 
-/** BOOTH · EDEN 상품 링크(또는 BOOTH 번호) → DB의 id */
+/** BOOTH · EDEN · VTYLE 상품 링크(또는 BOOTH 번호) → DB의 id */
 function idOf(text: string): string {
   const eden = text.match(/eden-world\.net\/(?:[a-z-]+\/)?market\/(\d+)/i)
   if (eden) return `eden:${eden[1]}`
+  const vtyle = text.match(/shop\.vtyle\.com\/(?:[a-z-]+\/)?products\/(\d+)/i)
+  if (vtyle) return `vtyle:${vtyle[1]}`
   return text.match(/booth\.pm\/(?:[a-z-]+\/)?items\/(\d+)/i)?.[1] ?? text.trim().match(/^\d{4,}$/)?.[0] ?? ''
 }
 
 async function fetchBooth(id: string): Promise<Partial<ItemRow> & { text?: BoothText }> {
   const { data } = await db!.auth.getSession()
-  const res = await fetch(`/api/booth-item?id=${id}`, { headers: { Authorization: `Bearer ${data.session?.access_token}` } })
+  const res = await fetch(`/api/booth-item?id=${encodeURIComponent(id)}`, { headers: { Authorization: `Bearer ${data.session?.access_token}` } })
   const body = await res.json().catch(() => null)
-  if (!res.ok || !body) throw new Error(body?.error ?? 'BOOTH에서 정보를 못 받았어요.')
+  if (!res.ok || !body) throw new Error(body?.error ?? '상품 정보를 못 받았어요.')
   return body
 }
 
@@ -43,17 +46,16 @@ function ItemForm({ row, all, onClose }: { row: ItemRow | null; all: ItemRow[]; 
 
   const load = async () => {
     const id = idOf(link)
-    if (!id) return toast.error('BOOTH나 EDEN 상품 링크를 넣어 주세요.')
+    if (!id) return toast.error('BOOTH, EDEN, VTYLE 상품 링크를 넣어 주세요.')
     if (all.some((r) => r.id === id)) return toast.error('이미 목록에 있는 상품이에요.')
     set({ id })
-    if (id.startsWith('eden:')) return toast.info('EDEN 상품은 나머지를 직접 적어 주세요.')
     setBusy(true)
     try {
       const { text, ...info } = await fetchBooth(id)
       // 아바타 상품의 글에는 다른 아바타 이름이 섞여 있어 옷 · 헤어 등에서만 찾음
       const found = text && !info.tabs?.includes('avatar') ? findAvatars(text, all) : { avatars: [], count: 0 }
       const note = text ? findNote(text) : ''
-      set({ ...info, avatars: found.avatars, avatar_count: found.count, note: note || null })
+      set({ ...info, name: avatarNameOf(id) || cleanName(info.name ?? ''), shop: plainText(info.shop ?? ''), avatars: found.avatars, avatar_count: found.count, note: note || null })
       if (note) toast.warning(`주의 표시에 '${note}' 문구를 넣었어요. 상품 페이지의 이용 조건을 확인해 주세요.`)
       else if (text && !text.terms && (text.hasTerms || info.tabs?.includes('avatar'))) toast.info('이용 규약 파일을 못 읽었어요. 주의 표시가 필요한지 직접 확인해 주세요.')
       if (!found.avatars.length) toast.success('불러왔어요. 이름과 분류, 대응 아바타를 확인해 주세요.')
@@ -75,7 +77,7 @@ function ItemForm({ row, all, onClose }: { row: ItemRow | null; all: ItemRow[]; 
     <form className="grid gap-4" onSubmit={(e) => { e.preventDefault(); submit() }}>
       {!row && (
         <div className="bg-muted grid gap-2 rounded-xl p-3">
-          <Field label="상품 링크" hint={f.id ? `상품 번호: ${f.id}` : 'BOOTH 링크는 이름 · 상점 · 사진 · 출시일 · 대응 아바타 · 주의 표시를 자동으로 채워요.'}>
+          <Field label="상품 링크" hint={f.id ? `상품 번호: ${f.id}` : 'BOOTH · EDEN · VTYLE 링크를 넣으면 이름 · 상점 · 사진 · 출시일 · 대응 아바타 · 주의 표시를 자동으로 채워요.'}>
             <Input value={link} placeholder="https://booth.pm/ko/items/…" onChange={(e) => setLink(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); void load() } }} className="bg-background h-10" />
           </Field>
           <Button type="button" variant="outline" disabled={busy} onClick={() => void load()}>{busy ? '불러오는 중…' : '불러오기'}</Button>

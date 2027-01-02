@@ -19,7 +19,7 @@ interface BoothItemRow {
 }
 
 const toBoothItem = (row: BoothItemRow): BoothItem => ({
-  id: row.id.startsWith('eden:') ? (row.id as OwnedItemId) : Number(row.id),
+  id: /^\d+$/.test(row.id) ? Number(row.id) : (row.id as OwnedItemId),
   name: row.name,
   shop: row.shop,
   thumb: row.thumb,

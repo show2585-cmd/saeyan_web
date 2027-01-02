@@ -36,7 +36,7 @@ async function syncItems() {
   const rows = await read('booth_items?select=*&order=released.desc,sort_order')
   if (!rows.length) throw new Error('목록이 비어 있음')
   const items = rows.map((r) => ({
-    id: r.id.startsWith('eden:') ? r.id : Number(r.id),
+    id: /^\d+$/.test(r.id) ? Number(r.id) : r.id,
     name: r.name,
     shop: r.shop,
     thumb: r.thumb,

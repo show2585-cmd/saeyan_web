@@ -1,10 +1,10 @@
 /** 보유 상품 탭. 메이크업 + 눈 세트처럼 여러 개에 들어갈 수 있음 */
 export type BoothTab = 'avatar' | 'hair' | 'outfit' | 'makeup' | 'eye' | 'etc'
 
-export type OwnedItemId = number | `eden:${number}`
+export type OwnedItemId = number | `eden:${number}` | `vtyle:${number}`
 
 export interface BoothItem {
-  /** BOOTH는 기존 숫자 ID, EDEN은 플랫폼 이름을 포함한 ID */
+  /** BOOTH는 기존 숫자 ID, EDEN · VTYLE은 플랫폼 이름을 포함한 ID */
   id: OwnedItemId
   name: string
   /** 제작자(상점) 이름 */
@@ -40,16 +40,19 @@ export const boothUrl = (id: number) => `https://booth.pm/ko/items/${id}`
 
 export function ownedItemUrl(id: OwnedItemId): string {
   if (typeof id === 'number') return boothUrl(id)
-  return `https://eden-world.net/ko/market/${id.slice('eden:'.length)}`
+  const no = id.split(':')[1]
+  return id.startsWith('vtyle:') ? `https://shop.vtyle.com/products/${no}?hl=ko` : `https://eden-world.net/ko/market/${no}`
 }
 
 export const ownedShopLabel = (item: BoothItem) =>
-  typeof item.id === 'string' ? `EDEN · ${item.shop}` : item.shop
+  typeof item.id === 'string' ? `${item.id.startsWith('vtyle:') ? 'VTYLE' : 'EDEN'} · ${item.shop}` : item.shop
 
 /** 문의 링크에서 플랫폼별 상품 ID를 읽음 */
 export function ownedItemIdOf(line: string): OwnedItemId | undefined {
   const eden = line.match(/https?:\/\/(?:www\.)?eden-world\.net\/(?:[a-z-]+\/)?market\/(\d+)(?=$|[/?#\s])/i)
-  return eden ? `eden:${Number(eden[1])}` : boothIdOf(line) || undefined
+  if (eden) return `eden:${Number(eden[1])}`
+  const vtyle = line.match(/https?:\/\/shop\.vtyle\.com\/(?:[a-z-]+\/)?products\/(\d+)(?=$|[/?#\s])/i)
+  return vtyle ? `vtyle:${Number(vtyle[1])}` : boothIdOf(line) || undefined
 }
 
 /** 링크 한 줄에서 BOOTH 상품 번호 읽기 (booth.pm/ko/items/1 · 상점.booth.pm/items/1 모두) */
