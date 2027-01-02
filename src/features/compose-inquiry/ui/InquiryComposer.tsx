@@ -2,6 +2,7 @@ import { Check } from "lucide-react";
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 
 import {
+  boothIdOf,
   clearOwnedLines,
   ItemRows,
   OwnedBrowser,
@@ -459,17 +460,23 @@ export function InquiryComposer({ onShowExample }: InquiryComposerProps) {
                 onChange={(e) => set("links", e.target.value)}
                 placeholder="BOOTH, EDEN 등 상품 페이지 링크"
               />
-              {/* 새얀 보유인지 상품 번호로 자동 판단: 미보유만 BOOTH 선물하기가 필요 */}
+              {/* 새얀 보유인지 상품 번호로 자동 판단: 미보유만 선물하기가 필요 */}
               {linkSplit.owned.length + linkSplit.notOwned.length > 0 && (
                 <p
                   className="text-muted-foreground -mt-1 text-sm"
                   aria-live="polite"
                 >
-                  새얀 보유{" "}
-                  <b className="text-foreground">{linkSplit.owned.length}</b>개
-                  · 미보유{" "}
-                  <b className="text-foreground">{linkSplit.notOwned.length}</b>
-                  개{linkSplit.notOwned.length > 0 && " (BOOTH 선물하기 필요)"}
+                  {linkSplit.notOwned.length === 0 ? (
+                    "보유 중인 상품이에요."
+                  ) : (
+                    <>
+                      새얀 보유{" "}
+                      <b className="text-foreground">{linkSplit.owned.length}</b>개
+                      · 미보유{" "}
+                      <b className="text-foreground">{linkSplit.notOwned.length}</b>
+                      개{linkSplit.notOwned.length > 0 && (linkSplit.notOwned.every((l) => boothIdOf(l)) ? " (BOOTH 선물하기 필요)" : " (선물하기 필요)")}
+                    </>
+                  )}
                 </p>
               )}
               {pickedIds.length > 0 && (

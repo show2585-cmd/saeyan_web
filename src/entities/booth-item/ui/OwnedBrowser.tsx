@@ -1,7 +1,7 @@
 import { ChevronDown, Search, UserRound, X } from 'lucide-react'
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
 
-import { cn } from '@/shared/lib'
+import { cn, searchText } from '@/shared/lib'
 
 import { boothItems } from '../model/list'
 import { boothTabs, ownedItemUrl, ownedShopLabel, type BoothItem, type BoothTab, type OwnedItemId } from '../model/types'
@@ -51,12 +51,12 @@ export function OwnedBrowser({
   const [open, setOpen] = useState<OwnedItemId | null>(null)
 
   const base = useMemo(() => {
-    const k = query.trim().toLowerCase()
+    const k = searchText(query)
     return sorted.filter(
       (b) =>
         (!shop || b.shop === shop) &&
         (!avatar || b.allAvatars || b.avatars.some((a) => a.startsWith(avatar))) &&
-        (!k || `${b.name} ${ownedShopLabel(b)}`.toLowerCase().includes(k)),
+        (!k || searchText(`${b.name} ${ownedShopLabel(b)}`).includes(k)),
     )
   }, [query, shop, avatar])
   const shown = tab === 'all' ? base : base.filter((b) => tabsOf(b).includes(tab))

@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { toast } from 'sonner'
 
 import { boothTabs, type BoothTab } from '@/entities/booth-item'
-import { cn } from '@/shared/lib'
+import { cn, searchText } from '@/shared/lib'
 import { Button, Dialog, DialogContent, DialogTitle, Input } from '@/shared/ui'
 
 import { avatarNameOf, findAvatars, type BoothText } from './avatars'
@@ -130,8 +130,8 @@ export function ItemsTab() {
   const [kind, setKind] = useState<BoothTab | null>(null)
   const [editing, setEditing] = useState<ItemRow | 'new' | null>(null)
   if (!rows.data) return <Loading query={rows} />
-  const word = q.trim().toLowerCase()
-  const list = rows.data.filter((r) => (!kind || r.tabs.includes(kind)) && (!word || `${r.name} ${r.shop} ${r.id}`.toLowerCase().includes(word)))
+  const word = searchText(q)
+  const list = rows.data.filter((r) => (!kind || r.tabs.includes(kind)) && (!word || searchText(`${r.name} ${r.shop} ${r.id}`).includes(word)))
   return (
     <Section title={`보유 상품 ${rows.data.length}개`} action={<Button onClick={() => setEditing('new')}>상품 추가</Button>}>
       <div className="mb-3 grid gap-2">

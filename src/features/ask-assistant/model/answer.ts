@@ -31,6 +31,7 @@ import {
 } from '@/entities/commission'
 import { findExample, works } from '@/entities/work'
 import { routePaths } from '@/shared/config'
+import { searchText } from '@/shared/lib'
 
 export interface Reply {
   text: string
@@ -52,7 +53,7 @@ interface Entry extends Omit<Reply, 'related' | 'miss'> {
 }
 
 /** 띄어쓰기 · 문장부호를 빼고 소문자로 (질문과 낱말을 같은 모양으로 맞춤) */
-const norm = (s: string) => s.toLowerCase().replace(/[^0-9a-z가-힣]/g, '')
+const norm = (s: string) => searchText(s).replace(/[^0-9a-z가-힣]/g, '')
 const bullet = (xs: readonly string[]) => xs.map((x) => `- ${x}`).join('\n')
 const PRICE_NOTE = '\n\n예상 금액이며 최종 금액은 상담 후 확정돼요.'
 const hasWork = (id: string | null) => (id && findExample(id) ? id : undefined)

@@ -107,7 +107,7 @@ export function mergePicksInto(links: string): string {
 
 /**
  * 링크 칸을 작가 보유 / 미보유로 나눔. 어디서 넣었든 상품 번호로 판단.
- * owned = 보유 상품(중복 제거), notOwned = 보유 목록에 없는 BOOTH 링크 줄, notes = 나머지 링크와 메모
+ * owned = 보유 상품(중복 제거), notOwned = 보유 목록에 없는 BOOTH · EDEN · VTYLE 링크 줄, notes = 나머지 링크와 메모
  */
 export function splitLinks(links: string) {
   const owned: BoothItem[] = []
@@ -123,7 +123,8 @@ export function splitLinks(links: string) {
     } else if (typeof id === 'number') {
       // 링크를 뒤에서부터 지우는 중이면 번호가 보유 상품 번호의 앞부분만 남음 — 미보유로 세지 않음
       if (!boothItems.some((b) => typeof b.id === 'number' && String(b.id).startsWith(String(id)))) notOwned.push(line)
-    } else notes.push(line)
+    } else if (id) notOwned.push(line)
+    else notes.push(line)
   }
   return { owned, notOwned, notes }
 }

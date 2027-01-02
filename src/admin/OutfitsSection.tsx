@@ -3,6 +3,7 @@ import { toast } from 'sonner'
 
 import { boothTabs, type BoothTab } from '@/entities/booth-item'
 import { works, type Work } from '@/entities/work'
+import { searchText } from '@/shared/lib'
 import { Button, Dialog, DialogContent, DialogTitle, Input } from '@/shared/ui'
 
 import { deleteRow, insertRow, updateRow, useSave, useTable, type ItemRow, type OutfitRow } from './db'
@@ -26,9 +27,9 @@ function OutfitForm({ work, row, name: firstName, items, onClose }: Editing & { 
   const [ids, setIds] = useState(() => (row?.item_ids ?? []).filter((id) => items.some((i) => i.id === id)))
   const [q, setQ] = useState('')
   const [kind, setKind] = useState<BoothTab | null>(null)
-  const word = q.trim().toLowerCase()
+  const word = searchText(q)
   const list = items.filter(
-    (r) => r.visible && !ids.includes(r.id) && (!kind || r.tabs.includes(kind)) && (!word || `${r.name} ${r.shop} ${r.id}`.toLowerCase().includes(word)),
+    (r) => r.visible && !ids.includes(r.id) && (!kind || r.tabs.includes(kind)) && (!word || searchText(`${r.name} ${r.shop} ${r.id}`).includes(word)),
   )
 
   const submit = (e: FormEvent) => {
