@@ -175,11 +175,10 @@ function WorkViewerBody({ work }: { work: Work }) {
           <section aria-label="예시 구성" className="mt-1 flex flex-col gap-3 border-t pt-4">
             <div>
               <h3 className="text-sm font-bold">예시 구성</h3>
-              <p className="text-muted-foreground mt-0.5 text-xs">사진에 쓴 상품이에요. 문의 양식에서 한 번에 담을 수 있어요.</p>
+              <p className="text-muted-foreground mt-0.5 text-xs">영상에 쓴 상품이에요. 문의 양식에서 한 번에 담을 수 있어요.</p>
             </div>
-            {outfits.map((o) => (
-              <div key={o.id}>
-                <p className="text-point mb-2 text-sm font-semibold">{o.name}</p>
+            {outfits.map((o, i) => (
+              <div key={o.id} role="group" aria-label={o.name} className={i ? 'border-t pt-3' : undefined}>
                 <ItemRows items={o.items} />
               </div>
             ))}

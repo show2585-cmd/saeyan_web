@@ -290,7 +290,7 @@ export function InquiryComposer({ onShowExample }: InquiryComposerProps) {
               {outfits.length > 0 && (
                 <SubField label="예시 구성">
                   <p className="text-muted-foreground text-sm">
-                    작품 사진에 쓴 상품이에요. 담으면 4단계 상품 링크에 들어가고, 거기서 하나씩 뺄 수 있어요.
+                    작품 영상에 쓴 상품이에요. 담으면 4단계 상품 링크에 들어가고, ×로 하나씩 뺄 수 있어요.
                   </p>
                   <ul className="grid gap-3">
                     {outfits.map((o) => {
@@ -308,11 +308,18 @@ export function InquiryComposer({ onShowExample }: InquiryComposerProps) {
                               onClick={() => toggleOutfit(ids)}
                             >
                               <span className="pill-text">
-                                {on ? "담음 ✓ 빼기" : "이 구성 담기"}
+                                {on ? "전부 빼기" : "이 구성 담기"}
                               </span>
                             </Button>
                           </div>
-                          <ItemRows items={o.items} className="sm:grid-cols-2" />
+                          <ItemRows
+                            items={o.items}
+                            className="sm:grid-cols-2"
+                            picked={pickedIds}
+                            onRemove={(x) =>
+                              set("links", toggleLinkLine(form.links, x))
+                            }
+                          />
                         </li>
                       );
                     })}
@@ -430,6 +437,13 @@ export function InquiryComposer({ onShowExample }: InquiryComposerProps) {
                   <b className="text-foreground">{linkSplit.notOwned.length}</b>
                   개{linkSplit.notOwned.length > 0 && " (BOOTH 선물하기 필요)"}
                 </p>
+              )}
+              {pickedIds.length > 0 && (
+                <PickedList
+                  ids={pickedIds}
+                  onRemove={(x) => set("links", toggleLinkLine(form.links, x))}
+                  onClear={() => set("links", clearOwnedLines(form.links))}
+                />
               )}
               <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
                 <button

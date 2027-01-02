@@ -33,6 +33,11 @@ export function useInquiryForm() {
   const setField = useCallback(<K extends keyof InquiryForm>(key: K, value: InquiryForm[K]) => {
     setState((s) => {
       const form = { ...s.form, [key]: value }
+      // 손으로 뺀 예시 상품은 잊음 (나중에 직접 다시 담으면 손님이 담은 상품으로 봄)
+      if (key === 'links') {
+        const now = pickedIdsIn(form.links)
+        form.outfitItems = form.outfitItems.filter((id) => now.includes(id))
+      }
       // 작품이나 작업 종류를 바꾸면 이전 작품의 예시 구성은 뺌
       if ((key === 'work' || key === 'kind') && s.form[key] !== value) {
         form.links = removeLinkItems(form.links, form.outfitItems)

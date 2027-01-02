@@ -113,7 +113,7 @@ export function OutfitsSection() {
   const [editing, setEditing] = useState<Editing | null>(null)
 
   return (
-    <Section title="개인작 예시 구성" hint="작품 사진에 쓴 상품이에요. 작품 상세에 나오고, 문의 양식에서 한 번에 담을 수 있어요.">
+    <Section title="개인작 예시 구성" hint="작품 영상에 쓴 상품이에요. 작품 상세에 나오고, 문의 양식에서 한 번에 담을 수 있어요.">
       {!outfits.data || !items.data ? (
         <Loading query={outfits.error ? outfits : items} />
       ) : (
