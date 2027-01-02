@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowUp } from 'lucide-react'
+import { ArrowDown, ArrowUp, GripVertical } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { toast } from 'sonner'
 
@@ -6,6 +6,7 @@ import { Button, Dialog, DialogContent, DialogTitle, Input, Textarea } from '@/s
 
 import { insertRow, updateRow, useSave, useTable, type GroupRow, type OptionRow, type TableName } from './db'
 import { Field, Loading, Money, Section, Toggle } from './parts'
+import { useDragSort } from './useDragSort'
 
 interface Change {
   table: TableName
@@ -41,6 +42,7 @@ export function PricingTab() {
   const groups = useTable('commission_option_groups', ['sort_order'])
   const options = useTable('commission_options', ['sort_order'])
   const save = useSave()
+  const drag = useDragSort()
   const [draft, setDraft] = useState<Record<string, Change>>({})
   const [adding, setAdding] = useState<GroupRow | null>(null)
   const count = Object.keys(draft).length
@@ -129,11 +131,11 @@ export function PricingTab() {
         const visible = edit('commission_option_groups', { title: g.title }, g, 'visible')
         const order = (o: OptionRow) => edit('commission_options', { name: o.name }, o, 'sort_order')
         const list = options.data.filter((o) => o.group_title === g.title).sort((a, b) => order(a).value - order(b).value)
-        /** 묶음 안에서 한 칸 옮기고 번호를 0부터 다시 매김. 다른 칸처럼 저장을 눌러야 반영됨 */
-        const move = (i: number, by: number) => {
+        /** 묶음 안에서 from번째를 to번째로 옮기고 번호를 0부터 다시 매김. 다른 칸처럼 저장을 눌러야 반영됨 */
+        const move = (from: number, to: number) => {
           const next = [...list]
-          const [x] = next.splice(i, 1)
-          next.splice(i + by, 0, x)
+          const [x] = next.splice(from, 1)
+          next.splice(to, 0, x)
           next.forEach((o, n) => order(o).onChange(n))
         }
         return (
@@ -155,10 +157,18 @@ export function PricingTab() {
                 const desc = edit('commission_options', key, o, 'description')
                 const shown = edit('commission_options', key, o, 'visible')
                 return (
-                  <li key={o.name} className="grid gap-2 py-3 first:pt-0 last:pb-0 sm:grid-cols-[auto_1fr_auto_auto] sm:items-start sm:gap-4">
-                    <div className="flex sm:flex-col">
-                      <Button variant="ghost" size="icon-sm" aria-label={`${o.name} 위로`} disabled={!i || save.isPending} onClick={() => move(i, -1)}><ArrowUp /></Button>
-                      <Button variant="ghost" size="icon-sm" aria-label={`${o.name} 아래로`} disabled={i === list.length - 1 || save.isPending} onClick={() => move(i, 1)}><ArrowDown /></Button>
+                  <li key={o.name} style={drag.style(g.title, i)} className={`grid gap-2 py-3 first:pt-0 last:pb-0 sm:grid-cols-[auto_1fr_auto_auto] sm:items-start sm:gap-4 ${drag.isDragging(g.title, i) ? 'bg-card shadow-lg' : ''}`}>
+                    <div className="flex items-center sm:flex-col">
+                      {/* 키보드로는 아래 화살표 버튼을 씀 */}
+                      <span
+                        title="끌어서 순서 바꾸기"
+                        onPointerDown={(e) => !save.isPending && list.length > 1 && drag.start(e, g.title, i, move)}
+                        className="text-muted-foreground hover:bg-muted grid size-9 cursor-grab touch-none place-items-center rounded-lg select-none active:cursor-grabbing sm:size-7"
+                      >
+                        <GripVertical aria-hidden className="size-4" />
+                      </span>
+                      <Button variant="ghost" size="icon-sm" aria-label={`${o.name} 위로`} disabled={!i || save.isPending} onClick={() => move(i, i - 1)}><ArrowUp /></Button>
+                      <Button variant="ghost" size="icon-sm" aria-label={`${o.name} 아래로`} disabled={i === list.length - 1 || save.isPending} onClick={() => move(i, i + 1)}><ArrowDown /></Button>
                     </div>
                     <div className={shown.value ? '' : 'opacity-50'}>
                       <p className="mb-1.5 text-sm font-semibold">{o.name}</p>
