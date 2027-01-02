@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>새얀 콘텐츠 관리 안내</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<style>
+  :root { --paper:#fafbfd; --card:#fff; --ink:#2c3760; --soft:#66708f; --line:#dfe4ef; --tint:#e7f5fa; color-scheme:light }
+  @media (prefers-color-scheme:dark) {
+    :root { --paper:#141a2e; --card:#1b2239; --ink:#c6cfdf; --soft:#949eb6; --line:#303a57; --tint:#22344a; color-scheme:dark }
+  }
+  * { box-sizing:border-box }
+  body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.7 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif; word-break:keep-all; overflow-wrap:break-word }
+  main { max-width:920px; margin:0 auto; padding:56px 20px 80px }
+  h1 { font-size:clamp(26px,5vw,34px); line-height:1.3; margin:0 0 12px }
+  h2 { font-size:21px; margin:52px 0 8px }
+  p { margin:0 0 14px; max-width:44em }
+  .soft { color:var(--soft) }
+  code { font:600 .9em/1.5 ui-monospace,Consolas,monospace; background:var(--tint); padding:2px 6px; border-radius:5px; overflow-wrap:anywhere }
+  table { width:100%; border-collapse:collapse; margin-top:16px; background:var(--card); border:1px solid var(--line) }
+  th,td { text-align:left; vertical-align:top; padding:13px 16px; border-bottom:1px solid var(--line) }
+  th { font-size:14px; color:var(--soft); font-weight:600 }
+  tbody tr:last-child td { border-bottom:0 }
+  .key { display:inline-block; margin-left:4px; font-size:12px; font-weight:700; border:1px solid currentColor; border-radius:99px; padding:0 8px; white-space:nowrap }
+  ol,ul { padding-left:1.4em; margin:12px 0 }
+  li { margin:7px 0; padding-left:4px }
+  .link { display:block; padding:12px 14px; margin:6px 0 14px; user-select:all }
+  @media (max-width:640px) {
+    main { padding-top:36px }
+    thead { display:none }
+    table,tbody,tr,td { display:block }
+    tr { padding:14px 16px; border-bottom:1px solid var(--line) }
+    tbody tr:last-child { border-bottom:0 }
+    td { padding:3px 0; border:0 }
+    td:last-child { color:var(--soft); font-size:15px }
+  }
+  @media print { body { background:#fff } tr { break-inside:avoid } }
+  h3 { font-size:17px; margin:28px 0 4px }
+  a { color:inherit; text-underline-offset:3px }
+  .note { background:var(--tint); border-radius:10px; padding:14px 18px; margin:16px 0 }
+  .note p:last-child { margin:0 }
+  .toc { display:flex; flex-wrap:wrap; gap:6px 18px; padding:0; margin:20px 0 0; list-style:none }
+  .toc li { margin:0; padding:0 }
+  @media (min-width:641px) { td:first-child { font-weight:600; width:27% } }
+  @media (max-width:640px) { td:first-child { font-weight:700 } td:last-child { color:inherit } td[data-site]::before { content:attr(data-site); display:block; font-size:13px; color:var(--soft) } }
+</style>
+</head>
+<body>
+<main>
+  <h1>콘텐츠 관리 안내</h1>
+  <p>가격, 할인, 보유 상품, 판매 상태, Q&amp;A는 <a href="https://heysaeyan.shop/admin">heysaeyan.shop/admin</a>에서 고칩니다. 코드를 고치거나 다시 배포하지 않아도 됩니다. 사진, 영상, 새 작품은 코드에서 고칩니다.</p>
+  <p class="soft">2027년 1월 2일 기준</p>
+  <ul class="toc">
+    <li><a href="#where">어디서 고치나</a></li>
+    <li><a href="#admin">관리자 페이지 쓰는 법</a></li>
+    <li><a href="#cases">자주 하는 일</a></li>
+    <li><a href="#code">코드에서 고치는 것</a></li>
+    <li><a href="#trouble">이상할 때</a></li>
+    <li><a href="#rules">지킬 것</a></li>
+  </ul>
+
+  <h2 id="where">어디서 고치나</h2>
+  <p>사이트는 두 곳입니다. <b>새얀 사이트</b>는 heysaeyan.shop, <b>커미션 페이지</b>는 아트머그에서 연결되는 saeyan.heysaeyan.workers.dev/3d-avatar입니다.</p>
+  <table>
+    <thead><tr><th>고칠 것</th><th>새얀 사이트</th><th>커미션 페이지</th></tr></thead>
+    <tbody>
+      <tr><td>보유 상품</td><td data-site="새얀 사이트">관리자 페이지</td><td data-site="커미션 페이지">관리자 페이지 (같이 바뀜)</td></tr>
+      <tr><td>세트 · 단독 작업 가격</td><td data-site="새얀 사이트">관리자 페이지의 “이 사이트” 칸</td><td data-site="커미션 페이지">관리자 페이지의 “아트머그” 칸</td></tr>
+      <tr><td>추가 옵션 이름 · 설명 · 가격</td><td data-site="새얀 사이트">관리자 페이지</td><td data-site="커미션 페이지">관리자 페이지 (같이 바뀜)</td></tr>
+      <tr><td>오픈 할인 · 후기 할인</td><td data-site="새얀 사이트">관리자 페이지</td><td data-site="커미션 페이지">관리자 페이지 (배너 문구까지 같이 바뀜)</td></tr>
+      <tr><td>개인작 판매 상태</td><td data-site="새얀 사이트">관리자 페이지</td><td data-site="커미션 페이지">관리자 페이지 (같이 바뀜)</td></tr>
+      <tr><td>Q&amp;A</td><td data-site="새얀 사이트">관리자 페이지 (챗봇도 함께)</td><td data-site="커미션 페이지"><b>따로</b> 커미션 저장소에서 고침</td></tr>
+      <tr><td>새 작품 · 사진 · 영상</td><td data-site="새얀 사이트">코드</td><td data-site="커미션 페이지">코드</td></tr>
+      <tr><td>새 옵션 묶음, 묶음 설명 글</td><td data-site="새얀 사이트">코드나 DB 작업 필요</td><td data-site="커미션 페이지">코드</td></tr>
+    </tbody>
+  </table>
+  <p style="margin-top:14px">견적 계산기(<code>/calc</code>)도 관리자 페이지의 가격으로 계산합니다. 직거래 할인은 “아트머그” 가격에서 “이 사이트” 가격을 뺀 금액입니다.</p>
+
+  <h2 id="admin">관리자 페이지 쓰는 법</h2>
+  <div class="note">
+    <p><b>저장 방식이 탭마다 다릅니다.</b> “가격 · 옵션”에서 고친 값은 화면 아래 <b>저장</b>을 눌러야 반영됩니다. 판매 상태와 다른 탭의 보임/숨김은 누르는 즉시 저장됩니다.</p>
+  </div>
+
+  <h3>판매 상태</h3>
+  <p>작품 옆의 판매중, 예약중, 판매 완료 중 하나를 누릅니다. 예약중이나 판매 완료인 작품은 문의 양식에서 고를 수 없습니다.</p>
+
+  <h3>보유 상품</h3>
+  <ol>
+    <li><b>상품 추가</b>를 누르고 BOOTH 상품 링크를 넣은 뒤 <b>불러오기</b>를 누릅니다. 이름, 상점, 사진, 출시일이 채워집니다.</li>
+    <li>이름을 다듬고 분류를 하나 이상 고릅니다. 대응 아바타도 고릅니다.</li>
+    <li><b>저장</b>을 누릅니다.</li>
+  </ol>
+  <p>EDEN 상품은 링크를 넣은 뒤 나머지를 직접 적습니다. 이미 있는 상품은 목록에서 눌러 고칩니다.</p>
+
+  <h3>가격 · 옵션</h3>
+  <ul>
+    <li><b>세트 · 단독 작업:</b> “이 사이트”와 “아트머그” 가격이 따로입니다. 가격을 올리거나 내릴 때 두 칸을 모두 확인하세요.</li>
+    <li><b>추가 옵션:</b> 가격 하나가 두 사이트에 같이 쓰입니다.</li>
+    <li><b>옵션 추가:</b> 이름은 나중에 바꿀 수 없으니 확인하고 추가하세요. 추가하면 바로 저장됩니다.</li>
+    <li><b>묶음의 준비중:</b> 새얀 사이트에는 가격 대신 “준비중”으로 나오고, 커미션 페이지에서는 묶음이 빠집니다.</li>
+    <li><b>숨김:</b> 두 사이트에서 모두 빠집니다. 다만 커미션 페이지의 “무료”, “상담 후 안내” 줄은 그 페이지 코드에서 빼야 합니다.</li>
+  </ul>
+
+  <h3>Q&amp;A</h3>
+  <p>질문을 추가하고 화살표로 순서를 바꿉니다. 챗봇도 답하게 하려면 “챗봇도 이 답을 씀”을 켜고, “챗봇이 알아들을 말”에 손님이 쓸 만한 단어를 두세 개 적습니다. 예: <code>해외, 외국</code></p>
+
+  <h2 id="cases">자주 하는 일</h2>
+  <table>
+    <thead><tr><th>상황</th><th>할 일</th></tr></thead>
+    <tbody>
+      <tr><td>개인작 예약이 들어옴</td><td>판매 상태에서 <b>예약중</b>. 거래가 끝나면 <b>판매 완료</b>, 취소되면 <b>판매중</b></td></tr>
+      <tr><td>새 의상이나 헤어를 삼</td><td>보유 상품에서 상품 추가</td></tr>
+      <tr><td>상품을 잠깐 내림</td><td>지우지 말고 <b>숨김</b>. 나중에 다시 켤 수 있습니다</td></tr>
+      <tr><td>오픈 할인이 끝남</td><td>가격 · 옵션에서 오픈 할인을 <b>0</b>으로 두고 저장. 가격과 커미션 페이지 배너에서 함께 빠집니다</td></tr>
+      <tr><td>세트 가격을 바꿈</td><td>“이 사이트”와 “아트머그” 칸을 모두 고치고 저장</td></tr>
+      <tr><td>옵션 이름을 바꿈</td><td>옛 옵션을 <b>숨김</b>으로 저장하고 새 이름으로 옵션 추가</td></tr>
+      <tr><td>같은 질문이 자주 옴</td><td>Q&amp;A에 추가하고 챗봇을 켬. 아트머그 손님도 묻는 내용이면 커미션 페이지 Q&amp;A에도 추가</td></tr>
+    </tbody>
+  </table>
+  <p style="margin-top:14px">고친 뒤에는 두 사이트를 새로고침해서 확인하세요. 새얀 사이트는 바로 바뀌고, 커미션 페이지는 1분쯤 걸립니다.</p>
+
+  <h2 id="code">코드에서 고치는 것</h2>
+  <p>GitHub의 <code>main</code>에 푸쉬하면 두 사이트 모두 몇 분 안에 자동으로 배포됩니다.</p>
+  <table>
+    <thead><tr><th>고칠 것</th><th>새얀 사이트 (saeyan_web)</th><th>커미션 페이지 (commission)</th></tr></thead>
+    <tbody>
+      <tr><td>작품 목록</td><td data-site="새얀 사이트"><code>src/entities/work/model/works.ts</code></td><td data-site="커미션 페이지"><code>character/3d-avatar/index.html</code>의 <code>WORKS</code></td></tr>
+      <tr><td>작품 사진 · 영상</td><td data-site="새얀 사이트"><code>public/</code></td><td data-site="커미션 페이지"><code>character/3d-avatar/works/</code></td></tr>
+      <tr><td>접수 중 / 쉬는 중 배지, 소개 글, 링크</td><td data-site="새얀 사이트"><code>src/shared/config/site.ts</code></td><td data-site="커미션 페이지"><code>character/3d-avatar/index.html</code></td></tr>
+      <tr><td>Q&amp;A</td><td data-site="새얀 사이트">관리자 페이지</td><td data-site="커미션 페이지"><code>character/3d-avatar/index.html</code></td></tr>
+    </tbody>
+  </table>
+  <h3>새 작품을 올리는 순서</h3>
+  <ol>
+    <li>두 저장소에 사진과 영상을 넣고 작품을 추가합니다. 이름(예: <code>SY-03</code>)은 <b>두 곳이 똑같아야</b> 판매 상태가 연결됩니다.</li>
+    <li>두 저장소를 푸쉬하고 배포를 기다립니다.</li>
+    <li>관리자 페이지의 판매 상태에 새 작품이 생기면 <b>판매중</b>을 누릅니다.</li>
+  </ol>
+  <p>커미션 페이지 코드에 적힌 가격과 <code>owned-items.js</code>는 DB를 못 읽을 때 나오는 예비 값입니다. 지우지 마세요. 자세한 내용은 <code>docs/commission-page-db.md</code>에 있습니다.</p>
+
+  <h2 id="trouble">이상할 때</h2>
+  <table>
+    <thead><tr><th>증상</th><th>확인할 것</th></tr></thead>
+    <tbody>
+      <tr><td>가격을 고쳤는데 그대로</td><td>화면 아래 <b>저장</b>을 눌렀는지 확인</td></tr>
+      <tr><td>커미션 페이지만 옛 값</td><td>1분 뒤 새로고침을 두 번. 첫 번째에는 옛 값이 한 번 더 나올 수 있습니다</td></tr>
+      <tr><td>BOOTH 불러오기가 안 됨</td><td>이름, 상점, 사진 주소, 출시일을 직접 적어도 저장됩니다</td></tr>
+      <tr><td>“관리자 계정이 아니에요”</td><td>다른 계정으로 로그인한 것입니다. 로그아웃하고 등록된 관리자 계정으로 로그인</td></tr>
+      <tr><td>두 사이트 모두 옛 값이고 관리자 페이지도 안 열림</td><td>Supabase에서 <code>saeyan-web</code> 프로젝트가 멈췄는지 확인하고, 멈췄으면 다시 켜기. 그동안 사이트에는 예비 값이 나옵니다</td></tr>
+      <tr><td>바꾼 적 없는 값이 바뀜</td><td>값을 되돌리고 관리자 비밀번호를 바꾼 뒤, 계정을 쓰는 사람에게 확인</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="rules">지킬 것</h2>
+  <ul>
+    <li><b>지우기보다 숨김을 씁니다.</b> 지운 상품과 질문은 되돌릴 수 없습니다.</li>
+    <li>여러 명이 동시에 같은 항목을 고치지 않습니다. 나중에 저장한 값이 남습니다.</li>
+    <li>관리자 비밀번호와 Supabase 비밀 키(secret)는 채팅, 문서, GitHub에 적지 않습니다. <code>.env</code> 파일도 GitHub에 올리지 않습니다.</li>
+    <li>고치기 전 값은 따로 기록되지 않습니다. 가격을 크게 바꾸기 전에는 화면을 찍어 두세요.</li>
+  </ul>
+</main>
+</body>
+</html>
