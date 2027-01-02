@@ -1,10 +1,11 @@
-import { ArrowDown, ArrowUp } from 'lucide-react'
+import { ArrowDown, ArrowUp, GripVertical } from 'lucide-react'
 import { useState } from 'react'
 
 import { Button, Dialog, DialogContent, DialogTitle, Input, Textarea } from '@/shared/ui'
 
 import { deleteRow, insertRow, updateRow, useSave, useTable, type FaqRow } from './db'
 import { Chip, DeleteButton, Field, Loading, Section, Toggle } from './parts'
+import { useDragSort } from './useDragSort'
 import { splitWords } from './words'
 
 const links = [
@@ -58,25 +59,39 @@ function FaqForm({ row, last, onClose }: { row: FaqRow | null; last: number; onC
 export function FaqTab() {
   const rows = useTable('faqs', ['sort_order', 'id'])
   const save = useSave()
+  const drag = useDragSort()
   const [editing, setEditing] = useState<FaqRow | 'new' | null>(null)
+  /** 저장이 끝날 때까지 보여 줄 새 순서. 없으면 놓자마자 원래 자리로 튀었다가 옮겨짐 */
+  const [moved, setMoved] = useState<FaqRow[] | null>(null)
   if (!rows.data) return <Loading query={rows} />
-  const list = rows.data
-  const move = (i: number, by: number) => {
+  const list = moved ?? rows.data
+  const move = (from: number, to: number) => {
     const next = [...list]
-    const [x] = next.splice(i, 1)
-    next.splice(i + by, 0, x)
-    save.mutate(() =>
-      Promise.all(next.flatMap((r, n) => (r.sort_order === (n + 1) * 10 ? [] : [updateRow('faqs', { id: r.id }, { sort_order: (n + 1) * 10 })]))),
+    const [x] = next.splice(from, 1)
+    next.splice(to, 0, x)
+    setMoved(next)
+    save.mutate(
+      () =>
+        Promise.all(next.flatMap((r, n) => (r.sort_order === (n + 1) * 10 ? [] : [updateRow('faqs', { id: r.id }, { sort_order: (n + 1) * 10 })]))),
+      { onSettled: () => setMoved(null) },
     )
   }
   return (
-    <Section title="Q&A" hint="문의 페이지와 챗봇에 나와요." action={<Button onClick={() => setEditing('new')}>질문 추가</Button>}>
+    <Section title="Q&A" hint="문의 페이지와 챗봇에 나와요. 왼쪽 손잡이를 끌면 순서가 바뀌고 바로 저장돼요." action={<Button onClick={() => setEditing('new')}>질문 추가</Button>}>
       <ul className="divide-y">
         {list.map((r, i) => (
-          <li key={r.id} className="flex items-center gap-2 py-3 first:pt-0 last:pb-0 sm:gap-3">
-            <div className="flex flex-col">
-              <Button variant="ghost" size="icon-sm" aria-label="위로" disabled={!i || save.isPending} onClick={() => move(i, -1)}><ArrowUp /></Button>
-              <Button variant="ghost" size="icon-sm" aria-label="아래로" disabled={i === list.length - 1 || save.isPending} onClick={() => move(i, 1)}><ArrowDown /></Button>
+          <li key={r.id} style={drag.style('faqs', i)} className={`flex items-center gap-2 py-3 first:pt-0 last:pb-0 sm:gap-3 ${drag.isDragging('faqs', i) ? 'bg-card shadow-lg' : ''}`}>
+            <div className="flex flex-col items-center">
+              {/* 키보드로는 아래 화살표 버튼을 씀 */}
+              <span
+                title="끌어서 순서 바꾸기"
+                onPointerDown={(e) => !save.isPending && list.length > 1 && drag.start(e, 'faqs', i, move)}
+                className="text-muted-foreground hover:bg-muted grid size-9 cursor-grab touch-none place-items-center rounded-lg select-none active:cursor-grabbing sm:size-7"
+              >
+                <GripVertical aria-hidden className="size-4" />
+              </span>
+              <Button variant="ghost" size="icon-sm" aria-label="위로" disabled={!i || save.isPending} onClick={() => move(i, i - 1)}><ArrowUp /></Button>
+              <Button variant="ghost" size="icon-sm" aria-label="아래로" disabled={i === list.length - 1 || save.isPending} onClick={() => move(i, i + 1)}><ArrowDown /></Button>
             </div>
             <button type="button" onClick={() => setEditing(r)} className={`min-w-0 flex-1 text-left ${r.visible ? '' : 'opacity-50'}`}>
               <p className="font-semibold">{r.question}</p>
