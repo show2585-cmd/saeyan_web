@@ -46,10 +46,12 @@ export function WorkTile({ work, onOpen, featured, fill, className }: WorkTilePr
               ref={badge}
               className={cn(
                 'inline-flex h-[19px] shrink-0 items-center rounded-full px-2.5 text-xs font-medium',
-                work.status === 'available' ? 'bg-lav text-[#2c3760]' : 'bg-muted text-muted-foreground',
+                work.status === 'available' && 'bg-lav text-[#2c3760]',
+                work.status === 'reserved' && 'bg-[#2c3760] text-white dark:bg-[#96d6e2] dark:text-[#141a2e]',
+                work.status === 'sold' && 'bg-muted text-muted-foreground',
               )}
             >
-              <span className="pill-text">{work.status === 'available' ? '개인작' : '판매 완료'}</span>
+              <span className="pill-text">{work.status === 'available' ? '개인작' : work.status === 'reserved' ? '예약중' : '판매 완료'}</span>
             </span>
           )}
         </span>

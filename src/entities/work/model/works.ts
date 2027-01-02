@@ -27,7 +27,7 @@ export const works: Work[] = [
     id: 'miltina-a',
     title: 'SY-02',
     kind: 'personal',
-    status: 'available',
+    status: 'reserved',
     base: '밀티나',
     baseUrl: 'https://booth.pm/ko/items/6538026',
     cover: '/miltina-a-card.webp',

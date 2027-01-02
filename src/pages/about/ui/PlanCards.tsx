@@ -8,7 +8,7 @@ import { cn } from "@/shared/lib";
 
 /** 개인작 카드를 누르면 열 작품: 판매 중인 개인작이 먼저 */
 const personalWork =
-  works.find((w) => w.kind === "personal" && w.status !== "sold") ??
+  works.find((w) => w.kind === "personal" && w.status === "available") ??
   works.find((w) => w.kind === "personal") ??
   null;
 

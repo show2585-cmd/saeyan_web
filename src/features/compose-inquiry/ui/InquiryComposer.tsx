@@ -250,7 +250,7 @@ export function InquiryComposer({ onShowExample }: InquiryComposerProps) {
                 <SubField label="작품 선택">
                   <ChipGroup label="작품 선택">
                     {works
-                      .filter((w) => w.kind === "personal" && w.status !== "sold")
+                      .filter((w) => w.kind === "personal" && w.status === "available")
                       .map((w, i) => (
                         <Chip
                           key={w.id}

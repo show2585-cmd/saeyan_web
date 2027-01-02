@@ -159,7 +159,7 @@ function planEntries(): Entry[] {
       text:
         `개인작: ${glossary.개인작}\n\n${priceLine('personal')}\n\n${bullet(personalNotes)}` +
         (personal.length
-          ? `\n\n지금 올라온 개인작:\n${bullet(personal.map((w) => `${w.title} (베이스 ${w.base ?? '-'}) · ${w.status === 'sold' ? '판매 완료' : '판매 중'}`))}`
+          ? `\n\n지금 올라온 개인작:\n${bullet(personal.map((w) => `${w.title} (베이스 ${w.base ?? '-'}) · ${w.status === 'sold' ? '판매 완료' : w.status === 'reserved' ? '예약중' : '판매 중'}`))}`
           : '') +
         PRICE_NOTE,
       link: { to: routePaths.works, label: '개인작 보기' },

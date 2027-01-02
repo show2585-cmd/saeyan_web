@@ -15,7 +15,7 @@ export interface Work {
   title: string
   kind: WorkKind
   /** 개인작 판매 상태 */
-  status?: 'available' | 'sold'
+  status?: 'available' | 'reserved' | 'sold'
   /** 사용한 BOOTH 베이스 아바타 */
   base?: string
   /** 베이스 아바타 BOOTH 링크 (상세 창에서만 보여 줌) */

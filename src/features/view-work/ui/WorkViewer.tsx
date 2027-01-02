@@ -182,10 +182,19 @@ function WorkViewerBody({ work }: { work: Work }) {
               </>
             ) : (
               <>
-                <Button size="lg" className="rounded-full px-6" asChild>
-                  <Link to={`${routePaths.contact}?work=${encodeURIComponent(work.title)}`}>
+                {work.status === 'reserved' && (
+                  <span className="inline-flex h-7 items-center rounded-full bg-[#2c3760] px-3 text-sm font-medium text-white dark:bg-[#96d6e2] dark:text-[#141a2e]">
+                    <span className="pill-text">예약중</span>
+                  </span>
+                )}
+                <Button size="lg" className="rounded-full px-6" disabled={work.status === 'reserved'} asChild={work.status !== 'reserved'}>
+                  {work.status === 'reserved' ? (
                     <span className="pill-text">이 아바타로 견적 내기</span>
-                  </Link>
+                  ) : (
+                    <Link to={`${routePaths.contact}?work=${encodeURIComponent(work.title)}`}>
+                      <span className="pill-text">이 아바타로 견적 내기</span>
+                    </Link>
+                  )}
                 </Button>
               </>
             )}

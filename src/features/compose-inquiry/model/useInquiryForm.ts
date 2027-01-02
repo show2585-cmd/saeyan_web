@@ -14,7 +14,10 @@ function initialState(): { form: InquiryForm; counts: Counts } {
   // 개인작 창의 '이 아바타로 견적 내기'로 오면 (?work=작품 이름) 개인작 · 작품 이름 · 아바타에 든 옵션(전부 체크)을 미리 채움
   const work = q.get('work')?.trim()
   if (work) {
-    const w = works.find((x) => x.title === work && x.status !== 'sold')
+    const found = works.find((x) => x.title === work)
+    // 예약중·판매 완료 작품은 주소로 와도 고르지 않음
+    if (found?.status === 'reserved' || found?.status === 'sold') return { form: { ...initialForm, links, kind: 'personal' }, counts: {} }
+    const w = found
     const bundle = w?.includedOptions ?? []
     const bundleFree = w?.freeOptions ?? []
     return { form: { ...initialForm, links, kind: 'personal', work, bundle, bundleOn: bundle, bundleFree }, counts: {} }
