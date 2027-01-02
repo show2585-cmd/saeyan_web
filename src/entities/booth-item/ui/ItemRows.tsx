@@ -1,4 +1,4 @@
-import { X } from 'lucide-react'
+import { Check, X } from 'lucide-react'
 
 import { cn } from '@/shared/lib'
 
@@ -7,7 +7,7 @@ import { ownedItemUrl, ownedShopLabel, type BoothItem, type OwnedItemId } from '
 interface ItemRowsProps {
   items: BoothItem[]
   className?: string
-  /** 담긴 상품. 이 상품에만 빼기(×)가 나옴 */
+  /** 담긴 상품. 이 상품에만 사진의 체크와 빼기(×)가 나옴 */
   picked?: OwnedItemId[]
   onRemove?: (id: OwnedItemId) => void
 }
@@ -24,7 +24,15 @@ export function ItemRows({ items, className, picked, onRemove }: ItemRowsProps) 
             rel="noopener noreferrer"
             className="group focus-visible:ring-ring flex min-w-0 flex-1 items-center gap-2.5 rounded-lg outline-none focus-visible:ring-2"
           >
-            <img src={b.thumb} alt="" loading="lazy" className="bg-muted size-11 shrink-0 rounded-lg object-cover" />
+            <span className="relative shrink-0">
+              <img src={b.thumb} alt="" loading="lazy" className="bg-muted size-11 rounded-lg object-cover" />
+              {picked?.includes(b.id) && (
+                <span className="bg-primary text-primary-foreground ring-card absolute -top-1.5 -left-1.5 grid size-5 place-items-center rounded-full ring-2">
+                  <Check aria-hidden className="size-3" strokeWidth={3.5} />
+                  <span className="sr-only">담음</span>
+                </span>
+              )}
+            </span>
             <span className="min-w-0 text-sm">
               <span className="block truncate font-medium underline-offset-4 group-hover:underline">{b.name}</span>
               <span className="text-muted-foreground block truncate text-xs">{ownedShopLabel(b)}</span>

@@ -1,3 +1,4 @@
+import { Check } from "lucide-react";
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 
 import {
@@ -151,6 +152,14 @@ export function InquiryComposer({ onShowExample }: InquiryComposerProps) {
           .map((o) => ({ ...o, items: ownedItemsOf(o.itemIds) }))
           .filter((o) => o.items.length > 0)
       : [];
+  const pickedCount = (o: (typeof outfits)[number]) =>
+    o.items.filter((b) => pickedIds.includes(b.id)).length;
+  // 구성끼리 상품이 겹칠 수 있어서, 통째로 담은 구성이 없을 때 가장 많이 담긴 하나만 '일부 담음'으로 보여 줌
+  const partialOutfit = outfits.some((o) => pickedCount(o) === o.items.length)
+    ? undefined
+    : outfits
+        .filter((o) => pickedCount(o) > 0)
+        .sort((a, b) => pickedCount(b) - pickedCount(a))[0];
   useEffect(() => {
     setBoothPicks(pickedIdsIn(form.links));
   }, [form.links]);
@@ -295,27 +304,54 @@ export function InquiryComposer({ onShowExample }: InquiryComposerProps) {
                   <ul className="grid gap-3">
                     {outfits.map((o) => {
                       const ids = o.items.map((b) => b.id);
-                      const on = ids.every((x) => pickedIds.includes(x));
+                      const count = pickedCount(o);
+                      const on = count === ids.length;
+                      const partial = !on && o === partialOutfit;
                       return (
-                        <li key={o.id} className="bg-card rounded-2xl border p-4">
+                        <li
+                          key={o.id}
+                          className={cn(
+                            "rounded-2xl border-2 p-4 transition-colors",
+                            on ? "border-primary bg-accent" : "bg-card",
+                          )}
+                        >
                           <div className="mb-3 flex items-center justify-between gap-3">
-                            <b className="min-w-0 text-sm break-words">{o.name}</b>
+                            <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
+                              <b className="min-w-0 text-sm break-words">{o.name}</b>
+                              <span role="status">
+                                {on && (
+                                  <span className="bg-primary text-primary-foreground inline-flex h-7 items-center gap-1 rounded-full px-2.5 text-[13px] font-bold">
+                                    <Check aria-hidden className="size-3.5" strokeWidth={3} />
+                                    <span className="pill-text">{count}개 담았어요</span>
+                                  </span>
+                                )}
+                                {partial && (
+                                  <span className="text-point text-[13px] font-semibold">
+                                    {ids.length}개 중 {count}개 담음
+                                  </span>
+                                )}
+                              </span>
+                            </div>
                             <Button
                               type="button"
                               variant={on ? "outline" : "default"}
-                              className="h-9 rounded-full px-4"
+                              className="h-9 shrink-0 rounded-full px-4"
                               aria-label={`${o.name} ${on ? "빼기" : "담기"}`}
                               onClick={() => toggleOutfit(ids)}
                             >
                               <span className="pill-text">
-                                {on ? "전부 빼기" : "이 구성 담기"}
+                                {on
+                                  ? "전부 빼기"
+                                  : partial
+                                    ? "나머지 담기"
+                                    : "이 구성 담기"}
                               </span>
                             </Button>
                           </div>
                           <ItemRows
                             items={o.items}
                             className="sm:grid-cols-2"
-                            picked={pickedIds}
+                            picked={on || partial ? pickedIds : undefined}
                             onRemove={(x) =>
                               set("links", toggleLinkLine(form.links, x))
                             }
