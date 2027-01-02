@@ -32,5 +32,19 @@
         }
       ]
     }
+  ],
+  "crons": [
+    {
+      "path": "/api/keep-alive?n=1",
+      "schedule": "0 0 * * *"
+    },
+    {
+      "path": "/api/keep-alive?n=2",
+      "schedule": "0 8 * * *"
+    },
+    {
+      "path": "/api/keep-alive?n=3",
+      "schedule": "0 16 * * *"
+    }
   ]
 }

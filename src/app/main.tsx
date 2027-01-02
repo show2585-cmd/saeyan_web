@@ -1,7 +1,9 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 
-import { OWNED_BASE } from '@/shared/config/owned'
+// 목록을 쓰는 화면 코드보다 먼저 받아야 해서 index를 거치지 않고 쿼리만 가져옴
+import { boothItemsQuery } from '@/entities/booth-item/api/queries'
+import { queryClient } from '@/shared/api'
 import { startAnalytics } from '@/shared/lib/analytics'
 
 import './styles/index.css'
@@ -13,15 +15,12 @@ const isMedia = (t: EventTarget | null) => t instanceof Element && !!t.closest('
 document.addEventListener('contextmenu', (e) => { if (isMedia(e.target)) e.preventDefault() })
 document.addEventListener('dragstart', (e) => { if (isMedia(e.target)) e.preventDefault() })
 
-/** 보유 상품 목록을 커미션 페이지에서 받아 옴. 1.5초 안에 못 받으면 저장해 둔 목록으로 진행 */
+/** 보유 상품 목록을 DB에서 받아 옴. 1.5초 안에 못 받으면 저장해 둔 목록으로 진행 */
 const loadOwnedItems = () =>
-  new Promise<void>((done) => {
-    const script = document.createElement('script')
-    script.src = `${OWNED_BASE}owned-items.js`
-    script.onload = script.onerror = () => done()
-    window.setTimeout(done, 1500)
-    document.head.append(script)
-  })
+  Promise.race([
+    queryClient.fetchQuery(boothItemsQuery).catch((e: unknown) => console.warn('보유 상품을 DB에서 못 받음', e)),
+    new Promise((done) => window.setTimeout(done, 1500)),
+  ])
 
 // 목록을 쓰는 코드는 읽어 올 때 한 번 계산하므로, 목록을 받은 뒤에 앱을 불러옴
 loadOwnedItems()

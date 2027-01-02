@@ -1,3 +1,4 @@
+export { boothItemsQuery } from './api/queries'
 export { boothItems } from './model/list'
 export {
   clearOwnedLines,

@@ -1,17 +1,10 @@
-import { OWNED_BASE } from '@/shared/config/owned'
+import { queryClient } from '@/shared/api'
 
+import { boothItemsQuery } from '../api/queries'
 import { boothItems as saved } from './items'
 import type { BoothItem } from './types'
 
-declare global {
-  interface Window {
-    OWNED_ITEMS?: BoothItem[]
-  }
-}
+const loaded = queryClient.getQueryData(boothItemsQuery.queryKey)
 
-/** 커미션 페이지에서 읽어 온 목록. 못 읽었으면 빌드할 때 저장해 둔 목록(items.ts) */
-export const boothItems: BoothItem[] = window.OWNED_ITEMS?.length
-  ? window.OWNED_ITEMS.map((item) =>
-      item.thumb.startsWith('http') ? item : { ...item, thumb: OWNED_BASE + item.thumb },
-    )
-  : saved
+/** 앱을 띄우기 전에 DB에서 받아 둔 목록(main.tsx). 못 받았으면 빌드할 때 저장해 둔 목록(items.ts) */
+export const boothItems: BoothItem[] = loaded?.length ? loaded : saved
