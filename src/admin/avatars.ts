@@ -92,10 +92,16 @@ const hasWord = (text: string, word: string) => {
   return new RegExp(side ? `(?<![${side}])${w}(?![${side}])` : w).test(text)
 }
 
+/** 됨 · 따로 문의 · 안 됨 · 조건부 */
+type Answer = 'ok' | 'ask' | 'no' | 'rule' | null
+
 export interface BoothText {
   title: string
   body: string
   tags: string[]
+  /** 상품 페이지에 걸린 이용 규약(VN3 양식)에서 읽은 것. 못 읽으면 null */
+  terms?: { stream: Answer; company: Answer; special: string } | null
+  hasTerms?: boolean
 }
 
 /** 상품 글에서 대응 아바타를 찾음. count는 제목에 적힌 대응 수(없으면 찾은 수) */

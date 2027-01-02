@@ -54,8 +54,8 @@ function ItemForm({ row, all, onClose }: { row: ItemRow | null; all: ItemRow[]; 
       const found = text && !info.tabs?.includes('avatar') ? findAvatars(text, all) : { avatars: [], count: 0 }
       const note = text ? findNote(text) : ''
       set({ ...info, avatars: found.avatars, avatar_count: found.count, note: note || null })
-      if (note) toast.warning(`주의 표시에 '${note}' 문구를 넣었어요. 상품 글의 이용 조건을 확인해 주세요.`)
-      else if (info.tabs?.includes('avatar')) toast.info('아바타는 이용 규약이 다른 페이지에 있는 경우가 많아요. 주의 표시를 직접 확인해 주세요.')
+      if (note) toast.warning(`주의 표시에 '${note}' 문구를 넣었어요. 상품 페이지의 이용 조건을 확인해 주세요.`)
+      else if (text && !text.terms && (text.hasTerms || info.tabs?.includes('avatar'))) toast.info('이용 규약 파일을 못 읽었어요. 주의 표시가 필요한지 직접 확인해 주세요.')
       if (!found.avatars.length) toast.success('불러왔어요. 이름과 분류, 대응 아바타를 확인해 주세요.')
       else if (found.count > found.avatars.length) toast.warning(`대응 ${found.count}개 중 ${found.avatars.length}개를 찾았어요. 나머지는 직접 골라 주세요.`)
       else toast.success(`불러왔어요. 대응 아바타 ${found.avatars.length}개도 골라 뒀으니 확인해 주세요.`)
