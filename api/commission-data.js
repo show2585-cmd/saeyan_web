@@ -1,4 +1,4 @@
-// 아트머그 커미션 페이지(saeyan.heysaeyan.workers.dev)가 불러 쓰는 스크립트. 넣는 법: docs/commission-page-db.md
+// 아트머그 커미션 페이지(saeyan.heysaeyan.workers.dev)가 불러 쓰는 스크립트 (같은 저장소의 견적 계산기 calc도 씀). 안내: docs/commission-page-db.md
 // DB를 못 읽으면 아무것도 바꾸지 않아서, 그 페이지에 적혀 있는 값이 그대로 나온다.
 const SITE = 'https://heysaeyan.shop'
 
@@ -12,7 +12,20 @@ function client(db) {
     applyItems() {
       window.OWNED_ITEMS = db.items
     },
+    directOff: db.directOff,
+    /** 판매 상태. DB에 있는 작품만 맞춤 */
+    applyWorks(WORKS) {
+      for (const w of WORKS) {
+        const status = db.statuses[w.name]
+        if (!status) continue
+        w.sold = status === 'sold'
+        w.reserved = status === 'reserved'
+      }
+    },
     applyPrices(SETS, GROUPS) {
+      // 관리자 페이지에서 숨기거나 준비중으로 바꾼 묶음은 뺌
+      for (let i = GROUPS.length - 1; i >= 0; i--)
+        if (GROUPS[i].title !== '단독 작업' && !db.groups.some((g) => g.title === GROUPS[i].title)) GROUPS.splice(i, 1)
       for (const kind of ['debut', 'personal'])
         SETS[kind].list.forEach((x) => {
           const found = db.sets[kind].find((s) => s.name === x.name)
@@ -58,19 +71,27 @@ export async function GET() {
     return res.json()
   }
   try {
-    const [rows, [{ data: d }]] = await Promise.all([
+    const [rows, [{ data: d }], works] = await Promise.all([
       read('booth_items?select=*&order=released.desc,sort_order'),
       read('commission_pricing?select=data'),
+      read('work_status?select=title,status'),
     ])
     if (!rows.length || !d.groups?.length || !d.singles?.length || !d.sets?.debut || !d.sets.personal)
       throw new Error('incomplete')
     const artmug = (list) => list.map((x) => ({ name: x.name, price: x.artmugPrice }))
+    const off = (list, name) => Object.fromEntries(list.map((x) => [x[name], x.artmugPrice - x.price]))
     const db = {
       openDiscount: d.openDiscount,
       reviewDiscount: d.reviewDiscount,
       sets: { debut: artmug(d.sets.debut), personal: artmug(d.sets.personal) },
       singles: d.singles.filter((s) => s.artmugName).map((s) => ({ name: s.artmugName, price: s.artmugPrice })),
       groups: d.groups.filter((g) => !g.soon).map(({ title, rows }) => ({ title, rows })),
+      // 직거래(heysaeyan.shop)가 얼마나 싼지. 견적 계산기(calc)가 씀
+      directOff: {
+        sets: { debut: off(d.sets.debut, 'name'), personal: off(d.sets.personal, 'name') },
+        singles: off(d.singles.filter((s) => s.artmugName), 'artmugName'),
+      },
+      statuses: Object.fromEntries(works.map((w) => [w.title, w.status])),
       items: rows.map((r) => ({
         id: r.id.startsWith('eden:') ? r.id : Number(r.id),
         name: r.name,

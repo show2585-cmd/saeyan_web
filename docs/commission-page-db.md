@@ -1,46 +1,28 @@
-# 커미션 페이지를 DB에 연결하기
+# 커미션 페이지와 DB 연결
 
-대상: 아트머그 커미션 페이지 `https://saeyan.heysaeyan.workers.dev/3d-avatar/`의 `index.html`을 고치는 분
+아트머그 커미션 페이지(`https://saeyan.heysaeyan.workers.dev/3d-avatar/`)와 견적 계산기(`/calc/`)는 `https://heysaeyan.shop/api/commission-data`를 불러서 관리자 페이지에서 고친 값을 씁니다.
 
-아래 네 곳을 고쳐서 배포하면 보유 상품, 가격, 옵션, 할인을 Supabase에서 읽습니다.
-DB를 못 읽으면 지금 페이지에 적혀 있는 값이 그대로 나오므로, 기존 데이터와 `owned-items.js`는 지우지 마세요.
+- 데이터 쪽: 이 저장소의 `api/commission-data.js`
+- 페이지 쪽: `heysaeyan/commission` 저장소의 `character/3d-avatar/index.html`, `event-banner.js`, `character/calc/index.html`
 
-## 1. 데이터 불러오기
+## 관리자 페이지를 따라 바뀌는 것
 
-`/* ───── 여기만 고치면 되는 데이터 ───── */`가 있는 `<script>` **바로 위**에 한 줄을 넣습니다.
+- 보유 상품
+- 세트와 단독 작업 가격 (아트머그 가격), 추가 옵션의 이름, 설명, 가격
+- 숨기거나 준비중으로 바꾼 옵션 묶음은 빠짐
+- 오픈 할인과 후기 할인: 가격 계산, 이벤트 배너, 후기 이벤트 안내 글
+- 개인작의 판매중 / 예약중 / 판매완료
+- 견적 계산기의 직거래 할인: 관리자 페이지의 아트머그 가격과 이 사이트 가격의 차이
 
-```html
-<script src="https://heysaeyan.shop/api/commission-data"></script>
-```
+## 커미션 저장소에서 직접 고쳐야 하는 것
 
-## 2. 할인
-
-두 줄을 이렇게 바꿉니다.
-
-```js
-const OPEN_DISCOUNT = window.SAEYAN_DB?.openDiscount ?? 10000;
-const REVIEW_DISCOUNT = window.SAEYAN_DB?.reviewDiscount ?? 10000;
-```
-
-## 3. 가격과 옵션
-
-`const GROUPS = [ ... ].filter(g => !g.hidden);` **바로 아래**에 한 줄을 넣습니다.
-
-```js
-window.SAEYAN_DB?.applyPrices(SETS, GROUPS);
-```
-
-## 4. 보유 상품
-
-`<script src="owned-items.js"></script>` **바로 아래**에 한 줄을 넣습니다.
-
-```html
-<script>window.SAEYAN_DB?.applyItems();</script>
-```
+- 새 작품, 작품 사진과 영상
+- 새 옵션 묶음, 묶음 설명 글 (예: `첫 세팅 30,000원 별도`)
+- `무료`, `상담 후 안내`처럼 금액이 아닌 줄
+- Q&A
 
 ## 알아 둘 점
 
-- DB에서 고친 내용은 1분쯤 뒤부터 나옵니다. 그 뒤 첫 방문자는 한 번 옛 값을 볼 수 있습니다.
-- 세트와 단독 작업은 `artmug_price`, 추가 옵션은 `price`를 씁니다. 추가 옵션 가격은 두 사이트가 같습니다.
-- `무료`, `상담 후 안내`처럼 금액이 아닌 줄과 묶음 설명 글은 페이지에 적힌 대로 나옵니다.
-- 할인 금액을 바꾸면 `event-banner.js`의 문구와 후기 이벤트 설명 글은 직접 고쳐야 합니다.
+- 고친 내용은 1분쯤 뒤부터 나옵니다. 그 뒤 첫 방문자는 한 번 옛 값을 볼 수 있습니다.
+- DB를 못 읽으면 커미션 페이지에 적혀 있는 값이 나옵니다. 그래서 기존 데이터와 `owned-items.js`는 지우지 마세요.
+- 계산기는 `index.html`의 `const SETS = {`부터 `].filter(g => !g.hidden);`까지를 글자째 읽습니다. 이 두 줄은 바꾸지 마세요.
