@@ -11,6 +11,7 @@ import { InquiriesTab } from './InquiriesTab'
 import { ItemsTab } from './ItemsTab'
 import { Field } from './parts'
 import { PricingTab } from './PricingTab'
+import { StatsTab } from './StatsTab'
 import { StatusTab } from './StatusTab'
 
 const tabs = [
@@ -19,6 +20,7 @@ const tabs = [
   { id: 'items', label: '보유 상품', view: ItemsTab },
   { id: 'pricing', label: '가격 · 옵션', view: PricingTab },
   { id: 'faq', label: 'Q&A', view: FaqTab },
+  { id: 'stats', label: '통계', view: StatsTab },
 ] as const
 
 const Center = ({ children }: { children: ReactNode }) => (
@@ -113,8 +115,8 @@ function Panel({ session }: { session: Session }) {
           </button>
         ))}
       </nav>
-      {/* 탭을 옮겨도 고치던 내용이 남도록 숨기기만 함 */}
-      {tabs.map((t) => (
+      {/* 탭을 옮겨도 고치던 내용이 남도록 숨기기만 함. 통계는 고칠 게 없어 열 때만 불러옴 */}
+      {tabs.filter((t) => t.id !== 'stats' || tab === 'stats').map((t) => (
         <main key={t.id} hidden={tab !== t.id}><t.view /></main>
       ))}
     </div>
