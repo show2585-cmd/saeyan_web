@@ -59,6 +59,15 @@ export function useInquiryForm() {
     })
   }, [])
 
+  /** 예시 상품 하나만 담기 · 빼기. 여기서 담은 것도 예시 구성이라 작품을 바꾸면 같이 빠짐 */
+  const toggleOutfitItem = useCallback((id: OwnedItemId) => {
+    setState((s) => {
+      const had = pickedIdsIn(s.form.links).includes(id)
+      const others = s.form.outfitItems.filter((x) => x !== id)
+      return { ...s, form: { ...s.form, links: had ? removeLinkItems(s.form.links, [id]) : addLinkItems(s.form.links, [id]), outfitItems: had ? others : [...others, id] } }
+    })
+  }, [])
+
   const changeCount = useCallback((key: string, delta: number) => {
     setState((s) => {
       const [gi, ri] = key.split('-').map(Number)
@@ -70,5 +79,5 @@ export function useInquiryForm() {
 
   const result = useMemo(() => build(state.form, state.counts), [state])
 
-  return { form: state.form, counts: state.counts, setField, toggleOutfit, changeCount, result }
+  return { form: state.form, counts: state.counts, setField, toggleOutfit, toggleOutfitItem, changeCount, result }
 }

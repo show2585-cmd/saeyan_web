@@ -69,7 +69,7 @@ const reduceMotion = () =>
 
 export function InquiryComposer({ onShowExample }: InquiryComposerProps) {
   const id = useId();
-  const { form, counts, setField, toggleOutfit, changeCount, result } = useInquiryForm();
+  const { form, counts, setField, toggleOutfit, toggleOutfitItem, changeCount, result } = useInquiryForm();
   // 보유 상품 페이지의 '문의하러 가기'로 오면 (?from=owned) 상품 링크가 있는 4단계부터
   const [step, setStep] = useState(() =>
     new URLSearchParams(window.location.search).get("from") === "owned" ? 3 : 0,
@@ -299,7 +299,7 @@ export function InquiryComposer({ onShowExample }: InquiryComposerProps) {
               {outfits.length > 0 && (
                 <SubField label="예시 구성">
                   <p className="text-muted-foreground text-sm">
-                    작품 영상에 쓴 상품이에요. 담으면 4단계 상품 링크에 들어가고, ×로 하나씩 뺄 수 있어요.
+                    작품 영상에 쓴 상품이에요. 담으면 4단계 상품 링크에 들어가고, +와 ×로 하나씩 넣고 뺄 수 있어요.
                   </p>
                   <ul className="grid gap-3">
                     {outfits.map((o) => {
@@ -351,10 +351,8 @@ export function InquiryComposer({ onShowExample }: InquiryComposerProps) {
                           <ItemRows
                             items={o.items}
                             className="sm:grid-cols-2"
-                            picked={on || partial ? pickedIds : undefined}
-                            onRemove={(x) =>
-                              set("links", toggleLinkLine(form.links, x))
-                            }
+                            picked={pickedIds}
+                            onToggle={toggleOutfitItem}
                           />
                         </li>
                       );

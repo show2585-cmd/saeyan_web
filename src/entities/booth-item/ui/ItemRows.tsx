@@ -1,4 +1,4 @@
-import { Check, X } from 'lucide-react'
+import { Check, Plus, X } from 'lucide-react'
 
 import { cn } from '@/shared/lib'
 
@@ -7,13 +7,14 @@ import { ownedItemUrl, ownedShopLabel, type BoothItem, type OwnedItemId } from '
 interface ItemRowsProps {
   items: BoothItem[]
   className?: string
-  /** 담긴 상품. 이 상품에만 사진의 체크와 빼기(×)가 나옴 */
+  /** 담긴 상품. 사진에 체크가 나옴 */
   picked?: OwnedItemId[]
-  onRemove?: (id: OwnedItemId) => void
+  /** 넣으면 줄마다 담기(+) · 빼기(×) 버튼이 나옴 */
+  onToggle?: (id: OwnedItemId) => void
 }
 
 /** 상품 사진 · 이름 줄. 누르면 상품 페이지가 새 창으로 열림 */
-export function ItemRows({ items, className, picked, onRemove }: ItemRowsProps) {
+export function ItemRows({ items, className, picked, onToggle }: ItemRowsProps) {
   return (
     <ul className={cn('grid gap-2', className)}>
       {items.map((b) => (
@@ -38,14 +39,14 @@ export function ItemRows({ items, className, picked, onRemove }: ItemRowsProps) 
               <span className="text-muted-foreground block truncate text-xs">{ownedShopLabel(b)}</span>
             </span>
           </a>
-          {onRemove && picked?.includes(b.id) && (
+          {onToggle && (
             <button
               type="button"
-              onClick={() => onRemove(b.id)}
-              aria-label={`${b.name} 빼기`}
+              onClick={() => onToggle(b.id)}
+              aria-label={`${b.name} ${picked?.includes(b.id) ? '빼기' : '담기'}`}
               className="text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:ring-ring grid size-9 shrink-0 place-items-center rounded-full outline-none focus-visible:ring-2"
             >
-              <X aria-hidden className="size-4" />
+              {picked?.includes(b.id) ? <X aria-hidden className="size-4" /> : <Plus aria-hidden className="size-4" />}
             </button>
           )}
         </li>
