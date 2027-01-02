@@ -1,4 +1,4 @@
-// 보유 상품 · 가격 · Q&A · 판매 상태 원본은 Supabase DB. 빌드할 때 받아서 예비 값(items.ts · *-saved.ts)을 만든다.
+// 보유 상품 · 가격 · Q&A · 판매 상태 · 예시 구성 원본은 Supabase DB. 빌드할 때 받아서 예비 값(items.ts · *-saved.ts)을 만든다.
 // (사이트가 DB를 못 읽을 때 쓰는 값) DB를 못 읽으면 저장돼 있는 파일을 그대로 쓴다.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 
@@ -130,10 +130,26 @@ ${rows.map((r) => `  ${quote(r.work_id)}: ${quote(r.status)},`).join('\n')}
   )
 }
 
+// 예시 구성은 하나도 없을 수 있음
+async function syncWorkOutfits() {
+  const rows = await read('work_outfits?select=id,work_id,name,item_ids&order=id')
+  const outfits = rows.map((r) => ({ id: r.id, workId: r.work_id, name: r.name, itemIds: r.item_ids }))
+  save(
+    'work/model/outfits-saved.ts',
+    `${NOTE} work_outfits 표 (scripts/sync-db.mjs)
+import type { WorkOutfit } from './types'
+
+export const savedWorkOutfits: WorkOutfit[] = [
+${lines(outfits, '  ')}
+]
+`,
+  )
+}
+
 if (!base || !key) console.warn('Supabase 환경변수가 없어 저장된 값을 씀')
 else
   await Promise.all(
-    Object.entries({ '보유 상품': syncItems, 가격: syncPricing, 'Q&A': syncFaqs, '판매 상태': syncWorkStatus }).map(([name, run]) =>
+    Object.entries({ '보유 상품': syncItems, 가격: syncPricing, 'Q&A': syncFaqs, '판매 상태': syncWorkStatus, '예시 구성': syncWorkOutfits }).map(([name, run]) =>
       run().catch((e) => console.warn(`${name}: DB를 못 읽어 저장된 값을 씀 (${e.message})`)),
     ),
   )

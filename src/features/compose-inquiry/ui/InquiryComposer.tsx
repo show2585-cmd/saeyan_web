@@ -2,7 +2,9 @@ import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 
 import {
   clearOwnedLines,
+  ItemRows,
   OwnedBrowser,
+  ownedItemsOf,
   PickedList,
   pickedIdsIn,
   setBoothPicks,
@@ -66,7 +68,7 @@ const reduceMotion = () =>
 
 export function InquiryComposer({ onShowExample }: InquiryComposerProps) {
   const id = useId();
-  const { form, counts, setField, changeCount, result } = useInquiryForm();
+  const { form, counts, setField, toggleOutfit, changeCount, result } = useInquiryForm();
   // 보유 상품 페이지의 '문의하러 가기'로 오면 (?from=owned) 상품 링크가 있는 4단계부터
   const [step, setStep] = useState(() =>
     new URLSearchParams(window.location.search).get("from") === "owned" ? 3 : 0,
@@ -142,6 +144,13 @@ export function InquiryComposer({ onShowExample }: InquiryComposerProps) {
   // 링크 칸에 든 보유 상품 = 하트. 보유 상품 페이지의 담은 상품도 같이 맞춤
   const pickedIds = pickedIdsIn(form.links);
   const linkSplit = splitLinks(form.links);
+  // 고른 개인작의 예시 구성 (작품 사진에 쓴 보유 상품)
+  const outfits =
+    form.kind === "personal"
+      ? (works.find((w) => w.title === form.work)?.outfits ?? [])
+          .map((o) => ({ ...o, items: ownedItemsOf(o.itemIds) }))
+          .filter((o) => o.items.length > 0)
+      : [];
   useEffect(() => {
     setBoothPicks(pickedIdsIn(form.links));
   }, [form.links]);
@@ -278,6 +287,38 @@ export function InquiryComposer({ onShowExample }: InquiryComposerProps) {
                 </SubField>
               )}
 
+              {outfits.length > 0 && (
+                <SubField label="예시 구성">
+                  <p className="text-muted-foreground text-sm">
+                    작품 사진에 쓴 상품이에요. 담으면 4단계 상품 링크에 들어가고, 거기서 하나씩 뺄 수 있어요.
+                  </p>
+                  <ul className="grid gap-3">
+                    {outfits.map((o) => {
+                      const ids = o.items.map((b) => b.id);
+                      const on = ids.every((x) => pickedIds.includes(x));
+                      return (
+                        <li key={o.id} className="bg-card rounded-2xl border p-4">
+                          <div className="mb-3 flex items-center justify-between gap-3">
+                            <b className="min-w-0 text-sm break-words">{o.name}</b>
+                            <Button
+                              type="button"
+                              variant={on ? "outline" : "default"}
+                              className="h-9 rounded-full px-4"
+                              aria-label={`${o.name} ${on ? "빼기" : "담기"}`}
+                              onClick={() => toggleOutfit(ids)}
+                            >
+                              <span className="pill-text">
+                                {on ? "담음 ✓ 빼기" : "이 구성 담기"}
+                              </span>
+                            </Button>
+                          </div>
+                          <ItemRows items={o.items} className="sm:grid-cols-2" />
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </SubField>
+              )}
             </Field>
           </>,
         )}

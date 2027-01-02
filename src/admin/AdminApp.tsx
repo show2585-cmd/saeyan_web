@@ -16,7 +16,7 @@ import { StatusTab } from './StatusTab'
 
 const tabs = [
   { id: 'inquiries', label: '문의', view: InquiriesTab },
-  { id: 'status', label: '판매 상태', view: StatusTab },
+  { id: 'status', label: '개인작', view: StatusTab },
   { id: 'items', label: '보유 상품', view: ItemsTab },
   { id: 'pricing', label: '가격 · 옵션', view: PricingTab },
   { id: 'faq', label: 'Q&A', view: FaqTab },

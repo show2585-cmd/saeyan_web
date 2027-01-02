@@ -8,7 +8,7 @@ import {
   won,
   type OptionGroup,
 } from '@/entities/commission'
-import { splitLinks } from '@/entities/booth-item'
+import { splitLinks, type OwnedItemId } from '@/entities/booth-item'
 
 export type Kind = 'debut' | 'personal' | 'single'
 export const kinds: { value: Kind; label: string }[] = [
@@ -43,6 +43,8 @@ export interface InquiryForm {
   bundleOn: string[]
   /** 묶음 중 금액 없이 들어가는 옵션 */
   bundleFree: string[]
+  /** 예시 구성 버튼으로 새로 담긴 상품. 다른 구성이나 작품으로 바꾸면 이것만 뺌 (손님이 직접 담은 상품은 그대로) */
+  outfitItems: OwnedItemId[]
 }
 
 export const initialForm: InquiryForm = {
@@ -61,6 +63,7 @@ export const initialForm: InquiryForm = {
   bundle: [],
   bundleOn: [],
   bundleFree: [],
+  outfitItems: [],
 }
 
 /** 옵션 수량. 키는 `${그룹 인덱스}-${행 인덱스}` */

@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useState } from 'react'
 
-import { mergePicksInto } from '@/entities/booth-item'
+import { addLinkItems, mergePicksInto, pickedIdsIn, removeLinkItems, type OwnedItemId } from '@/entities/booth-item'
 import { optionGroups } from '@/entities/commission'
 import { works } from '@/entities/work'
 
@@ -33,7 +33,24 @@ export function useInquiryForm() {
   const setField = useCallback(<K extends keyof InquiryForm>(key: K, value: InquiryForm[K]) => {
     setState((s) => {
       const form = { ...s.form, [key]: value }
+      // 작품이나 작업 종류를 바꾸면 이전 작품의 예시 구성은 뺌
+      if ((key === 'work' || key === 'kind') && s.form[key] !== value) {
+        form.links = removeLinkItems(form.links, form.outfitItems)
+        form.outfitItems = []
+      }
       return { form, counts: sanitizeCounts(form, s.counts) }
+    })
+  }, [])
+
+  /** 예시 구성 담기 (먼저 담은 구성은 이걸로 바뀜) · 다 담겨 있으면 빼기 */
+  const toggleOutfit = useCallback((ids: OwnedItemId[]) => {
+    setState((s) => {
+      const now = pickedIdsIn(s.form.links)
+      if (ids.every((id) => now.includes(id)))
+        return { ...s, form: { ...s.form, links: removeLinkItems(s.form.links, ids), outfitItems: s.form.outfitItems.filter((id) => !ids.includes(id)) } }
+      const rest = removeLinkItems(s.form.links, s.form.outfitItems)
+      const kept = pickedIdsIn(rest)
+      return { ...s, form: { ...s.form, links: addLinkItems(rest, ids), outfitItems: ids.filter((id) => !kept.includes(id)) } }
     })
   }, [])
 
@@ -48,5 +65,5 @@ export function useInquiryForm() {
 
   const result = useMemo(() => build(state.form, state.counts), [state])
 
-  return { form: state.form, counts: state.counts, setField, changeCount, result }
+  return { form: state.form, counts: state.counts, setField, toggleOutfit, changeCount, result }
 }

@@ -13,12 +13,23 @@ export interface WorkImage {
   caption?: string
 }
 
+/** 작품 사진에 쓴 상품 묶음 */
+export interface WorkOutfit {
+  id: number
+  workId: string
+  name: string
+  /** 보유 상품 번호 (booth_items 표의 id) */
+  itemIds: string[]
+}
+
 export interface Work {
   id: string
   title: string
   kind: WorkKind
   /** 개인작 판매 상태. Supabase의 work_status 표에서 고침 (표에 없는 작품만 여기 적은 값을 씀) */
   status?: WorkStatus
+  /** 개인작 예시 구성. Supabase의 work_outfits 표에서 옴 (관리자 페이지에서 고침) */
+  outfits?: WorkOutfit[]
   /** 사용한 BOOTH 베이스 아바타 */
   base?: string
   /** 베이스 아바타 BOOTH 링크 (상세 창에서만 보여 줌) */

@@ -4,7 +4,7 @@ import { createRoot } from 'react-dom/client'
 // 목록을 쓰는 화면 코드보다 먼저 받아야 해서 index를 거치지 않고 쿼리만 가져옴
 import { boothItemsQuery } from '@/entities/booth-item/api/queries'
 import { faqsQuery, pricingQuery } from '@/entities/commission/api/queries'
-import { workStatusQuery } from '@/entities/work/api/queries'
+import { workOutfitsQuery, workStatusQuery } from '@/entities/work/api/queries'
 import { queryClient } from '@/shared/api'
 import { startAnalytics } from '@/shared/lib/analytics'
 
@@ -19,7 +19,7 @@ document.addEventListener('dragstart', (e) => { if (isMedia(e.target)) e.prevent
 
 const warn = (e: unknown) => console.warn('DB에서 못 받아 저장된 값을 씀', e)
 
-/** 보유 상품 · 가격 · Q&A · 판매 상태를 DB에서 받아 옴. 1.5초 안에 못 받은 것은 저장해 둔 값으로 진행 */
+/** 보유 상품 · 가격 · Q&A · 판매 상태 · 예시 구성을 DB에서 받아 옴. 1.5초 안에 못 받은 것은 저장해 둔 값으로 진행 */
 const loadData = () =>
   Promise.race([
     Promise.all([
@@ -27,6 +27,7 @@ const loadData = () =>
       queryClient.fetchQuery(pricingQuery).catch(warn),
       queryClient.fetchQuery(faqsQuery).catch(warn),
       queryClient.fetchQuery(workStatusQuery).catch(warn),
+      queryClient.fetchQuery(workOutfitsQuery).catch(warn),
     ]),
     new Promise((done) => window.setTimeout(done, 1500)),
   ])

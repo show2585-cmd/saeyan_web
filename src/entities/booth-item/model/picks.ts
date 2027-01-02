@@ -84,6 +84,12 @@ export function toggleLinkLine(links: string, id: OwnedItemId): string {
   return [...owned, ownedItemUrl(id), ...rest].join('\n')
 }
 
+/** 여러 상품을 한 번에 넣기 (이미 있는 것은 그대로) · 빼기 */
+export const addLinkItems = (links: string, ids: OwnedItemId[]) =>
+  ids.reduce((acc, id) => (pickedIdsIn(acc).includes(id) ? acc : toggleLinkLine(acc, id)), links)
+export const removeLinkItems = (links: string, ids: OwnedItemId[]) =>
+  ids.reduce((acc, id) => (pickedIdsIn(acc).includes(id) ? toggleLinkLine(acc, id) : acc), links)
+
 /** 보유 상품 줄만 전부 지움 (직접 쓴 다른 링크·메모는 그대로) */
 export function clearOwnedLines(links: string): string {
   const rest = links.split('\n').filter((l) => !isOwnedLine(l))

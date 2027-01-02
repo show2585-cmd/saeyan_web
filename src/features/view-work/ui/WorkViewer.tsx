@@ -1,6 +1,7 @@
 import { useEffect, useState, type SyntheticEvent } from 'react'
 import { Link } from 'react-router-dom'
 
+import { ItemRows, ownedItemsOf } from '@/entities/booth-item'
 import { findExample, workKindLabel, type Work } from '@/entities/work'
 import { routePaths } from '@/shared/config'
 import { cn, track, useReducedMotion } from '@/shared/lib'
@@ -70,6 +71,7 @@ function WorkViewerBody({ work }: { work: Work }) {
   const current = work.images[index] ?? work.images[0]
   const label = current.caption ?? work.title
   const count = work.images.length
+  const outfits = (work.outfits ?? []).map((o) => ({ ...o, items: ownedItemsOf(o.itemIds) })).filter((o) => o.items.length)
 
   useEffect(() => {
     track('view_work', { work_id: work.id, work_title: work.title, work_kind: work.kind })
@@ -168,6 +170,20 @@ function WorkViewerBody({ work }: { work: Work }) {
               work.base
             )}
           </p>
+        )}
+        {outfits.length > 0 && (
+          <section aria-label="예시 구성" className="mt-1 flex flex-col gap-3 border-t pt-4">
+            <div>
+              <h3 className="text-sm font-bold">예시 구성</h3>
+              <p className="text-muted-foreground mt-0.5 text-xs">사진에 쓴 상품이에요. 문의 양식에서 한 번에 담을 수 있어요.</p>
+            </div>
+            {outfits.map((o) => (
+              <div key={o.id}>
+                <p className="text-point mb-2 text-sm font-semibold">{o.name}</p>
+                <ItemRows items={o.items} />
+              </div>
+            ))}
+          </section>
         )}
         {work.kind === 'personal' && (
           <div className="mt-2 flex flex-col items-start gap-2">

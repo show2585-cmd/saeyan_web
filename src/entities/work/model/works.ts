@@ -1,11 +1,14 @@
 import { queryClient } from '@/shared/api'
 
-import { workStatusQuery } from '../api/queries'
+import { workOutfitsQuery, workStatusQuery } from '../api/queries'
+import { savedWorkOutfits } from './outfits-saved'
 import { savedWorkStatus } from './status-saved'
 import type { Work, WorkStatus } from './types'
 
 /** DB에서 받은 판매 상태. 못 받았으면 빌드할 때 저장해 둔 값(status-saved.ts) */
 const statuses: Record<string, WorkStatus> = queryClient.getQueryData(workStatusQuery.queryKey) ?? savedWorkStatus
+/** 개인작 예시 구성도 같은 방식 (예비 값: outfits-saved.ts) */
+const outfits = queryClient.getQueryData(workOutfitsQuery.queryKey) ?? savedWorkOutfits
 
 /** 작업물 목록. 새 작업은 배열에 추가하면 됩니다. 앞에 있을수록 먼저 보여요. 개인작 판매 상태는 DB의 work_status 표에 추가 */
 const list: Work[] = [
@@ -198,7 +201,11 @@ const list: Work[] = [
   },
 ]
 
-export const works: Work[] = list.map((w) => ({ ...w, status: statuses[w.id] ?? w.status }))
+export const works: Work[] = list.map((w) => ({
+  ...w,
+  status: statuses[w.id] ?? w.status,
+  outfits: outfits.filter((o) => o.workId === w.id),
+}))
 
 /** 옵션 목록의 '예시 보기'에서만 여는 모아 보기 (작업물 목록에는 안 나옴) */
 const colorCompare: Work = {

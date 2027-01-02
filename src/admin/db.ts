@@ -38,6 +38,12 @@ export interface StatusRow {
   title: string
   status: WorkStatus
 }
+export interface OutfitRow {
+  id: number
+  work_id: string
+  name: string
+  item_ids: string[]
+}
 export interface SettingsRow {
   id: boolean
   open_discount: number
@@ -88,6 +94,7 @@ interface Tables {
   booth_items: ItemRow
   faqs: FaqRow
   work_status: StatusRow
+  work_outfits: OutfitRow
   commission_settings: SettingsRow
   commission_sets: SetRow
   commission_singles: SingleRow
