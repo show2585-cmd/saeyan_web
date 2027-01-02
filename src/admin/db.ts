@@ -71,7 +71,20 @@ export interface OptionRow {
   sort_order: number
 }
 
+export interface InquiryRow {
+  id: number
+  created_at: string
+  name: string
+  discord: string
+  work: string
+  estimate: number
+  body: string
+  status: 'new' | 'talking' | 'done'
+  memo: string
+}
+
 interface Tables {
+  inquiries: InquiryRow
   booth_items: ItemRow
   faqs: FaqRow
   work_status: StatusRow
@@ -116,11 +129,11 @@ export const deleteRow = <T extends TableName>(table: T, key: Partial<Tables[T]>
   check(db!.from(table as string).delete().match(key).select())
 
 /** 저장하고 목록을 새로 받음. 일부만 저장되고 실패해도 화면은 DB 내용으로 맞춤 */
-export function useSave() {
+export function useSave(done = '저장했어요. 사이트를 새로고침하면 보여요.') {
   const client = useQueryClient()
   return useMutation({
     mutationFn: (run: () => Promise<unknown>) => run(),
-    onSuccess: () => toast.success('저장했어요. 사이트를 새로고침하면 보여요.'),
+    onSuccess: () => toast.success(done),
     onError: (e) => toast.error(`저장하지 못했어요. ${e.message}`),
     onSettled: () => client.invalidateQueries({ queryKey: ['admin'] }),
   })

@@ -5,14 +5,16 @@ import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
 import { cn } from '@/shared/lib'
 import { Button, Input } from '@/shared/ui'
 
-import { db } from './db'
+import { db, useTable } from './db'
 import { FaqTab } from './FaqTab'
+import { InquiriesTab } from './InquiriesTab'
 import { ItemsTab } from './ItemsTab'
 import { Field } from './parts'
 import { PricingTab } from './PricingTab'
 import { StatusTab } from './StatusTab'
 
 const tabs = [
+  { id: 'inquiries', label: '문의', view: InquiriesTab },
   { id: 'status', label: '판매 상태', view: StatusTab },
   { id: 'items', label: '보유 상품', view: ItemsTab },
   { id: 'pricing', label: '가격 · 옵션', view: PricingTab },
@@ -54,8 +56,14 @@ function Login() {
   )
 }
 
+/** 탭 이름 옆 새 문의 수 */
+function NewCount() {
+  const n = useTable('inquiries', ['-created_at']).data?.filter((r) => r.status === 'new').length
+  return n ? <span className="bg-primary text-primary-foreground ml-1.5 rounded-full px-1.5 py-0.5 text-xs font-bold tabular-nums">{n}<span className="sr-only">개 새 문의</span></span> : null
+}
+
 function Panel({ session }: { session: Session }) {
-  const [tab, setTab] = useState<string>(() => tabs.find((t) => t.id === location.hash.slice(1))?.id ?? 'status')
+  const [tab, setTab] = useState<string>(() => tabs.find((t) => t.id === location.hash.slice(1))?.id ?? 'inquiries')
   const admin = useQuery({
     queryKey: ['is-admin', session.user.id],
     queryFn: async () => {
@@ -101,6 +109,7 @@ function Panel({ session }: { session: Session }) {
             )}
           >
             {t.label}
+            {t.id === 'inquiries' && <NewCount />}
           </button>
         ))}
       </nav>

@@ -29,6 +29,7 @@ import {
   Textarea,
 } from "@/shared/ui";
 
+import { saveInquiry } from "../api/saveInquiry";
 import {
   currentProgram,
   inquiryText,
@@ -73,6 +74,9 @@ export function InquiryComposer({ onShowExample }: InquiryComposerProps) {
   const [ownedOpen, setOwnedOpen] = useState(false);
   const ownedScrollRef = useRef<HTMLDivElement>(null);
   const [dir, setDir] = useState<"fwd" | "back" | null>(null);
+  // 저장용. 양식 글에는 안 들어감
+  const [discord, setDiscord] = useState("");
+  const [token] = useState(() => crypto.randomUUID());
   const [copyResult, setCopyResult] = useState<CopyResult>(null);
   const [pendingFocus, setPendingFocus] = useState<{
     id: string;
@@ -163,6 +167,14 @@ export function InquiryComposer({ onShowExample }: InquiryComposerProps) {
     const ok = await copyText(message);
     track("inquiry_copy", { copied: ok ? "yes" : "no", ...inquiryParams() });
     setCopyResult({ ok, text: message });
+    void saveInquiry({
+      token,
+      name: form.name,
+      discord,
+      work: result.work,
+      estimate: result.total,
+      body: message,
+    });
   };
 
   useEffect(() => {
@@ -468,9 +480,29 @@ export function InquiryComposer({ onShowExample }: InquiryComposerProps) {
               </pre>
             </Field>
 
-            <Button type="button" size="lg" onClick={onCopy}>
-              <span className="pill-text">작성한 양식 복사하기</span>
-            </Button>
+            <Field
+              label="디스코드 아이디 (선택)"
+              hint="남겨 주시면 새얀이 먼저 연락드릴 수 있어요"
+              htmlFor={fid("discord")}
+            >
+              <Input
+                id={fid("discord")}
+                value={discord}
+                onChange={(e) => setDiscord(e.target.value)}
+                maxLength={100}
+                placeholder="예: saeyan_1234"
+                autoComplete="off"
+              />
+            </Field>
+
+            <div className="flex flex-col gap-3">
+              <Button type="button" size="lg" onClick={onCopy}>
+                <span className="pill-text">작성한 양식 복사하기</span>
+              </Button>
+              <p className="text-muted-foreground text-sm leading-relaxed">
+                복사하면 위 내용과 디스코드 아이디가 상담을 위해 새얀에게 저장되고, 6개월 뒤 지워져요. 저장을 원하지 않으면 버튼 대신 위 글을 직접 선택해 복사해 주세요.
+              </p>
+            </div>
 
             {copyResult && (
               <div
