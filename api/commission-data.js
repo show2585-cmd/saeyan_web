@@ -13,9 +13,10 @@ function client(db) {
       window.OWNED_ITEMS = db.items
     },
     directOff: db.directOff,
-    /** 판매 상태. DB에 있는 작품만 맞춤 */
+    /** 판매 상태와 예시 구성. DB에 있는 작품만 맞춤 */
     applyWorks(WORKS) {
       for (const w of WORKS) {
+        w.outfits = db.outfits[w.name] || []
         const status = db.statuses[w.name]
         if (!status) continue
         w.sold = status === 'sold'
@@ -71,10 +72,12 @@ export async function GET() {
     return res.json()
   }
   try {
-    const [rows, [{ data: d }], works] = await Promise.all([
+    const [rows, [{ data: d }], works, outfits] = await Promise.all([
       read('booth_items?select=*&order=released.desc,sort_order'),
       read('commission_pricing?select=data'),
-      read('work_status?select=title,status'),
+      read('work_status?select=work_id,title,status'),
+      // 예시 구성을 못 읽어도 나머지는 그대로 나오게
+      read('work_outfits?select=work_id,name,item_ids&order=id').catch(() => []),
     ])
     if (!rows.length || !d.groups?.length || !d.singles?.length || !d.sets?.debut || !d.sets.personal)
       throw new Error('incomplete')
@@ -92,6 +95,13 @@ export async function GET() {
         singles: off(d.singles.filter((s) => s.artmugName), 'artmugName'),
       },
       statuses: Object.fromEntries(works.map((w) => [w.title, w.status])),
+      // 작품 이름 → 예시 구성 [{ name, ids }]. ids는 보유 상품 번호
+      outfits: Object.fromEntries(
+        works.map((w) => [
+          w.title,
+          outfits.filter((o) => o.work_id === w.work_id).map((o) => ({ name: o.name, ids: o.item_ids })),
+        ]),
+      ),
       items: rows.map((r) => ({
         id: r.id.startsWith('eden:') ? r.id : Number(r.id),
         name: r.name,
