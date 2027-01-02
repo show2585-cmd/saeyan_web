@@ -1,4 +1,4 @@
-// 자동 생성 파일 — 직접 고치지 마세요. 원본: Supabase booth_items 표 (scripts/sync-owned.mjs)
+// 자동 생성 파일 — 직접 고치지 마세요. 원본: Supabase booth_items 표 (scripts/sync-db.mjs)
 import type { BoothItem } from './types'
 
 export const boothItems: BoothItem[] = [

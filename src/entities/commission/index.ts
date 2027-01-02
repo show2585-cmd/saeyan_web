@@ -12,7 +12,7 @@ export {
   singleTypes,
   won,
 } from './model/pricing'
-export type { OptionGroup, OptionRow, PlatformPrice } from './model/pricing'
+export type { OptionGroup, OptionRow, PlatformPrice } from './model/types'
 export {
   environment,
   processSteps,

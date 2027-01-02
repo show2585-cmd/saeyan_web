@@ -4,9 +4,9 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "sync:owned": "node scripts/sync-owned.mjs",
-    "predev": "node scripts/sync-owned.mjs",
-    "prebuild": "node scripts/sync-owned.mjs",
+    "sync:db": "node scripts/sync-db.mjs",
+    "predev": "node scripts/sync-db.mjs",
+    "prebuild": "node scripts/sync-db.mjs",
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "eslint .",

@@ -143,3 +143,82 @@ values
   ('4555041', 'Wolf Layered Hair', 'Chocolate rice', 'https://booth.pximg.net/c/300x300_a2_g5/817e9a9a-020c-4fac-8b21-96f80d6e25cb/i/4555041/353af065-5649-49f8-9c76-ea4b8e8e2ea0_base_resized.jpg', '2023-02-17', array['hair'], array['신라', '그루스', '마야', '마메히나타', '키쿄', '유기미요', '셀레스티아'], 7, false, false, null, 138),
   ('4219099', 'Long Wavy Ponytail Remake', 'ANKA', 'https://booth.pximg.net/c/300x300_a2_g5/343455c8-13fa-4871-aa62-61ca786c23f1/i/4219099/c075e02e-2010-41b3-914b-fd146eb41a63_base_resized.jpg', '2022-10-06', array['hair'], array['마야', '모에', '마누카', '셀레스티아', '신라', '키쿄'], 6, false, false, null, 139)
 on conflict (id) do nothing;
+
+-- 커미션 가격 첫 데이터 (pricing.ts에서 옮김). 이미 있는 줄은 건드리지 않음
+insert into public.commission_settings (open_discount, review_discount) values
+  (10000, 10000)
+on conflict do nothing;
+
+insert into public.commission_sets (kind, program, price, artmug_price) values
+  ('debut', 'VSF', 200000, 210000),
+  ('debut', 'Meligo', 220000, 230000),
+  ('debut', 'Warudo', 240000, 250000),
+  ('personal', 'VSF', 250000, 260000),
+  ('personal', 'Meligo', 270000, 280000),
+  ('personal', 'Warudo', 290000, 300000)
+on conflict do nothing;
+
+insert into public.commission_singles (label, work, description, price, artmug_name, artmug_price, sort_order) values
+  ('성형만', '성형만 (FBX 전달)', '블렌더 성형 · FBX 파일로 전달', 50000, '성형만 (블렌더)', 50000, 0),
+  ('페이셜만', '페이셜만 (FBX 전달)', 'ARKit 52 페이셜 · FBX 파일로 전달', 160000, '페이셜만 (ARKit 52)', 170000, 1),
+  ('바디 교체', '바디 교체', '피부 텍스처 맞춤 포함
+새얀 미보유 바디는 BOOTH 선물하기', 30000, null, null, 2)
+on conflict do nothing;
+
+insert into public.commission_option_groups (title, soon, visible, sort_order) values
+  ('뚜따 (헤어 · 의상 등)', false, true, 0),
+  ('MagicaCloth2', false, true, 1),
+  ('PotaToon', true, true, 2),
+  ('외형 · 연출', false, true, 3),
+  ('표정', false, true, 4),
+  ('텍스쳐', false, true, 5),
+  ('파일 추가', false, false, 6),
+  ('VRC 추가', false, true, 7),
+  ('기타', false, true, 8)
+on conflict do nothing;
+
+insert into public.commission_options (name, group_title, description, price, sort_order) values
+  ('전용 헤어 · 의상 (1개)', '뚜따 (헤어 · 의상 등)', null, 10000, 0),
+  ('비전용 헤어 (1개)', '뚜따 (헤어 · 의상 등)', null, 15000, 1),
+  ('비전용 의상 (1개)', '뚜따 (헤어 · 의상 등)', '체형에 맞춰 수정 · 복잡한 의상은 상담 후 조정', 30000, 2),
+  ('바디 교체', '뚜따 (헤어 · 의상 등)', '피부 텍스처 맞춤 포함
+새얀 미보유 바디는 BOOTH 선물하기', 30000, 3),
+  ('동물 귀 · 꼬리 · 액세서리 (1개)', '뚜따 (헤어 · 의상 등)', null, 5000, 4),
+  ('가슴 물리 (아바타당 1개)', '뚜따 (헤어 · 의상 등)', null, 5000, 5),
+  ('옷장 리모컨', '뚜따 (헤어 · 의상 등)', '리모컨으로 옷 갈아입기 · 단축키 지원', 15000, 6),
+  ('MagicaCloth2 첫 세팅', 'MagicaCloth2', 'SpringBone 대신 MagicaCloth2 사용 시 콜라이더 세팅 · 아바타당 1회', 30000, 0),
+  ('MagicaCloth2 헤어 (1개)', 'MagicaCloth2', null, 15000, 1),
+  ('MagicaCloth2 의상 · 간단 (1개)', 'MagicaCloth2', '상의, 짧은 치마 등', 15000, 2),
+  ('MagicaCloth2 의상 · 복잡 (1개)', 'MagicaCloth2', '긴 치마, 코트, 여러 겹 프릴 등', 25000, 3),
+  ('MagicaCloth2 가슴 물리 (아바타당 1개)', 'MagicaCloth2', '일반 가슴 물리 대신 적용', 10000, 4),
+  ('PotaToon 변환', 'PotaToon', 'Meligo 전용 · Warudo Pro는 문의', 0, 0),
+  ('헤어 스텐실 (헤어 1개)', '외형 · 연출', '앞머리 너머로 눈썹 · 눈 비침 · 강도 조절 가능', 15000, 0),
+  ('뽀잉눈', '외형 · 연출', null, 25000, 1),
+  ('반응형 눈웃음', '외형 · 연출', '웃으면 웃는 눈으로 전환', 30000, 2),
+  ('동물 귀 페이셜 연동', '외형 · 연출', '표정 따라 움직임 · 말랑한 정도 조절 가능', 20000, 3),
+  ('실시간 그림자', '외형 · 연출', 'VSF 전용', 20000, 4),
+  ('페이크 쉐도우', '외형 · 연출', 'Warudo · Meligo 전용', 20000, 5),
+  ('AFK', '외형 · 연출', '자리 비움 시 잠드는 모션 + Zzz 파티클 · Warudo 전용', 25000, 6),
+  ('이모션 팝', '외형 · 연출', '표정에 맞춰 하트 · 땀 · 꽃 등 다양한 효과 · Warudo 전용', 10000, 7),
+  ('흐르는 눈물', '외형 · 연출', '자체제작 3D 흐르는 눈물', 50000, 8),
+  ('특수 표정 (1개)', '표정', '베이스 아바타의 하트 · 반짝 · 빙글 · >< 등 토글
+모양은 베이스 아바타마다 다름', 3000, 0),
+  ('추가 표정 (1개)', '표정', '아와와 · 세모입 등 직접 만들어 토글로', 8000, 1),
+  ('특수 표정 제작 (1개)', '표정', '베이스 아바타에 없는 특수 표정', 15000, 2),
+  ('상품에 없는 색상으로 변경 (1개)', '텍스쳐', '헤어 · 의상 등', 5000, 0),
+  ('투톤 · 브릿지 · 그라데이션 (색상 1개)', '텍스쳐', '색상 포함', 10000, 1),
+  ('VSF (VSeeFace)', '파일 추가', null, 60000, 0),
+  ('Meligo', '파일 추가', null, 80000, 1),
+  ('Warudo (기본 씬 포함)', '파일 추가', null, 100000, 2),
+  ('유니티 패키지', '파일 추가', 'FBX · 세팅 포함 (상품 및 상품 기반 파일 제외)', 30000, 3),
+  ('VRC 변환', 'VRC 추가', 'VRC 입 · 눈 키 작업 · 옷장 연결
+전용 헤어 · 의상 각 1 포함 · PhysBone 물리 재세팅', 40000, 0),
+  ('VRChat MMD 표정 대응', 'VRC 추가', 'VRC 변환 추가 옵션
+MMD 기본 표정 28종 대응 · 조정 (눈 · 입 · 눈썹)
+성형한 얼굴에 맞춰 조정 · 특수 모프 미포함', 40000, 1),
+  ('헤어 · 의상 추가 변환 (1개)', 'VRC 추가', '이미 뚜따한 파츠만 · 새 파츠는 뚜따 값만', 5000, 2),
+  ('표정 프리셋 추가 (1개)', 'VRC 추가', null, 3000, 3),
+  ('업로드 파일 분리 (1개)', 'VRC 추가', '옷장은 파일당 최대 3벌 · 용량에 따라 분리 필요', 10000, 4),
+  ('포트폴리오 비공개', '기타', '공개 시기 조율은 무료', 50000, 0),
+  ('수정 횟수 추가 (1회)', '기타', null, 10000, 1)
+on conflict do nothing;

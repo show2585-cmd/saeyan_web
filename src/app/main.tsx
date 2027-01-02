@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 
 // 목록을 쓰는 화면 코드보다 먼저 받아야 해서 index를 거치지 않고 쿼리만 가져옴
 import { boothItemsQuery } from '@/entities/booth-item/api/queries'
+import { pricingQuery } from '@/entities/commission/api/queries'
 import { queryClient } from '@/shared/api'
 import { startAnalytics } from '@/shared/lib/analytics'
 
@@ -15,15 +16,20 @@ const isMedia = (t: EventTarget | null) => t instanceof Element && !!t.closest('
 document.addEventListener('contextmenu', (e) => { if (isMedia(e.target)) e.preventDefault() })
 document.addEventListener('dragstart', (e) => { if (isMedia(e.target)) e.preventDefault() })
 
-/** 보유 상품 목록을 DB에서 받아 옴. 1.5초 안에 못 받으면 저장해 둔 목록으로 진행 */
-const loadOwnedItems = () =>
+const warn = (e: unknown) => console.warn('DB에서 못 받아 저장된 값을 씀', e)
+
+/** 보유 상품과 가격을 DB에서 받아 옴. 1.5초 안에 못 받은 것은 저장해 둔 값으로 진행 */
+const loadData = () =>
   Promise.race([
-    queryClient.fetchQuery(boothItemsQuery).catch((e: unknown) => console.warn('보유 상품을 DB에서 못 받음', e)),
+    Promise.all([
+      queryClient.fetchQuery(boothItemsQuery).catch(warn),
+      queryClient.fetchQuery(pricingQuery).catch(warn),
+    ]),
     new Promise((done) => window.setTimeout(done, 1500)),
   ])
 
-// 목록을 쓰는 코드는 읽어 올 때 한 번 계산하므로, 목록을 받은 뒤에 앱을 불러옴
-loadOwnedItems()
+// 목록 · 가격을 쓰는 코드는 읽어 올 때 한 번 계산하므로, 다 받은 뒤에 앱을 불러옴
+loadData()
   .then(() => import('./App'))
   .then(({ App }) => {
     createRoot(document.getElementById('root')!).render(
